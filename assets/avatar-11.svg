@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">
+    <defs><radialGradient id="g"><stop stop-color="#fb7185" stop-opacity=".42"/><stop offset="1" stop-color="#1b1024"/></radialGradient></defs>
+    <rect width="320" height="320" rx="160" fill="url(#g)"/>
+    <circle cx="160" cy="160" r="146" fill="none" stroke="#fb7185" stroke-width="5" opacity=".8"/>
+    <circle cx="160" cy="160" r="126" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="2"/>
+    <path d="M75 224 Q160 185 245 224" fill="none" stroke="#fb7185" stroke-width="9" stroke-linecap="round" opacity=".65"/>
+    <text x="160" y="176" text-anchor="middle" font-family="Arial,sans-serif" font-size="90" font-weight="800" fill="#fff">AM</text>
+    <text x="160" y="258" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" letter-spacing="3" fill="#fff" opacity=".7">MOTO AWARDS</text>
+    </svg>
