@@ -34,7 +34,8 @@ create table if not exists public.votes (
   nomination_id uuid not null references public.nominations(id) on delete cascade,
   candidate_id uuid not null references public.candidates(id) on delete cascade,
   created_at timestamptz not null default now(),
-  constraint one_vote_per_user_per_nomination unique (user_id, nomination_id)
+  is_manual boolean not null default false,
+  created_by uuid references public.profiles(id) on delete set null
 );
 create table if not exists public.news (
   id uuid primary key default gen_random_uuid(),
@@ -43,6 +44,14 @@ create table if not exists public.news (
   is_published boolean not null default false,
   created_at timestamptz not null default now()
 );
+
+-- Keep one normal vote per user/category, while allowing multiple audited admin corrections.
+alter table public.votes add column if not exists is_manual boolean not null default false;
+alter table public.votes add column if not exists created_by uuid references public.profiles(id) on delete set null;
+alter table public.votes drop constraint if exists one_vote_per_user_per_nomination;
+create unique index if not exists votes_one_normal_vote_per_user_nomination
+  on public.votes(user_id, nomination_id) where is_manual = false;
+create index if not exists votes_created_at_idx on public.votes(created_at desc);
 
 -- Idempotency for repeatable seed execution.
 create unique index if not exists nominations_title_uidx on public.nominations(title);
