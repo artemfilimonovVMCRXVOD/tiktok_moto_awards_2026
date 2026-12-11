@@ -1,6 +1,6 @@
 (() => {
   const SUPABASE_URL = "https://smbikldveazlscmaxhhe.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Inl9JuqiTAgolbE6do-oQ_SDdil8to";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Inl9JuqiTAg5olbE6do-oQ_SDdil8to";
   if (!window.supabase?.createClient) {
     console.error("[TMA] Supabase JS did not load.");
     window.tmaCloudStatus = "library-unavailable";
