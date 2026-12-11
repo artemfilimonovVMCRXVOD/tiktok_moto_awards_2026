@@ -410,7 +410,7 @@ refreshAdminGate();renderAdminUsers();renderAdminCandidates();renderCandidates()
       bike.classList.remove("squishing");
       bike.setAttribute("aria-pressed","false");
       bike.dataset.squishBusy="0";
-    },820);
+    },940);
   }
   document.addEventListener("click",function(event){
     const bike=event.target.closest && event.target.closest("#motoSquishTab");
