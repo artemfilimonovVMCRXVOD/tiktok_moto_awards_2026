@@ -319,3 +319,38 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
   position:relative;
   z-index:1;
 }
+
+
+/* Make the motorcycle squish visibly compress instead of relying on its glow. */
+.account-card select{
+  width:100%;padding:13px 14px;background:#090909;color:#fff;
+  border:1px solid #393939;outline:none;font:12px Manrope;margin-bottom:4px;
+}
+.account-card select:focus{border-color:#ff2638;box-shadow:0 0 0 2px #ff263822}
+.contact-field-hint{margin:2px 0 8px;color:#777;font:10px/1.6 Manrope}
+.moto-squish-object .squish-bike{
+  transform-origin:50% 88%;
+  will-change:transform;
+}
+.moto-squish-object.squishing .squish-bike{
+  animation:motoSquash 780ms cubic-bezier(.18,.82,.22,1) both!important;
+}
+@keyframes motoSquash{
+  0%{transform:scale(1,1) translateY(0)}
+  12%{transform:scale(1.18,.46) translateY(24px)}
+  26%{transform:scale(.91,1.22) translateY(-11px)}
+  42%{transform:scale(1.12,.68) translateY(15px)}
+  60%{transform:scale(.96,1.10) translateY(-6px)}
+  78%{transform:scale(1.04,.91) translateY(4px)}
+  100%{transform:scale(1,1) translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .moto-squish-object.squishing .squish-bike{
+    animation:motoSquashReduced 420ms ease-out both!important;
+  }
+}
+@keyframes motoSquashReduced{
+  0%,100%{transform:scale(1,1) translateY(0)}
+  35%{transform:scale(1.12,.72) translateY(12px)}
+  70%{transform:scale(.98,1.06) translateY(-3px)}
+}
