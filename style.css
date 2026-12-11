@@ -266,3 +266,56 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
   84%{transform:scale(1.01,.98) translateY(1px)}
   100%{transform:scale(1,1) translateY(0)}
 }
+
+
+/* VISUAL FIX: selected participant keeps the photo visible; only an irregular outer frame appears */
+.candidate-card.selected{
+  background:transparent!important;
+  border-color:transparent!important;
+  outline:0!important;
+  box-shadow:none!important;
+  transform:translateY(-3px);
+  isolation:isolate;
+}
+.candidate-card.selected:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background:transparent!important;
+  opacity:0!important;
+  pointer-events:none;
+}
+.candidate-card.selected:after{
+  content:"";
+  position:absolute;
+  inset:-7px;
+  z-index:5;
+  pointer-events:none;
+  background:transparent!important;
+  border:2px solid #ff4354;
+  clip-path:polygon(
+    1% 5%, 13% 1%, 26% 3%, 39% 0, 53% 2%, 67% 0,
+    81% 3%, 98% 1%, 96% 16%, 100% 30%, 97% 45%,
+    100% 60%, 97% 75%, 99% 94%, 84% 98%, 69% 96%,
+    54% 100%, 39% 97%, 24% 100%, 10% 97%, 0 99%,
+    3% 82%, 0 66%, 2% 50%, 0 34%, 3% 19%
+  );
+  filter:drop-shadow(0 0 5px #ff2638) drop-shadow(0 0 13px #ff263866);
+}
+.candidate-card.selected .candidate-visual,
+.candidate-card.selected .avatar-visual{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.candidate-card.selected .candidate-avatar{
+  position:relative;
+  z-index:1;
+  opacity:1!important;
+  filter:none!important;
+}
+.candidate-card.selected .candidate-meta,
+.candidate-card.selected .candidate-meta>*{
+  position:relative;
+  z-index:1;
+}

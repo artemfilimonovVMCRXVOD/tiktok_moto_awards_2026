@@ -108,18 +108,19 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
       <div class="account-grid">
         <form class="account-card" id="registerForm">
           <h3>РЕГИСТРАЦИЯ</h3><label for="regUsername">ТИКТОК-НИК / ЛОГИН</label><input id="regUsername" autocomplete="username" placeholder="например, moto_user" required>
+          <label for="regEmail">EMAIL ДЛЯ ПОДТВЕРЖДЕНИЯ И ВХОДА</label><input id="regEmail" type="email" autocomplete="email" placeholder="name@example.com" required>
           <label for="regPassword">ПАРОЛЬ</label><input id="regPassword" type="password" autocomplete="new-password" placeholder="Минимум 8 символов" required>
           <label for="regPasswordConfirm">ПОВТОРИ ПАРОЛЬ</label><input id="regPasswordConfirm" type="password" autocomplete="new-password" placeholder="Ещё раз пароль" required>
           <button class="btn btn-red" type="submit">Создать аккаунт ↗</button><p class="form-message" id="registerMessage" aria-live="polite"></p>
         </form>
         <form class="account-card" id="loginForm">
-          <h3>ВХОД</h3><label for="loginUsername">ЛОГИН</label><input id="loginUsername" autocomplete="username" placeholder="Твой логин" required>
+          <h3>ВХОД</h3><label for="loginEmail">EMAIL</label><input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com" required>
           <label for="loginPassword">ПАРОЛЬ</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Твой пароль" required>
           <button class="btn btn-outline" type="submit">Войти в аккаунт ↗</button><p class="form-message" id="loginMessage" aria-live="polite"></p>
         </form>
       </div>
       <div id="accountSession" class="account-session" hidden aria-live="polite"></div>
-      <p class="local-notice">Локальная версия: аккаунты и голоса хранятся в браузере этого устройства. Для общей базы посетителей, синхронизации между устройствами и серверной защиты нужен backend.</p>
+      <p class="local-notice">Облачная регистрация и голосование работают через Supabase после применения SQL-схемы владельцем проекта.</p>
     </section>
 
     <section class="section admin-section" id="admin">
@@ -224,6 +225,6 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
     <p class="squish-stage-hint">Нажми на мотоцикл — он мягко сомнётся и вернётся в форму</p>
   </section>
   <div class="toast" id="toast" role="status"></div>
-  <script src="app.js"></script>
+  <script src="app.js"></script>\n<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n<script src="backend/supabase-config.js"></script>\n<script src="backend/cloud-integration.js"></script>
 </body>
 </html>
