@@ -31,28 +31,135 @@
   async function updateSessionUI() {
     const { data: { user } } = await client.auth.getUser();
     const panel = $("accountSession");
-    if (!panel) return user;
+    const adminDash = $("adminDashboard");
+    const adminLoginWrap = $("adminLoginWrap");
+    const adminSetupWrap = $("adminSetupWrap");
+    const verifyWrap = $("manualCodeVerify");
     if (!user) {
-      panel.hidden = true;
+      if (panel) panel.hidden = true;
+      if (adminDash) adminDash.hidden = true;
+      if (adminLoginWrap) adminLoginWrap.hidden = true;
+      if (adminSetupWrap) adminSetupWrap.hidden = true;
+      if (verifyWrap) verifyWrap.hidden = true;
       return null;
     }
+    const { data: profile } = await client.from("profiles")
+      .select("role,approval_status,contact_method,contact_value").eq("id", user.id).maybeSingle();
     const display = user.user_metadata?.name || user.email || "пользователь";
-    panel.hidden = false;
-    panel.innerHTML = `<div><span class="session-kicker">ОБЛАЧНЫЙ АККАУНТ</span><strong>Ты вошёл как ${escapeHtml(display)}</strong><small>Аккаунт синхронизирован через Supabase Auth.</small></div><button class="btn btn-outline" id="cloudLogout" type="button">Выйти</button>`;
-    $("cloudLogout")?.addEventListener("click", async () => {
-      const { error } = await client.auth.signOut();
-      if (error) return alert(error.message);
-      await updateSessionUI();
-      msg("loginMessage", "Ты вышел из аккаунта.", true);
-    });
+    if (panel) {
+      panel.hidden = false;
+      panel.innerHTML = `<div><span class="session-kicker">ОБЛАЧНЫЙ АККАУНТ</span><strong>Ты вошёл как ${escapeHtml(display)}</strong><small>${profile?.role === "admin" ? "Администратор проекта." : profile?.approval_status === "approved" ? "Аккаунт подтверждён." : "Ожидает подтверждения организатором."}</small></div><button class="btn btn-outline" id="cloudLogout" type="button">Выйти</button>`;
+      $("cloudLogout")?.addEventListener("click", async () => {
+        await client.auth.signOut();
+        await updateSessionUI();
+        msg("loginMessage", "Ты вышел из аккаунта.", true);
+      });
+    }
+    if (profile?.role === "admin") {
+      if (adminLoginWrap) adminLoginWrap.hidden = true;
+      if (adminSetupWrap) adminSetupWrap.hidden = true;
+      if (adminDash) adminDash.hidden = false;
+      await renderPendingRegistrations();
+    } else {
+      if (adminDash) adminDash.hidden = true;
+      if (adminLoginWrap) adminLoginWrap.hidden = true;
+      if (adminSetupWrap) adminSetupWrap.hidden = true;
+      if (verifyWrap) {
+        verifyWrap.hidden = profile?.approval_status === "approved";
+        const status = $("manualCodeStatus");
+        if (status) status.textContent = profile?.approval_status === "approved"
+          ? "Аккаунт подтверждён."
+          : "Заявка ожидает проверки. Получи код у организатора в выбранном мессенджере.";
+      }
+    }
     return user;
   }
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
   }
 
-  // Auth is email/password because Supabase Auth does not authenticate by arbitrary username.
+  // Manual TikTok/Telegram approval UI; all approval decisions are enforced server-side.
   const registerForm = $("registerForm");
+  if (registerForm && !$("regContactMethod")) {
+    const button = registerForm.querySelector('button[type="submit"]');
+    const fields = document.createElement("div");
+    fields.innerHTML = `<label for="regContactMethod">КУДА ОТПРАВИТЬ КОД</label>
+      <select id="regContactMethod" required><option value="tiktok">TikTok</option><option value="telegram">Telegram</option></select>
+      <label for="regContactValue">ТВОЙ НИК В ВЫБРАННОМ МЕССЕНДЖЕРЕ</label>
+      <input id="regContactValue" placeholder="@username" autocomplete="off" required>`;
+    registerForm.insertBefore(fields, button);
+  }
+  const resendOld = $("resendConfirmationForm");
+  if (resendOld) resendOld.hidden = true;
+  const accountSection = $("account");
+  if (accountSection && !$("manualCodeVerify")) {
+    const verify = document.createElement("form");
+    verify.className = "account-card";
+    verify.id = "manualCodeVerify";
+    verify.hidden = true;
+    verify.style.cssText = "max-width:520px;margin:22px auto 0";
+    verify.innerHTML = `<h3>ПОДТВЕРЖДЕНИЕ РЕГИСТРАЦИИ</h3>
+      <p id="manualCodeStatus" class="admin-hint">Ожидает подтверждения организатором.</p>
+      <label for="manualCodeInput">ОДНОРАЗОВЫЙ КОД ОТ ОРГАНИЗАТОРА</label>
+      <input id="manualCodeInput" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="8 цифр" required>
+      <button class="btn btn-red" type="submit">Подтвердить аккаунт ↗</button>
+      <p class="form-message" id="manualCodeMessage" aria-live="polite"></p>`;
+    $("accountSession")?.after(verify);
+    verify.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const code = $("manualCodeInput").value.trim();
+      const { data, error } = await client.functions.invoke("manual-registration", { body: { action: "verify_code", code } });
+      if (error || data?.error) return msg("manualCodeMessage", data?.error || error.message);
+      msg("manualCodeMessage", data.message || "Аккаунт подтверждён.", true);
+      verify.reset();
+      await updateSessionUI();
+    });
+  }
+  if ($("adminDashboard") && !$("pendingRegistrationsPanel")) {
+    const panel = document.createElement("section");
+    panel.className = "account-card";
+    panel.id = "pendingRegistrationsPanel";
+    panel.style.cssText = "margin:20px 0";
+    panel.innerHTML = `<h3>ЗАЯВКИ НА РЕГИСТРАЦИЮ</h3>
+      <p class="admin-hint">Создавай одноразовые коды и отправляй их участникам вручную через TikTok или Telegram. Код действует 24 часа.</p>
+      <div id="pendingRegistrationsList"><p class="admin-empty">Загружаем заявки…</p></div>
+      <p class="form-message" id="pendingAdminMessage" aria-live="polite"></p>`;
+    $("adminDashboard").prepend(panel);
+  }
+  async function renderPendingRegistrations() {
+    const target = $("pendingRegistrationsList");
+    if (!target) return;
+    const { data, error } = await client.functions.invoke("manual-registration", { body: { action: "list_pending" } });
+    if (error || data?.error) {
+      target.innerHTML = '<p class="admin-empty">Не удалось загрузить заявки.</p>';
+      return;
+    }
+    const users = data.users || [];
+    target.innerHTML = users.length ? users.map(u => `
+      <div class="admin-list-row" style="align-items:flex-start;gap:12px;flex-wrap:wrap">
+        <span><b>${escapeHtml(u.display_name || "Участник")}</b><small style="display:block">${escapeHtml(u.email || "Email не указан")} · ${escapeHtml(u.contact_method || "мессенджер не выбран")}: ${escapeHtml(u.contact_value || "ник не указан")}</small></span>
+        <button class="admin-small-btn" type="button" data-create-code="${escapeHtml(u.id)}">Создать код</button>
+      </div>`).join("") : '<p class="admin-empty">Новых заявок пока нет.</p>';
+    target.querySelectorAll("[data-create-code]").forEach(button => button.addEventListener("click", async () => {
+      button.disabled = true; button.textContent = "Создаём…";
+      const { data: result, error: createError } = await client.functions.invoke("manual-registration", {
+        body: { action: "create_code", user_id: button.dataset.createCode }
+      });
+      button.disabled = false; button.textContent = "Создать код";
+      if (createError || result?.error) return msg("pendingAdminMessage", result?.error || createError.message);
+      msg("pendingAdminMessage", "Код для отправки участнику: " + result.code + " · действует 24 часа. Скопируй его и отправь в выбранный мессенджер.", true);
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(result.code).catch(() => {});
+    }));
+  }
+  document.addEventListener("click", async (e) => {
+    const logout = e.target.closest("#adminLogout");
+    if (!logout) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    await client.auth.signOut();
+    await updateSessionUI();
+  }, true);
+
+  // Auth is email/password because Supabase Auth does not authenticate by arbitrary username.
   registerForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
     e.stopImmediatePropagation();
@@ -60,17 +167,21 @@
     const email = $("regEmail")?.value.trim() || "";
     const password = $("regPassword")?.value || "";
     const confirm = $("regPasswordConfirm")?.value || "";
+    const contactMethod = $("regContactMethod")?.value || "";
+    const contactValue = $("regContactValue")?.value.trim() || "";
     if (!/^[a-zA-Z0-9_.]{3,24}$/.test(username)) return msg("registerMessage", "Ник: 3–24 символа, латиница, цифры, точка или _.");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return msg("registerMessage", "Укажи действующий адрес электронной почты.");
     if (password.length < 8) return msg("registerMessage", "Пароль должен содержать минимум 8 символов.");
     if (password !== confirm) return msg("registerMessage", "Пароли не совпадают.");
+    if (!["tiktok","telegram"].includes(contactMethod) || !/^@?[a-zA-Z0-9_.]{3,32}$/.test(contactValue))
+      return msg("registerMessage", "Укажи корректный ник TikTok или Telegram.");
     const button = registerForm.querySelector('button[type="submit"]');
     if (button) { button.disabled = true; button.textContent = "Создаём аккаунт…"; }
     const { data, error } = await client.auth.signUp({
       email,
       password,
       options: {
-        data: { name: username },
+        data: { name: username, contact_method: contactMethod, contact_value: contactValue },
         emailRedirectTo: "https://artemfilimonovvmcrxvod.github.io/tiktok_moto_awards_2026/"
       }
     });
@@ -81,7 +192,7 @@
       msg("registerMessage", "Регистрация выполнена. Ты вошёл в облачный аккаунт.", true);
       await updateSessionUI();
     } else {
-      msg("registerMessage", "Аккаунт создан. Проверь почту и подтверди адрес, затем войди.", true);
+      msg("registerMessage", "Аккаунт создан. Для входа Supabase пока требует подтверждение email. После отключения Email Confirmations в настройках Supabase ты сможешь получать код подтверждения от организатора вместо письма.", true);
     }
   }, true);
 
@@ -135,7 +246,7 @@
   const adminLogin = $("adminLoginForm");
   adminLogin?.addEventListener("submit", e => {
     e.preventDefault(); e.stopImmediatePropagation();
-    msg("adminLoginMessage", "Вход администратора выполняется через обычный облачный аккаунт с ролью admin. Сначала назначь роль по инструкции SUPABASE_SETUP_RU.txt.");
+    msg("adminLoginMessage", "Сначала войди в обычный облачный аккаунт выше. Админ-панель откроется автоматически для аккаунта владельца.");
   }, true);
 
   // Cast a real vote into Postgres. The unique DB constraint enforces one vote per account/category.
@@ -153,6 +264,12 @@
     if (userError || !user) {
       window.toast?.("Сначала зарегистрируйся или войди в облачный аккаунт.");
       $("account")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    const { data: voterProfile } = await client.from("profiles").select("approval_status").eq("id", user.id).maybeSingle();
+    if (voterProfile?.approval_status !== "approved") {
+      window.toast?.("Сначала получи код подтверждения у организатора и активируй аккаунт.");
+      $("manualCodeVerify")?.scrollIntoView({ behavior: "smooth" });
       return;
     }
     const candidate = getSelectedCandidate();
