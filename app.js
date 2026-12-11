@@ -281,7 +281,11 @@ function renderWinners(){
 
 activeCandidates=currentVisibleCandidates();renderCandidates();renderAdminCandidates();}
 window.tmaSetCloudCandidates=function(list){
-  window.tmaCloudCandidates=Array.isArray(list)?list.filter(c=>c&&c.handle):[];
+  const next=Array.isArray(list)?list.filter(c=>c&&c.handle):[];
+  const signature=JSON.stringify(next.map(c=>[c.handle,c.name,c.avatar]));
+  if(signature===window.tmaCloudCandidateSignature)return;
+  window.tmaCloudCandidateSignature=signature;
+  window.tmaCloudCandidates=next;
   activeCandidates=currentVisibleCandidates();
   selectedCandidate=null;
   renderCandidates();
