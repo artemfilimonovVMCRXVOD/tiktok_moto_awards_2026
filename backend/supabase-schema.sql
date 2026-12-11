@@ -49,6 +49,31 @@ create table if not exists public.news (
   created_at timestamptz not null default now()
 );
 
+
+-- Server-side anti-spam: the unique constraint above prevents more than one
+-- vote per account per nomination. This trigger additionally rate-limits
+-- ordinary voter accounts to one vote every 3 seconds across nominations.
+create or replace function public.enforce_vote_rate_limit()
+returns trigger language plpgsql security definer
+set search_path = public
+as $$
+begin
+  if not public.is_admin() and exists (
+    select 1 from public.votes v
+    where v.user_id = new.user_id
+      and v.created_at > now() - interval '3 seconds'
+  ) then
+    raise exception 'Please wait before submitting another vote.';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists votes_rate_limit on public.votes;
+create trigger votes_rate_limit
+before insert on public.votes
+for each row execute procedure public.enforce_vote_rate_limit();
+
 create or replace function public.is_admin()
 returns boolean language sql stable security definer
 set search_path = public
@@ -152,5 +177,5 @@ insert into public.nominations (title, sort_order) values
 ('Лучший юмористический мотоконтент',12),
 ('Лучший мотоклип TikTok',13),
 ('Лучшая мотокоманда TikTok',14),
-('Мотопрорыв года',15)
+('Лучшая машина',15)
 on conflict do nothing;

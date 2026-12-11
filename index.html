@@ -39,7 +39,7 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
     <a class="brand" href="#home"><span class="brand-mark">M</span><span>TIKTOK <b>MOTO AWARDS</b><small>2026 · RUSSIA & CIS</small></span></a>
     <nav>
       <a href="#home">Главная</a><a href="#about">О премии</a><a href="#vote">Голосование</a>
-      <a href="#nominations">Номинации</a><a href="#winners">Победители</a><a href="#news">Новости</a><a href="#author">Автор</a>
+      <a href="#nominations">Номинации</a><a href="#winners">Победители</a><a href="#prizes">Призы</a><a href="#news">Новости</a><a href="#author">Автор</a><a href="#account">Регистрация</a><a href="#admin">Админ</a>
     </nav>
     <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
     <a class="author-top" href="https://www.tiktok.com/@_.artemcik._" target="_blank" rel="noreferrer">АВТОР САЙТА ↗<strong>@_.artemcik._</strong></a>
@@ -59,7 +59,7 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
       <div class="hero-bottom"><span>01 / 2026</span><span>ТВОЯ МОТОИСТОРИЯ ИМЕЕТ ЗНАЧЕНИЕ</span><span>SCROLL ↓</span></div>
     </section>
 
-    <section class="notice-strip"><span class="notice-icon">!</span><p><b>ВАЖНО:</b> премия полностью виртуальная. Физических наград и денежных призов нет. Победители получат цифровые кубки в виде мопедов Alpha.</p></section>
+    <section class="notice-strip"><span class="notice-icon">!</span><p><b>ВАЖНО:</b> премия полностью виртуальная. Физических наград и денежных призов нет. Победители получат виртуальный кубок «Цикл Альфа» в профиле премии.</p></section>
 
     <section class="section about-section" id="about">
       <div class="section-kicker">01 — О ПРЕМИИ</div><div class="section-heading"><h2>НЕ ПРОСТО<br><em>КОНТЕНТ.</em></h2><p>Это признание тех, кто живёт мотоциклами, создаёт историю и вдохновляет тысячи людей.</p></div>
@@ -68,9 +68,9 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
 
     <section class="section vote-section" id="vote">
       <div class="section-kicker">02 — ГОЛОСОВАНИЕ</div><div class="section-heading"><h2>ВЫБЕРИ<br><em>СВОЕГО.</em></h2><p>Выбери номинацию, изучи кандидатов и поддержи своего фаворита.</p></div>
-      <div class="vote-toolbar"><label for="nominationFilter">НОМИНАЦИЯ</label><select id="nominationFilter"></select><span class="demo-pill">ПРЕДВАРИТЕЛЬНЫЙ РЕЖИМ</span></div>
+      <div class="vote-toolbar"><label for="nominationFilter">НОМИНАЦИЯ</label><select id="nominationFilter"></select><span class="demo-pill">ГОЛОСА УЧИТЫВАЮТСЯ</span></div>
       <div class="candidate-grid" id="candidateGrid"></div>
-      <p class="demo-note">Сейчас это демонстрационная версия: голоса сохраняются только в этом браузере и не являются официальными. Регистрация и защищённое голосование подключаются на следующем этапе.</p>
+      <p class="demo-note">Чтобы проголосовать, зарегистрируйся или войди в аккаунт, выбери участника и подтверди голос. Один аккаунт может голосовать один раз в каждой номинации. В этой версии данные хранятся в браузере этого устройства.</p>
     </section>
 
     <section class="section nominations-section" id="nominations">
@@ -82,17 +82,65 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
       <div class="section-kicker">04 — ПОБЕДИТЕЛИ</div><div class="winners-panel"><div class="winner-cup">✦</div><div><h2>СКОРО<br><em>ЗДЕСЬ БУДУТ ИМЕНА.</em></h2><p>Победители появятся после завершения голосования 1 января 2027 года.</p></div><span class="winner-year">2026<br>AWARDS</span></div>
     </section>
 
+
+    <section class="section prizes-section" id="prizes">
+      <div class="section-kicker">05 — ПРИЗЫ</div>
+      <div class="section-heading"><h2>КУБОК<br><em>ОТ ЦИКЛА АЛЬФА.</em></h2><p>Для каждой из 15 номинаций подготовлен отдельный золотой кубок в форме мотоцикла Альфа. Победитель откроется после завершения таймера.</p></div>
+      <div class="prize-intro">
+        <div class="prize-trophy" aria-hidden="true"><span>★</span><b>ALPHA</b><small>MOTO AWARDS</small></div>
+        <div><span class="prize-kicker">НАГРАДА ПОБЕДИТЕЛЯ</span><h3>15 КУБКОВ «ЦИКЛ АЛЬФА»</h3><p>Победитель каждой номинации получит виртуальный кубок на странице премии. Результаты будут рассчитаны по голосам после окончания голосования.</p><span class="prize-status" id="prizeStatus">ОЖИДАЕМ ОКОНЧАНИЯ ГОЛОСОВАНИЯ</span></div>
+      </div>
+      <div id="prizeResults" class="prize-results" aria-live="polite"></div>
+      <p class="prize-footnote">Это цифровая награда на сайте, а не обещание физического кубка или денежного приза.</p>
+    </section>
     <section class="section news-section" id="news">
-      <div class="section-kicker">05 — НОВОСТИ</div><div class="section-heading"><h2>НОВОСТИ<br><em>ПРЕМИИ.</em></h2><p>Всё важное о подготовке и ходе TikTok Moto Awards 2026.</p></div>
+      <div class="section-kicker">06 — НОВОСТИ</div><div class="section-heading"><h2>НОВОСТИ<br><em>ПРЕМИИ.</em></h2><p>Всё важное о подготовке и ходе TikTok Moto Awards 2026.</p></div>
       <article class="news-card"><div class="news-date">10.12.2026 <span>ОБЪЯВЛЕНИЕ</span></div><h3>СТАРТ ПОДГОТОВКИ К ПЕРВОЙ ПРЕМИИ</h3><p>Формируем номинации и список кандидатов. Следите за обновлениями!</p></article>
     </section>
 
     <section class="section author-section" id="author">
-      <div class="section-kicker">06 — АВТОР</div><div class="author-card"><div class="author-avatar author-photo"><img src="assets/artem-alpha.webp" alt="Alpha Артёма"><span>✦</span></div><div><p class="eyebrow">СОЗДАТЕЛЬ ПРОЕКТА</p><h2>АРТЁМ<br><em>ФИЛИМОНОВ</em></h2><p>Создатель TikTok Moto Awards 2026<br>Основатель и организатор премии<br>Автор и главный администратор</p><a class="btn btn-red" href="https://www.tiktok.com/@_.artemcik._" target="_blank" rel="noreferrer">TikTok @_.artemcik._ ↗</a></div></div>
+      <div class="section-kicker">07 — АВТОР</div><div class="author-card"><div class="author-avatar author-photo"><img src="assets/artem-alpha.webp" alt="Alpha Артёма"><span>✦</span></div><div><p class="eyebrow">СОЗДАТЕЛЬ ПРОЕКТА</p><h2>АРТЁМ<br><em>ФИЛИМОНОВ</em></h2><p>Создатель TikTok Moto Awards 2026<br>Основатель и организатор премии<br>Автор и главный администратор</p><a class="btn btn-red" href="https://www.tiktok.com/@_.artemcik._" target="_blank" rel="noreferrer">TikTok @_.artemcik._ ↗</a></div></div>
+    </section>
+
+    <section class="section account-section" id="account">
+      <div class="section-kicker">08 — ЛИЧНЫЙ КАБИНЕТ</div>
+      <div class="section-heading"><h2>ПРИСОЕДИНЯЙСЯ<br><em>К ПРЕМИИ.</em></h2><p>Создай аккаунт или войди в уже зарегистрированный профиль.</p></div>
+      <div class="account-grid">
+        <form class="account-card" id="registerForm">
+          <h3>РЕГИСТРАЦИЯ</h3><label for="regUsername">ТИКТОК-НИК / ЛОГИН</label><input id="regUsername" autocomplete="username" placeholder="например, moto_user" required>
+          <label for="regPassword">ПАРОЛЬ</label><input id="regPassword" type="password" autocomplete="new-password" placeholder="Минимум 8 символов" required>
+          <label for="regPasswordConfirm">ПОВТОРИ ПАРОЛЬ</label><input id="regPasswordConfirm" type="password" autocomplete="new-password" placeholder="Ещё раз пароль" required>
+          <button class="btn btn-red" type="submit">Создать аккаунт ↗</button><p class="form-message" id="registerMessage" aria-live="polite"></p>
+        </form>
+        <form class="account-card" id="loginForm">
+          <h3>ВХОД</h3><label for="loginUsername">ЛОГИН</label><input id="loginUsername" autocomplete="username" placeholder="Твой логин" required>
+          <label for="loginPassword">ПАРОЛЬ</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Твой пароль" required>
+          <button class="btn btn-outline" type="submit">Войти в аккаунт ↗</button><p class="form-message" id="loginMessage" aria-live="polite"></p>
+        </form>
+      </div>
+      <p class="local-notice">Локальная версия: аккаунты и голоса хранятся в браузере этого устройства. Для общей базы посетителей, синхронизации между устройствами и серверной защиты нужен backend.</p>
     </section>
 
     <section class="section admin-section" id="admin">
-      <div class="section-kicker">07 — УПРАВЛЕНИЕ</div><div class="admin-preview"><div><h2>АДМИН-ПАНЕЛЬ</h2><p>Панель подготовлена как следующий этап. Для настоящего входа администратора, регистрации и общего подсчёта голосов нужно подключить отдельный сервер и базу данных. Не вводи пароли на этой демонстрационной странице.</p></div><button class="btn btn-outline" id="adminInfo">Что будет в админке?</button></div>
+      <div class="section-kicker">09 — УПРАВЛЕНИЕ САЙТОМ</div><div class="section-heading"><h2>АДМИН-<br><em>ПАНЕЛЬ.</em></h2><p>Вход закрыт паролем администратора. Создай свой пароль при первом открытии; не сообщай его другим.</p></div>
+      <div class="admin-console">
+        <div id="adminSetupWrap" class="account-card" hidden><h3>ПЕРВИЧНАЯ НАСТРОЙКА АДМИНА</h3><form id="adminSetupForm"><label for="adminSetupPassword">ПРИДУМАЙ ПАРОЛЬ (ОТ 10 СИМВОЛОВ)</label><input id="adminSetupPassword" type="password" autocomplete="new-password" required><label for="adminSetupConfirm">ПОВТОРИ ПАРОЛЬ</label><input id="adminSetupConfirm" type="password" autocomplete="new-password" required><button class="btn btn-red" type="submit">Создать пароль админа</button><p class="form-message" id="adminSetupMessage"></p></form></div>
+        <div id="adminLoginWrap" class="account-card" hidden><h3>ВХОД АДМИНИСТРАТОРА</h3><form id="adminLoginForm"><label for="adminLoginPassword">ПАРОЛЬ АДМИНИСТРАТОРА</label><input id="adminLoginPassword" type="password" autocomplete="current-password" required><button class="btn btn-red" type="submit">Открыть панель ↗</button><p class="form-message" id="adminLoginMessage"></p></form></div>
+        <div id="adminDashboard" hidden>
+          <div class="admin-dashboard-head"><h3>УПРАВЛЕНИЕ TIKTOK MOTO AWARDS</h3><button class="btn btn-outline" type="button" id="adminLogout">Выйти</button></div>
+          <div class="admin-columns">
+            <div class="account-card"><h3>ЗАРЕГИСТРИРОВАННЫЕ ПОЛЬЗОВАТЕЛИ</h3><div id="adminUsers"></div></div>
+            <div class="account-card"><h3>УЧАСТНИКИ ПРЕМИИ</h3><p class="admin-hint">Можно скрыть участника с сайта или вернуть его обратно.</p><div id="adminCandidates"></div>
+              <form id="adminAddCandidateForm" class="admin-form"><h4>ДОБАВИТЬ УЧАСТНИКА</h4><label for="adminCandidateHandle">ТИКТОК-НИК</label><input id="adminCandidateHandle" placeholder="@username" required><label for="adminCandidatePhoto">ФОТО АВАТАРА</label><input id="adminCandidatePhoto" type="file" accept="image/*"><button class="btn btn-red" type="submit">Добавить участника</button><p class="form-message" id="adminCandidateMessage"></p></form>
+            </div>
+          </div>
+          <div class="account-card admin-votes-card"><h3>ГОЛОСА И РЕЗУЛЬТАТЫ</h3><p class="admin-hint">Здесь видны подсчёт по номинациям и журнал голосов. Можно удалить любой голос или добавить голос вручную.</p>
+            <form id="adminAddVoteForm" class="admin-form admin-vote-form"><label for="adminVoteNomination">НОМИНАЦИЯ</label><select id="adminVoteNomination"></select><label for="adminVoteCandidate">УЧАСТНИК</label><select id="adminVoteCandidate"></select><label for="adminVoteVoter">КТО ПРОГОЛОСОВАЛ (необязательно)</label><input id="adminVoteVoter" placeholder="например, admin"><button class="btn btn-red" type="submit">Добавить голос вручную</button></form>
+            <div id="adminVotes"></div>
+          </div>
+        </div>
+      </div>
+      <p class="local-notice">Важно: пароль закрывает панель в этом браузере, но это не полноценная серверная защита. Данные и права доступа можно обойти через инструменты браузера. Для гарантии, что админка доступна только тебе на опубликованном сайте, нужно подключить серверную авторизацию и базу данных. Не используй пароль от других аккаунтов.</p>
     </section>
   </main>
 

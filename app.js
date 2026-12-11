@@ -2,23 +2,27 @@ const nominations = [
 "Лучшая Alpha TikTok","Лучший стантер TikTok","Лучший эндурист TikTok","Лучший мотоблогер TikTok",
 "Лучший обзорщик мотоциклов","Лучший механик TikTok","Лучший мотообзор года","Лучший мототурист TikTok",
 "Лучший начинающий мотоблогер","Лучший мотомонтаж TikTok","Лучший кастом-мотоцикл TikTok",
-"Лучший юмористический мотоконтент","Лучший мотоклип TikTok","Лучшая мотокоманда TikTok","Мотопрорыв года"
+"Лучший юмористический мотоконтент","Лучший мотоклип TikTok","Лучшая мотокоманда TikTok","Лучшая машина"
 ];
 
-const handles = [
-"chiribasik164","danik4076","racer3659","i_love_you_bse","engelsvmcvod","user5816935111364",
-"v_1gs","almaz7931","motyy_vn","gaban640","artim515","ezz_ezz757","mega_gom5","toxa329",
-"baton_844","qeater3","ytrayr","killedmmz","shrmxvod","swaaag267","balenciaga_fyp"
-];
-const candidates = handles.map((handle,i)=>({
-  handle, name:"@" + handle, status:"Участник · категория уточняется",
-  avatar:`assets/avatar-${String(i+1).padStart(2,"0")}.svg`
-}));
-candidates.push(
-  {handle:"i_love_you_bse",name:"Юля БСЕ",status:"Участник · категория уточняется",avatar:"assets/avatar-22.svg",displayHandle:"@i_love_you_bse"},
-  {handle:"procidus",name:"ПРОЦИДУС",status:"Участник · профиль уточняется",avatar:"assets/avatar-23.svg",displayHandle:"TikTok-ник уточняется"},
-  {handle:"_.artemcik._",name:"Артём Филимонов",status:"Создатель и организатор премии",avatar:"assets/artem-alpha.webp",displayHandle:"@_.artemcik._",organizer:true}
-);
+const candidates = [
+  {handle:"jopjop790",name:"@jopjop790",status:"УЧАСТНИК ПРЕМИИ",avatar:"assets/avatar-01.webp"},
+  {handle:"balenciaga_fyp",name:"@balenciaga_fyp",status:"УЧАСТНИК ПРЕМИИ",avatar:"assets/avatar-02.webp"},
+  {handle:"swaaag267",name:"@swaaag267",status:"УЧАСТНИК ПРЕМИИ",avatar:"assets/avatar-03.webp"},
+  {handle:"shrmxvod",name:"@shrmxvod",status:"УЧАСТНИК ПРЕМИИ",avatar:"assets/avatar-04.webp"},
+  {handle:"killedmmz",name:"@killedmmz",status:"УЧАСТНИК ПРЕМИИ",avatar:"assets/avatar-05.webp"},
+  {handle:"qeater3",name:"@qeater3",status:"УЧАСТНИК ПРЕМИИ",avatar:"assets/avatar-06.webp"},
+  {handle:"baton_844",name:"@baton_844",status:"УЧАСТНИК ПРЕМИИ",avatar:"assets/avatar-07.webp"},
+  {handle:"artim515",name:"@artim515",status:"УЧАСТНИК ПРЕМИИ",avatar:"assets/avatar-08.webp"},
+  {handle:"kkkkak093",name:"@kkkkak093",status:"УЧАСТНИК ПРЕМИИ",avatar:"assets/avatar-09.webp"},
+  {handle:"motyy_vn",name:"@motyy_vn",status:"УЧАСТНИК ПРЕМИИ",avatar:"assets/avatar-10.webp"},
+  {handle:"ikk.ikk930",name:"@ikk.ikk930",status:"УЧАСТНИК ПРЕМИИ",avatar:"assets/avatar-11.webp"},
+  {handle:"chiribasik164",name:"@chiribasik164",status:"УЧАСТНИК ПРЕМИИ",avatar:"assets/avatar-12.webp"},
+  {handle:"toxa329",name:"@toxa329",status:"УЧАСТНИК ПРЕМИИ",avatar:"assets/avatar-13.webp"},
+  {handle:"mega_gom5",name:"@mega_gom5",status:"УЧАСТНИК ПРЕМИИ",avatar:"assets/avatar-14.webp"},
+  {handle:"_.artemcik._",name:"Артём Филимонов",status:"СОЗДАТЕЛЬ И ОРГАНИЗАТОР ПРЕМИИ",avatar:"assets/artem-alpha.webp",displayHandle:"@_.artemcik._",organizer:true}
+ ];
+let activeCandidates = candidates;
 
 const filter=document.getElementById("nominationFilter");
 nominations.forEach((n,i)=>{const o=document.createElement("option");o.value=i;o.textContent=(i+1)+". "+n;filter.appendChild(o)});
@@ -39,7 +43,7 @@ function renderNominations(){
 function renderCandidates(){
   const grid=document.getElementById("candidateGrid");
   selectedNomination=Number(filter.value||0);
-  grid.innerHTML=candidates.map((c,i)=>`
+  grid.innerHTML=activeCandidates.map((c,i)=>`
     <article class="candidate-card ${c.organizer?"organizer-card":""}" data-index="${i}">
       <div class="candidate-visual avatar-visual">
         <img class="candidate-avatar" src="${c.avatar}" alt="Аватар ${c.name}">
@@ -64,7 +68,8 @@ function renderCandidates(){
     selectedCandidate=Number(btn.dataset.index);
     grid.querySelectorAll(".candidate-card").forEach(x=>x.classList.remove("selected"));
     grid.classList.add("has-selection");
-    btn.closest(".candidate-card").classList.add("selected");
+    btn.closest(".candidate-card").classList.add("selected","vote-selected-pop");
+    btn.closest(".candidate-card").addEventListener("animationend",()=>btn.closest(".candidate-card").classList.remove("vote-selected-pop"),{once:true});
     showNextAction();
   }));
 }
@@ -77,12 +82,34 @@ function showNextAction(){
   const last=selectedNomination===nominations.length-1;
   panel.innerHTML=`
     <div><span class="next-kicker">НОМИНАНТ ВЫБРАН</span>
-      <h3>${candidates[selectedCandidate].name}</h3>
+      <h3>${activeCandidates[selectedCandidate].name}</h3>
       <p>Категория: ${nominations[selectedNomination]}</p>
-      <small>Это демонстрационный выбор, голос пока не отправлен.</small>
+      <small>Подтверди выбор, чтобы голос был учтён. Для голосования войди в аккаунт.</small>
     </div>
-    <button class="btn btn-red" id="nextNominationBtn" type="button">${last?"Завершить просмотр номинаций":"Перейти к следующей номинации"} <b>→</b></button>`;
+    <div class="next-actions"><button class="btn btn-red" id="submitVoteBtn" type="button">Подтвердить голос</button><button class="btn btn-outline" id="nextNominationBtn" type="button">${last?"Завершить просмотр номинаций":"Следующая номинация"} <b>→</b></button></div>`;
   panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+  document.getElementById("submitVoteBtn").addEventListener("click",()=>{
+    const voter=localStorage.getItem("tma2026_current_user");
+    const deadline=new Date("2027-01-01T20:00:00+03:00").getTime();
+    if(Date.now()>=deadline){toast("Голосование завершено. Победители определяются по итогам голосов.");renderPrizes();return;}
+    if(!voter){toast("Сначала зарегистрируйся или войди в аккаунт.");document.getElementById("account").scrollIntoView({behavior:"smooth"});return;}
+    const registered=readStore("tma2026_users",[]).some(u=>u.username.toLowerCase()===voter.toLowerCase());
+    if(!registered){localStorage.removeItem("tma2026_current_user");toast("Сессия не найдена. Войди в аккаунт заново.");return;}
+    const votes=readStore("tma2026_votes",[]);
+    if(votes.some(v=>v.nomination===selectedNomination && String(v.voter||"").toLowerCase()===voter.toLowerCase() && !v.manual)){toast("В этой номинации с этого аккаунта уже голосовали.");return;}
+    const candidate=activeCandidates[selectedCandidate];
+    if(!candidate || !currentVisibleCandidates().some(c=>c.handle===candidate.handle)){toast("Этот участник больше недоступен для голосования.");return;}
+    const lastVote=Number(localStorage.getItem("tma2026_last_vote_at")||0);
+    if(Date.now()-lastVote<2500){toast("Подожди пару секунд перед следующим голосом.");return;}
+    votes.push({id:"v"+Date.now()+Math.random().toString(16).slice(2),nomination:selectedNomination,candidateHandle:candidate.handle,candidateName:candidate.name,voter,created:new Date().toISOString(),manual:false});
+    writeStore("tma2026_votes",votes);
+    localStorage.setItem("tma2026_last_vote_at",String(Date.now()));
+    const button=document.getElementById("submitVoteBtn");
+    button.disabled=true;button.textContent="✓ ГОЛОС ПРИНЯТ";
+    const panel=document.getElementById("nextNominationPanel");if(panel)panel.classList.add("vote-confirmed");
+    toast("Голос за "+candidate.name+" учтён!");
+    renderAdminVotes();renderPrizes();
+  });
   document.getElementById("nextNominationBtn").addEventListener("click",()=>{
     if(last){toast("Ты просмотрел все 15 номинаций!");return;}
     selectedNomination++;
@@ -102,12 +129,190 @@ filter.addEventListener("change",()=>{selectedCandidate=null;const p=document.ge
 renderNominations();renderCandidates();
 document.getElementById("menuToggle").addEventListener("click",()=>document.querySelector(".topbar nav").classList.toggle("open"));
 document.querySelectorAll(".topbar nav a").forEach(a=>a.addEventListener("click",()=>document.querySelector(".topbar nav").classList.remove("open")));
-document.getElementById("adminInfo").addEventListener("click",()=>toast("Админ-панель и серверное голосование требуют подключения базы данных и защищённой авторизации."));
+
 function updateCountdown(){
  const target=new Date("2027-01-01T20:00:00+03:00").getTime();
  const diff=Math.max(0,target-Date.now());
  const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
  const el=document.getElementById("countdown");
  if(el) el.innerHTML=`<b>${d}</b><small>дней</small><b>${String(h).padStart(2,"0")}</b><small>часов</small><b>${String(m).padStart(2,"0")}</b><small>минут</small><b>${String(s).padStart(2,"0")}</b><small>секунд</small>`;
+ const voteButtons=document.querySelectorAll(".vote-button");
+ if(Date.now()>=target){voteButtons.forEach(b=>b.disabled=true);const pill=document.querySelector(".demo-pill");if(pill)pill.textContent="ГОЛОСОВАНИЕ ЗАВЕРШЕНО";}
 }
 updateCountdown();setInterval(updateCountdown,1000);
+
+
+
+
+// Призы: у каждой номинации есть собственная награда в стиле «Цикл Альфа».
+const AWARD_DEADLINE = new Date("2027-01-01T20:00:00+03:00").getTime();
+const prizeNames = [
+  "Кубок «Альфа Легенда»","Кубок «Альфа Стант»","Кубок «Альфа Эндуро»",
+  "Кубок «Альфа Медиа»","Кубок «Альфа Обзор»","Кубок «Альфа Мастер»",
+  "Кубок «Альфа Момент»","Кубок «Альфа Тур»","Кубок «Альфа Старт»",
+  "Кубок «Альфа Монтаж»","Кубок «Альфа Кастом»","Кубок «Альфа Юмор»",
+  "Кубок «Альфа Клип»","Кубок «Альфа Команда»","Кубок «Альфа Драйв»"
+];
+function alphaBikeTrophy(){
+  return `<svg class="alpha-bike-trophy" viewBox="0 0 180 112" role="img" aria-label="Кубок в форме мотоцикла Альфа">
+    <defs><linearGradient id="alphaGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset=".45" stop-color="#e5ad43"/><stop offset="1" stop-color="#8f5518"/></linearGradient></defs>
+    <path d="M37 78h106l-8 12H45z" fill="url(#alphaGold)" stroke="#ffdf83" stroke-width="2"/>
+    <path d="M55 90h70v8H55z" fill="#9a601d" stroke="#f4c968" stroke-width="2"/>
+    <circle cx="48" cy="61" r="20" fill="none" stroke="url(#alphaGold)" stroke-width="7"/>
+    <circle cx="133" cy="61" r="20" fill="none" stroke="url(#alphaGold)" stroke-width="7"/>
+    <path d="M48 61l20-22 20 2 17 20 28 0-17-24h-18l-9-11H72l-9 12 13 1-12 22z" fill="none" stroke="url(#alphaGold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M78 40l-8-12h21l8 12M104 37l13-8 11 2" fill="none" stroke="#ffe59a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M80 53h21l9 8H75z" fill="#ffdf83" opacity=".8"/>
+    <path d="M90 10l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#fff0a8"/>
+  </svg>`;
+}
+function renderPrizes(){
+  const target=document.getElementById("prizeResults");
+  if(!target)return;
+  const finished=Date.now()>=AWARD_DEADLINE;
+  const status=document.getElementById("prizeStatus");
+  if(status)status.textContent=finished?"ИТОГИ ГОЛОСОВАНИЯ · КУБКИ ОТКРЫТЫ":"15 ПЕРСОНАЛЬНЫХ КУБКОВ · ПОБЕДИТЕЛИ ПОСЛЕ ТАЙМЕРА";
+  const votes=readStore("tma2026_votes",[]);
+  const candidatesByHandle=new Map(allCandidates().map(c=>[c.handle,c]));
+  target.innerHTML=nominations.map((name,i)=>{
+    const tally={};
+    votes.filter(v=>Number(v.nomination)===i).forEach(v=>{tally[v.candidateHandle]=(tally[v.candidateHandle]||0)+1;});
+    const sorted=Object.entries(tally).sort((a,b)=>b[1]-a[1]);
+    let resultText="Кубок ждёт своего владельца";
+    let winnerMarkup=`<p class="prize-card-state">Победитель откроется после завершения голосования</p>`;
+    let resultClass="prize-pending";
+    if(finished&&!sorted.length){
+      resultText="Победитель не определён";
+      winnerMarkup=`<p class="prize-card-state">В этой номинации нет голосов</p>`;
+      resultClass="no-winner";
+    } else if(finished&&sorted.length>1&&sorted[0][1]===sorted[1][1]){
+      resultText="Ничья";
+      winnerMarkup=`<p class="prize-card-state">Равное количество голосов · требуется решение организатора</p>`;
+      resultClass="no-winner";
+    } else if(finished&&sorted.length){
+      const [handle,count]=sorted[0],winner=candidatesByHandle.get(handle);
+      resultText=winner?.name||handle;
+      winnerMarkup=`<p class="prize-card-state prize-winner-name">${escapeHtml(resultText)}</p><p class="prize-card-votes">${count} голос(ов) · ПОБЕДИТЕЛЬ</p>`;
+      resultClass="prize-won";
+    }
+    return `<article class="prize-result-card ${resultClass}">
+      <div class="prize-bike-wrap">${alphaBikeTrophy()}</div>
+      <div class="prize-card-copy">
+        <small>${String(i+1).padStart(2,"0")} · ${escapeHtml(name)}</small>
+        <h3>${escapeHtml(prizeNames[i]||"Кубок «Цикл Альфа»")}</h3>
+        ${winnerMarkup}
+      </div>
+      ${finished&&sorted.length&&!(sorted.length>1&&sorted[0][1]===sorted[1][1])?'<b class="prize-winner-label">🏆 ВЫИГРАН</b>':''}
+    </article>`;
+  }).join("");
+}
+// Регистрация, голосование и локальная админ-панель.
+const STORE_USERS = "tma2026_users";
+const STORE_ADMIN = "tma2026_admin_hash";
+const STORE_HIDDEN = "tma2026_hidden_candidates";
+const STORE_CUSTOM = "tma2026_custom_candidates";
+const STORE_VOTES = "tma2026_votes";
+const readStore = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+const writeStore = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+function passwordDigest(value){
+  if(window.crypto && crypto.subtle) return crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)).then(buf=>Array.from(new Uint8Array(buf)).map(x=>x.toString(16).padStart(2,"0")).join(""));
+  let h=2166136261; for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619);} return Promise.resolve("local-demo-"+(h>>>0).toString(16));
+}
+function showAccountMessage(id, message, good=false){const el=document.getElementById(id);if(el){el.textContent=message;el.className="form-message"+(good?" good":"");}}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function allCandidates(){return [...candidates,...readStore(STORE_CUSTOM,[])];}
+function currentVisibleCandidates(){const hidden=readStore(STORE_HIDDEN,[]);return allCandidates().filter(c=>!hidden.includes(c.handle));}
+function refreshCandidateViews(){activeCandidates=currentVisibleCandidates();renderCandidates();renderAdminCandidates();}
+
+const registerForm=document.getElementById("registerForm");
+if(registerForm) registerForm.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const username=document.getElementById("regUsername").value.trim();
+  const password=document.getElementById("regPassword").value;
+  const confirm=document.getElementById("regPasswordConfirm").value;
+  if(!/^[a-zA-Z0-9_.]{3,24}$/.test(username)){showAccountMessage("registerMessage","Ник: 3–24 символа, латиница, цифры, точка или _.");return;}
+  if(password.length<8){showAccountMessage("registerMessage","Пароль должен содержать минимум 8 символов.");return;}
+  if(password!==confirm){showAccountMessage("registerMessage","Пароли не совпадают.");return;}
+  const users=readStore(STORE_USERS,[]);
+  if(users.some(u=>u.username.toLowerCase()===username.toLowerCase())){showAccountMessage("registerMessage","Такой ник уже зарегистрирован.");return;}
+  const hash=await passwordDigest(password); users.push({username,hash,created:new Date().toISOString()}); writeStore(STORE_USERS,users);
+  localStorage.setItem("tma2026_current_user",username);
+  registerForm.reset(); showAccountMessage("registerMessage","Регистрация выполнена. Ты автоматически вошёл в аккаунт.",true); renderAdminUsers();
+});
+const loginForm=document.getElementById("loginForm");
+if(loginForm) loginForm.addEventListener("submit",async e=>{
+  e.preventDefault(); const username=document.getElementById("loginUsername").value.trim(); const password=document.getElementById("loginPassword").value;
+  const hash=await passwordDigest(password); const user=readStore(STORE_USERS,[]).find(u=>u.username.toLowerCase()===username.toLowerCase()&&u.hash===hash);
+  if(!user){showAccountMessage("loginMessage","Неверный ник или пароль.");return;}
+  localStorage.setItem("tma2026_current_user",user.username); showAccountMessage("loginMessage","Вход выполнен: @"+user.username,true); document.getElementById("loginForm").reset();
+});
+
+const adminSetup=document.getElementById("adminSetupForm"), adminLogin=document.getElementById("adminLoginForm");
+function refreshAdminGate(){const exists=!!localStorage.getItem(STORE_ADMIN);document.getElementById("adminSetupWrap").hidden=exists;document.getElementById("adminLoginWrap").hidden=!exists;}
+if(adminSetup) adminSetup.addEventListener("submit",async e=>{
+  e.preventDefault();const p=document.getElementById("adminSetupPassword").value;const c=document.getElementById("adminSetupConfirm").value;
+  if(p.length<12){showAccountMessage("adminSetupMessage","Для админ-пароля используй минимум 12 символов.");return;}
+  if(p!==c){showAccountMessage("adminSetupMessage","Пароли не совпадают.");return;}
+  localStorage.setItem(STORE_ADMIN,await passwordDigest(p));adminSetup.reset();showAccountMessage("adminSetupMessage","Пароль администратора создан на этом устройстве.",true);refreshAdminGate();
+});
+if(adminLogin) adminLogin.addEventListener("submit",async e=>{
+  e.preventDefault();const p=document.getElementById("adminLoginPassword").value;const hash=await passwordDigest(p);
+  if(hash!==localStorage.getItem(STORE_ADMIN)){showAccountMessage("adminLoginMessage","Неверный пароль администратора.");return;}
+  document.getElementById("adminLoginWrap").hidden=true;document.getElementById("adminDashboard").hidden=false;adminLogin.reset();
+  renderAdminUsers();renderAdminCandidates();renderAdminVotes();populateAdminVoteSelects();
+});
+function renderAdminUsers(){
+  const target=document.getElementById("adminUsers");if(!target)return;const users=readStore(STORE_USERS,[]);
+  target.innerHTML=users.length?users.map(u=>`<div class="admin-list-row"><span>@${escapeHtml(u.username)}</span><small>${new Date(u.created).toLocaleDateString("ru-RU")}</small></div>`).join(""):'<p class="admin-empty">Пока никто не зарегистрировался.</p>';
+}
+function renderAdminCandidates(){
+  const target=document.getElementById("adminCandidates");if(!target)return;const hidden=readStore(STORE_HIDDEN,[]), all=allCandidates();
+  target.innerHTML=all.map((c,i)=>`<div class="admin-list-row"><span>${escapeHtml(c.name)}</span><button type="button" class="admin-small-btn" data-candidate="${i}">${hidden.includes(c.handle)?"Вернуть на сайт":"Скрыть с сайта"}</button></div>`).join("");
+  target.querySelectorAll("[data-candidate]").forEach(btn=>btn.addEventListener("click",()=>{
+    const c=all[Number(btn.dataset.candidate)],h=readStore(STORE_HIDDEN,[]);const next=h.includes(c.handle)?h.filter(x=>x!==c.handle):[...h,c.handle];
+    writeStore(STORE_HIDDEN,next);refreshCandidateViews();populateAdminVoteSelects();
+  }));
+}
+function populateAdminVoteSelects(){
+  const nom=document.getElementById("adminVoteNomination"),cand=document.getElementById("adminVoteCandidate");
+  if(nom)nom.innerHTML=nominations.map((n,i)=>`<option value="${i}">${i+1}. ${escapeHtml(n)}</option>`).join("");
+  if(cand)cand.innerHTML=allCandidates().map(c=>`<option value="${escapeHtml(c.handle)}">${escapeHtml(c.name)}</option>`).join("");
+}
+function renderAdminVotes(){
+  const target=document.getElementById("adminVotes");if(!target)return;
+  const votes=readStore(STORE_VOTES,[]);
+  const counts={};votes.forEach(v=>{const key=v.nomination+"|"+v.candidateHandle;counts[key]=(counts[key]||0)+1;});
+  const summary=nominations.map((n,i)=>{
+    const rows=Object.entries(counts).filter(([k])=>Number(k.split("|")[0])===i);
+    return `<div class="vote-summary-row"><b>${i+1}. ${escapeHtml(n)}</b>${rows.length?rows.map(([k,count])=>{const handle=k.split("|")[1],c=allCandidates().find(x=>x.handle===handle);return `<span>${escapeHtml(c?.name||handle)} — <strong>${count}</strong></span>`;}).join(""):'<small>Голосов пока нет</small>'}</div>`;
+  }).join("");
+  const log=votes.slice().reverse().map(v=>`<div class="admin-list-row"><span>${escapeHtml(nominations[v.nomination]||"Номинация")} · ${escapeHtml(v.candidateName||v.candidateHandle)} <small>от @${escapeHtml(v.voter||"admin")}${v.manual?" · добавлен админом":""}</small></span><button class="admin-small-btn" type="button" data-delete-vote="${escapeHtml(v.id)}">Удалить голос</button></div>`).join("");
+  target.innerHTML=`<div class="vote-summary">${summary}</div><h4 class="admin-subhead">ЖУРНАЛ ГОЛОСОВ (${votes.length})</h4>${log||'<p class="admin-empty">Голосов пока нет.</p>'}`;
+  target.querySelectorAll("[data-delete-vote]").forEach(btn=>btn.addEventListener("click",()=>{
+    const next=readStore(STORE_VOTES,[]).filter(v=>v.id!==btn.dataset.deleteVote);writeStore(STORE_VOTES,next);renderAdminVotes();renderPrizes();toast("Голос удалён.");
+  }));
+}
+const addVoteForm=document.getElementById("adminAddVoteForm");
+if(addVoteForm)addVoteForm.addEventListener("submit",e=>{
+  e.preventDefault();const nomination=Number(document.getElementById("adminVoteNomination").value),handle=document.getElementById("adminVoteCandidate").value;
+  const candidate=allCandidates().find(c=>c.handle===handle);if(!candidate)return;
+  const voter=(document.getElementById("adminVoteVoter").value.trim()||"admin");
+  const votes=readStore(STORE_VOTES,[]);votes.push({id:"admin-"+Date.now()+Math.random().toString(16).slice(2),nomination,candidateHandle:handle,candidateName:candidate.name,voter,created:new Date().toISOString(),manual:true});
+  writeStore(STORE_VOTES,votes);document.getElementById("adminVoteVoter").value="";renderAdminVotes();renderPrizes();toast("Голос добавлен администратором.");
+});
+const addCandidateForm=document.getElementById("adminAddCandidateForm");
+if(addCandidateForm)addCandidateForm.addEventListener("submit",e=>{
+  e.preventDefault();const raw=document.getElementById("adminCandidateHandle").value.trim().replace(/^@/,"");
+  const file=document.getElementById("adminCandidatePhoto").files[0];
+  if(!/^[a-zA-Z0-9_.]{3,30}$/.test(raw)){showAccountMessage("adminCandidateMessage","Проверь ник: 3–30 символов, латиница, цифры, точка или _.");return;}
+  if(allCandidates().some(c=>c.handle.toLowerCase()===raw.toLowerCase())){showAccountMessage("adminCandidateMessage","Такой участник уже есть.");return;}
+  const save=avatar=>{
+    const custom=readStore(STORE_CUSTOM,[]);custom.push({handle:raw,name:"@"+raw,status:"УЧАСТНИК ПРЕМИИ",avatar:avatar||"assets/avatar-01.webp",displayHandle:"@"+raw});
+    writeStore(STORE_CUSTOM,custom);addCandidateForm.reset();showAccountMessage("adminCandidateMessage","Участник добавлен на этом устройстве.",true);refreshCandidateViews();populateAdminVoteSelects();
+  };
+  if(file){if(!file.type.startsWith("image/")){showAccountMessage("adminCandidateMessage","Выбери файл изображения.");return;}const reader=new FileReader();reader.onload=()=>save(reader.result);reader.readAsDataURL(file);}else save("");
+});
+const adminLogout=document.getElementById("adminLogout");
+if(adminLogout)adminLogout.addEventListener("click",()=>{document.getElementById("adminDashboard").hidden=true;refreshAdminGate();toast("Вы вышли из админ-панели.");});
+activeCandidates=currentVisibleCandidates();
+refreshAdminGate();renderAdminUsers();renderAdminCandidates();renderCandidates();renderPrizes();setInterval(renderPrizes,1000);

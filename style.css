@@ -34,3 +34,132 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
 @keyframes panelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:700px){.next-nomination-panel{align-items:flex-start;flex-direction:column}.next-nomination-panel .btn{width:100%}.candidate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.candidate-grid{grid-template-columns:1fr}}
+
+
+/* Registration and admin tools — existing black/red neon visual language */
+.account-grid,.admin-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.account-card{padding:28px;background:linear-gradient(145deg,#151515,#0b0b0b);border:1px solid #342126;min-width:0}
+.account-card h3,.admin-dashboard-head h3{font:600 21px Oswald;letter-spacing:1px;margin:0 0 22px;color:#fff}
+.account-card label{display:block;font:700 9px Manrope;letter-spacing:1.3px;color:#999;margin:15px 0 7px}
+.account-card input{width:100%;padding:13px 14px;background:#090909;color:#fff;border:1px solid #393939;outline:none;font:12px Manrope;margin-bottom:4px}
+.account-card input:focus{border-color:#ff2638;box-shadow:0 0 0 2px #ff263822}
+.account-card .btn{margin-top:17px}
+.account-card form .btn{width:100%}
+.form-message{min-height:16px;color:#ff8790;font-size:10px;line-height:1.6;margin:13px 0 0}
+.form-message.good{color:#8ed6a0}
+.local-notice,.admin-hint{font-size:10px;color:#777;line-height:1.8;margin-top:18px}
+.admin-console{padding:25px;border:1px dashed #493036;background:#0d0b0c}
+.admin-dashboard-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
+.admin-dashboard-head h3{margin:0}
+.admin-list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #292020;font-size:11px;color:#ddd}
+.admin-list-row small{color:#777;font-size:9px}
+.admin-small-btn{background:transparent;color:#ff7b86;border:1px solid #67303a;padding:7px 9px;font:700 9px Manrope;cursor:pointer}
+.admin-small-btn:hover{background:#ff2638;color:#fff}
+.admin-empty{font-size:11px;color:#777}
+@media(max-width:720px){.account-grid,.admin-columns{grid-template-columns:1fr}.admin-console{padding:14px}.admin-dashboard-head{align-items:flex-start;flex-direction:column}.account-card{padding:22px}}
+
+/* Голосование и расширенная локальная админ-панель */
+.next-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.next-actions button:disabled{opacity:.55;cursor:not-allowed}
+.admin-votes-card{margin-top:18px}
+.admin-form{display:grid;gap:9px;margin-top:18px;padding-top:16px;border-top:1px solid #302326}
+.admin-form h4,.admin-subhead{font:600 13px Oswald;letter-spacing:1px;color:#ff5968;margin:0 0 5px}
+.admin-form label{font:600 9px Oswald;letter-spacing:1px;color:#999;margin-top:5px}
+.admin-form input,.admin-form select{width:100%;background:#151515;color:#fff;border:1px solid #393033;padding:11px 12px;font:500 11px Manrope;min-width:0}
+.admin-form input[type=file]{font-size:10px}
+.admin-form .btn{margin-top:7px;justify-self:start}
+.admin-vote-form{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.admin-vote-form label:nth-of-type(3),.admin-vote-form input:nth-of-type(1){grid-column:1/-1}
+.admin-vote-form button{grid-column:1/-1}
+.vote-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}
+.vote-summary-row{padding:12px;background:#141112;border:1px solid #302326;display:grid;gap:8px;font-size:10px;color:#ddd}
+.vote-summary-row>b{color:#ff6673;font:600 12px Oswald}
+.vote-summary-row span,.vote-summary-row small{color:#aaa;font-size:10px}
+.vote-summary-row strong{color:#fff;font-size:13px}
+.admin-subhead{margin:22px 0 8px}
+@media(max-width:720px){.admin-vote-form,.vote-summary{grid-template-columns:1fr}.next-actions{flex-direction:column;align-items:stretch}.next-actions button{width:100%}}
+
+/* Призы и динамичная анимация выбора */
+.topbar nav a[href="#prizes"]{color:#ff5968}
+.candidate-card.vote-selected-pop{animation:votePick .62s cubic-bezier(.2,.85,.25,1)}
+.candidate-card.selected:after{content:"✓ ВЫБРАНО";position:absolute;top:12px;right:12px;padding:6px 9px;background:var(--red);color:white;font:700 9px Oswald;letter-spacing:1px;box-shadow:0 0 18px #ff263888;animation:badgeIn .35s ease-out}
+@keyframes votePick{0%{transform:scale(.97) translateY(0);filter:brightness(1)}45%{transform:scale(1.035) translateY(-7px);filter:brightness(1.35)}100%{transform:scale(1) translateY(-3px);filter:brightness(1)}}
+@keyframes badgeIn{from{opacity:0;transform:translateY(-8px) scale(.8)}to{opacity:1;transform:translateY(0) scale(1)}}
+.next-nomination-panel.vote-confirmed{border-color:#ff2638;box-shadow:0 0 35px #ff263855;animation:confirmGlow .8s ease-out}
+@keyframes confirmGlow{0%{transform:scale(.985);filter:brightness(1.8)}100%{transform:scale(1);filter:brightness(1)}}
+.prizes-section{background:radial-gradient(ellipse at 18% 28%,#2b090d 0%,#0b0b0b 52%);overflow:hidden}
+.prize-intro{display:grid;grid-template-columns:220px 1fr;gap:35px;align-items:center;padding:32px;border:1px solid #51202a;background:linear-gradient(120deg,#1b0b0e,#111);margin-bottom:28px}
+.prize-trophy{width:170px;height:190px;margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;color:#17100a;background:radial-gradient(ellipse at 50% 34%,#fff5b0 0,#e8b94f 28%,#9b5b13 58%,transparent 60%);filter:drop-shadow(0 0 24px #e6a52a66);clip-path:polygon(25% 7%,75% 7%,78% 39%,96% 39%,94% 60%,77% 69%,69% 65%,65% 83%,82% 89%,82% 96%,18% 96%,18% 89%,35% 83%,31% 65%,23% 69%,6% 60%,4% 39%,22% 39%)}
+.prize-trophy span{font-size:38px;color:#fff4bb;text-shadow:0 2px 6px #75400c}
+.prize-trophy b{font:700 20px Oswald;letter-spacing:2px;color:#482908;text-shadow:0 1px 0 #ffe99b}
+.prize-trophy small{font:700 8px Oswald;letter-spacing:1px;color:#482908;margin-top:3px}
+.prize-kicker{font:700 9px Oswald;letter-spacing:2px;color:#ff5968}
+.prize-intro h3{font:700 27px Oswald;letter-spacing:1px;margin:9px 0}
+.prize-intro p{max-width:620px;color:#aaa;font-size:12px;line-height:1.8}
+.prize-status{display:inline-block;margin-top:8px;padding:8px 11px;border:1px solid #71313a;color:#ff9aa3;font:700 9px Oswald;letter-spacing:1px}
+.prize-waiting{padding:42px 20px;text-align:center;border:1px dashed #63303a;background:#120d0e}
+.prize-waiting>span{display:block;font-size:48px;filter:drop-shadow(0 0 18px #e6a52a88);animation:trophyFloat 2.4s ease-in-out infinite}
+.prize-waiting h3{font:600 19px Oswald;letter-spacing:1px;margin:15px 0 8px}
+.prize-waiting p{color:#888;font-size:11px;line-height:1.8}
+@keyframes trophyFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+.prize-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.prize-result-card{display:flex;gap:14px;align-items:center;min-height:110px;padding:18px;border:1px solid #49212a;background:linear-gradient(120deg,#171112,#101010);position:relative;overflow:hidden}
+.prize-result-card:not(.no-winner):before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent,#e9b64d0d,transparent);transform:translateX(-100%);animation:prizeShine 3.5s ease-in-out infinite}
+@keyframes prizeShine{55%,100%{transform:translateX(100%)}}
+.prize-medal{font-size:31px;filter:drop-shadow(0 0 10px #e5ae4288)}
+.prize-result-card small{font:700 9px Oswald;letter-spacing:1px;color:#ff6572}
+.prize-result-card h3{font:600 18px Oswald;margin:5px 0}
+.prize-result-card p{font-size:10px;color:#999;margin:0}
+.prize-winner-label{margin-left:auto;color:#f2c56a;font:700 8px Oswald;letter-spacing:1px;white-space:nowrap}
+.prize-result-card.no-winner{opacity:.72}
+.prize-footnote{font-size:10px;color:#777;margin-top:18px;line-height:1.7}
+@media(max-width:700px){.prize-intro{grid-template-columns:1fr;text-align:center;padding:23px 16px}.prize-intro p{margin-left:auto;margin-right:auto}.prize-results{grid-template-columns:1fr}.prize-result-card{padding:14px}.prize-winner-label{font-size:7px}}
+
+
+/* V8 — кинематографичный выбор номинанта и персональные кубки «Цикл Альфа» */
+.candidate-card{isolation:isolate;transform-style:preserve-3d}
+.candidate-card:before{z-index:0;pointer-events:none;background:linear-gradient(115deg,transparent 15%,#ff26381c 38%,#ffb84d18 50%,transparent 72%);background-size:230% 100%;opacity:.28}
+.candidate-card>*{position:relative;z-index:1}
+.candidate-card.selected{border-color:#ff5968;box-shadow:0 0 0 1px #ff5968,0 0 22px #ff263866,0 0 65px #ff26382b;animation:selectedHover 2.8s ease-in-out infinite}
+.candidate-card.selected:before{opacity:1;animation:selectedSweep 2.4s ease-in-out infinite}
+.candidate-card.selected .candidate-visual{box-shadow:inset 0 0 35px #ff26384a}
+.candidate-card.selected .candidate-avatar{filter:saturate(1.18) contrast(1.05);transform:scale(1.045);transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .4s}
+.candidate-card.selected .candidate-visual:before{content:"";position:absolute;inset:8px;border:1px solid #ff778288;border-radius:50%;box-shadow:0 0 18px #ff263855;animation:avatarHalo 2s ease-out infinite;z-index:2;pointer-events:none}
+.candidate-card.selected .candidate-visual:after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 68%,#ff596866 76%,#ffd477aa 80%,transparent 88%);animation:orbitGlow 3.2s linear infinite;pointer-events:none}
+.candidate-card.vote-selected-pop{animation:cinematicPick .9s cubic-bezier(.16,1,.3,1)}
+.candidate-card.vote-selected-pop .candidate-visual{animation:visualFlash .8s ease-out}
+.candidate-card.vote-selected-pop .candidate-meta h3{text-shadow:0 0 16px #ff5968aa}
+.vote-button{position:relative;overflow:hidden;transition:transform .2s,box-shadow .25s,background .25s}
+.vote-button:before{content:"";position:absolute;inset:-50% auto -50% -70%;width:35%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#ffffff66,transparent);transition:left .55s}
+.vote-button:hover{transform:translateY(-2px);box-shadow:0 7px 25px #ff26384d}
+.vote-button:hover:before{left:140%}
+.candidate-card.selected .vote-button{background:linear-gradient(100deg,#a50e20,#ff3549 52%,#a50e20);box-shadow:0 0 20px #ff263866,inset 0 1px #ffffff55}
+@keyframes cinematicPick{0%{transform:scale(.94) translateY(8px);filter:brightness(.7)}35%{transform:scale(1.045) translateY(-9px);filter:brightness(1.55)}60%{transform:scale(.99) translateY(-2px);filter:brightness(1.2)}100%{transform:scale(1) translateY(-3px);filter:brightness(1)}}
+@keyframes selectedHover{0%,100%{box-shadow:0 0 0 1px #ff5968,0 0 22px #ff263866,0 0 55px #ff263822}50%{box-shadow:0 0 0 2px #ff9aa3,0 0 32px #ff263899,0 0 78px #ff263844}}
+@keyframes selectedSweep{0%,100%{background-position:120% 0}50%{background-position:-130% 0}}
+@keyframes avatarHalo{0%{transform:scale(.86);opacity:.85}100%{transform:scale(1.13);opacity:0}}
+@keyframes orbitGlow{to{transform:rotate(360deg)}}
+@keyframes visualFlash{0%{filter:brightness(1)}30%{filter:brightness(1.8)}100%{filter:brightness(1)}}
+.next-nomination-panel{position:relative;overflow:hidden}
+.next-nomination-panel:after{content:"";position:absolute;top:-80%;left:-35%;width:28%;height:260%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ff667322,#ffe1a044,transparent);animation:panelShine 3.6s ease-in-out infinite;pointer-events:none}
+.next-nomination-panel.vote-confirmed{animation:confirmedPulse 1.1s ease-out}
+@keyframes panelShine{0%,35%{left:-40%}85%,100%{left:130%}}
+@keyframes confirmedPulse{0%{box-shadow:0 0 0 #ff263800}35%{box-shadow:0 0 45px #ff263899,inset 0 0 22px #ff263822}100%{box-shadow:0 0 24px #ff263844}}
+.prize-results{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.prize-result-card{gap:12px;min-height:145px;border-color:#52351c;background:radial-gradient(ellipse at 12% 50%,#6b43151c,transparent 50%),linear-gradient(125deg,#1c1510,#101010 70%);transition:transform .25s,border-color .25s,box-shadow .25s}
+.prize-result-card:hover{transform:translateY(-3px);border-color:#bd873c;box-shadow:0 8px 30px #d49a3b20}
+.prize-bike-wrap{flex:0 0 118px;display:grid;place-items:center;min-height:96px;border-right:1px solid #6b4a253f;padding-right:10px}
+.alpha-bike-trophy{width:100%;max-width:116px;overflow:visible;filter:drop-shadow(0 0 8px #d79a3d55);animation:miniBikeFloat 3s ease-in-out infinite}
+.prize-result-card:nth-child(3n) .alpha-bike-trophy{animation-delay:-.8s}
+.prize-result-card:nth-child(3n + 1) .alpha-bike-trophy{animation-delay:-1.6s}
+.prize-card-copy{min-width:0;flex:1}
+.prize-card-copy h3{font:600 16px Oswald;line-height:1.25;color:#f5d28a;margin:7px 0}
+.prize-card-state{font-size:10px;line-height:1.55;color:#aaa;margin:4px 0}
+.prize-winner-name{font:700 13px Manrope;color:#fff}
+.prize-card-votes{font:700 9px Oswald;letter-spacing:1px;color:#f1c36d;margin:5px 0}
+.prize-result-card.prize-won{border-color:#a97932;box-shadow:inset 0 0 22px #d79a3d12}
+.prize-result-card.no-winner{filter:saturate(.55)}
+.prize-result-card .prize-winner-label{font-size:8px;letter-spacing:1px;white-space:nowrap}
+@keyframes miniBikeFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+@media(max-width:760px){.prize-results{grid-template-columns:1fr}.prize-result-card{min-height:125px}.prize-bike-wrap{flex-basis:100px}.alpha-bike-trophy{max-width:100px}.prize-card-copy h3{font-size:15px}.prize-result-card .prize-winner-label{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.candidate-card.selected,.candidate-card.vote-selected-pop,.candidate-card.selected:before,.candidate-card.selected .candidate-visual:before,.candidate-card.selected .candidate-visual:after,.next-nomination-panel:after,.alpha-bike-trophy{animation:none!important;transition:none!important}}
