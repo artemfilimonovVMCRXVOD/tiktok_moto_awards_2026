@@ -24,6 +24,7 @@ create table if not exists public.candidates (
   tiktok_handle text not null,
   tiktok_url text,
   motorcycle_photo_url text,
+  avatar_url text,
   description text not null default '',
   status text not null default 'pending' check (status in ('pending','approved','rejected')),
   created_at timestamptz not null default now()
@@ -537,3 +538,40 @@ set login_key = 'tiktok:_.artemcik._',
     contact_method = 'tiktok',
     contact_value = '_.artemcik._'
 where role = 'admin' and display_name = '_.artemcik._';
+
+
+-- Shared participant directory and public avatar storage.
+alter table public.candidates add column if not exists avatar_url text;
+create unique index if not exists candidates_nomination_handle_unique
+  on public.candidates (nomination_id, lower(tiktok_handle));
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('candidate-avatars', 'candidate-avatars', true, 5242880, array['image/jpeg','image/png','image/webp','image/gif'])
+on conflict (id) do update set public = excluded.public,
+  file_size_limit = excluded.file_size_limit,
+  allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "Candidate avatars public read" on storage.objects;
+create policy "Candidate avatars public read" on storage.objects
+for select to anon, authenticated using (bucket_id = 'candidate-avatars');
+drop policy if exists "Candidate avatars admin upload" on storage.objects;
+create policy "Candidate avatars admin upload" on storage.objects
+for insert to authenticated with check (
+  bucket_id = 'candidate-avatars' and
+  exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin')
+);
+drop policy if exists "Candidate avatars admin update" on storage.objects;
+create policy "Candidate avatars admin update" on storage.objects
+for update to authenticated using (
+  bucket_id = 'candidate-avatars' and
+  exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin')
+) with check (
+  bucket_id = 'candidate-avatars' and
+  exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin')
+);
+drop policy if exists "Candidate avatars admin delete" on storage.objects;
+create policy "Candidate avatars admin delete" on storage.objects
+for delete to authenticated using (
+  bucket_id = 'candidate-avatars' and
+  exists (select 1 from public.profiles p where p.id = auth.uid() and p.role = 'admin')
+);
