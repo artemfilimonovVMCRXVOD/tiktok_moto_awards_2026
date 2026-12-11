@@ -67,7 +67,12 @@
     const button = registerForm.querySelector('button[type="submit"]');
     if (button) { button.disabled = true; button.textContent = "Создаём аккаунт…"; }
     const { data, error } = await client.auth.signUp({
-      email, password, options: { data: { name: username } }
+      email,
+      password,
+      options: {
+        data: { name: username },
+        emailRedirectTo: "https://artemfilimonovvmcrxvod.github.io/tiktok_moto_awards_2026/"
+      }
     });
     if (button) { button.disabled = false; button.textContent = "Создать аккаунт ↗"; }
     if (error) return msg("registerMessage", error.message);
