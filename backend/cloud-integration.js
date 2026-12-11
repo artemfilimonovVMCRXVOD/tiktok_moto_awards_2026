@@ -85,6 +85,30 @@
     }
   }, true);
 
+  // Resend confirmation for an existing, unconfirmed email account.
+  const resendForm = $("resendConfirmationForm");
+  resendForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const email = $("resendEmail")?.value.trim() || "";
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+      return msg("resendMessage", "Укажи действующий адрес электронной почты.");
+    }
+    const button = resendForm.querySelector('button[type="submit"]');
+    if (button) { button.disabled = true; button.textContent = "Отправляем…"; }
+    const { error } = await client.auth.resend({
+      type: "signup",
+      email,
+      options: {
+        emailRedirectTo: "https://artemfilimonovvmcrxvod.github.io/tiktok_moto_awards_2026/"
+      }
+    });
+    if (button) { button.disabled = false; button.textContent = "Отправить письмо ещё раз ↗"; }
+    if (error) return msg("resendMessage", error.message);
+    resendForm.reset();
+    msg("resendMessage", "Если для этого адреса есть неподтверждённый аккаунт, письмо отправлено. Проверь входящие и папку «Спам».", true);
+  }, true);
+
   const loginForm = $("loginForm");
   loginForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
