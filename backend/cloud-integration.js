@@ -64,6 +64,8 @@
         adminDash.querySelector(".admin-votes-card")?.setAttribute("hidden", "");
       }
       await renderPendingRegistrations();
+      await ensureCloudAdminCandidatesPanel();
+      await refreshCloudCandidates();
       await ensureCloudAdminVotesPanel();
       await renderCloudAdminVotes();
     } else {
@@ -133,13 +135,172 @@
       <p class="form-message" id="pendingAdminMessage" aria-live="polite"></p>`;
     $("adminDashboard").prepend(panel);
   }
+  async function refreshCloudCandidates() {
+    const { data, error } = await client.from("candidates")
+      .select("display_name,tiktok_handle,avatar_url,status")
+      .eq("status", "approved").order("display_name").limit(1000);
+    if (error) {
+      console.warn("[TMA] Shared candidate list unavailable:", error.message);
+      return;
+    }
+    const unique = new Map();
+    (data || []).forEach(row => {
+      const handle = cleanHandle(row.tiktok_handle);
+      if (!handle || unique.has(handle)) return;
+      unique.set(handle, {
+        handle,
+        name: row.display_name || "@" + handle,
+        displayHandle: "@" + handle,
+        status: "УЧАСТНИК ПРЕМИИ",
+        avatar: row.avatar_url || "assets/avatar-01.webp",
+        cloud: true
+      });
+    });
+    if (typeof window.tmaSetCloudCandidates === "function")
+      window.tmaSetCloudCandidates([...unique.values()]);
+  }
+
+  async function uploadCandidateAvatar(file, handle) {
+    if (!file) return null;
+    if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type) || file.size > 5 * 1024 * 1024)
+      throw new Error("Фото должно быть JPG, PNG, WebP или GIF и не больше 5 МБ.");
+    const extension = ({ "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp", "image/gif":"gif" })[file.type];
+    const random = window.crypto?.randomUUID?.() || (Date.now() + "-" + Math.random().toString(16).slice(2));
+    const path = cleanHandle(handle) + "/" + random + "." + extension;
+    const { error } = await client.storage.from("candidate-avatars").upload(path, file, {
+      cacheControl: "31536000", upsert: false, contentType: file.type
+    });
+    if (error) throw new Error("Не удалось загрузить фото: " + error.message);
+    return client.storage.from("candidate-avatars").getPublicUrl(path).data.publicUrl;
+  }
+
+  async function refreshCloudAdminCandidatesList() {
+    const target = $("cloudAdminCandidatesList");
+    if (!target) return;
+    const { data, error } = await client.from("candidates")
+      .select("display_name,tiktok_handle,status")
+      .order("display_name").limit(1000);
+    if (error) {
+      target.innerHTML = '<p class="admin-empty">Не удалось загрузить участников из базы.</p>';
+      return;
+    }
+    const unique = new Map();
+    (data || []).forEach(row => {
+      const handle = cleanHandle(row.tiktok_handle);
+      if (!handle) return;
+      const item = unique.get(handle) || { name: row.display_name || "@" + handle, count: 0, status: row.status };
+      item.count++;
+      if (row.status === "approved") item.status = "approved";
+      unique.set(handle, item);
+    });
+    const rows = [...unique.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
+    target.innerHTML = rows.length
+      ? rows.map(([handle,item]) => '<div class="admin-list-row"><span><b>' + escapeHtml(item.name) + '</b><small style="display:block">@' + escapeHtml(handle) + ' · ' + item.count + ' номинаций · ' + (item.status === "approved" ? "допущен" : "не допущен") + '</small></span></div>').join("")
+      : '<p class="admin-empty">Пока нет участников в облачной базе.</p>';
+  }
+
+  async function addCandidateToCloud(handle, avatarUrl) {
+    const result = await client.functions.invoke("admin-votes", {
+      body: { action: "add_candidate", handle, avatar_url: avatarUrl || null }
+    });
+    if (result.error || result.data?.error)
+      throw new Error(await readableFunctionError(result.error, result.data));
+    return result.data;
+  }
+
+  async function migrateLocalCandidatesToCloud() {
+    if (localStorage.getItem("tma2026_cloud_candidate_migration_v1") === "done") return;
+    let legacy = [];
+    try { legacy = JSON.parse(localStorage.getItem("tma2026_custom_candidates") || "[]"); } catch {}
+    if (!Array.isArray(legacy) || !legacy.length) {
+      localStorage.setItem("tma2026_cloud_candidate_migration_v1", "done");
+      return;
+    }
+    for (const candidate of legacy) {
+      const handle = cleanHandle(candidate?.handle);
+      if (!/^[a-z0-9_.]{3,30}$/.test(handle)) continue;
+      let avatarUrl = null;
+      if (typeof candidate.avatar === "string" && candidate.avatar.startsWith("data:image/")) {
+        try {
+          const blob = await (await fetch(candidate.avatar)).blob();
+          const file = new File([blob], handle + ".image", { type: blob.type });
+          avatarUrl = await uploadCandidateAvatar(file, handle);
+        } catch (error) {
+          console.warn("[TMA] Old candidate photo migration skipped:", error);
+        }
+      } else if (typeof candidate.avatar === "string" && candidate.avatar.startsWith("https://")) {
+        avatarUrl = candidate.avatar;
+      }
+      await addCandidateToCloud(handle, avatarUrl);
+    }
+    localStorage.setItem("tma2026_cloud_candidate_migration_v1", "done");
+  }
+
+  async function ensureCloudAdminCandidatesPanel() {
+    const dashboard = $("adminDashboard");
+    if (!dashboard) return;
+    let panel = $("cloudCandidateAdminPanel");
+    if (!panel) {
+      panel = document.createElement("section");
+      panel.className = "account-card";
+      panel.id = "cloudCandidateAdminPanel";
+      panel.style.cssText = "margin:20px 0";
+      panel.innerHTML = '<h3>УЧАСТНИКИ ПРЕМИИ</h3><p class="admin-hint">Добавляй участника один раз — он появится в списке на всех устройствах и во всех 15 номинациях.</p><form id="cloudAddCandidateForm" class="admin-form"><label for="cloudCandidateHandle">ТИКТОК-НИК</label><input id="cloudCandidateHandle" placeholder="@username" autocomplete="off" autocapitalize="none" spellcheck="false" required><label for="cloudCandidatePhoto">ФОТО АВАТАРА (НЕОБЯЗАТЕЛЬНО, ДО 5 МБ)</label><input id="cloudCandidatePhoto" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><button class="btn btn-red" type="submit">Добавить участника во все номинации</button></form><p class="form-message" id="cloudCandidateMessage" aria-live="polite"></p><h4 class="admin-subhead">ОБЩИЙ СПИСОК</h4><div id="cloudAdminCandidatesList"><p class="admin-empty">Загружаем участников…</p></div>';
+      const pending = $("pendingRegistrationsPanel");
+      if (pending) pending.after(panel); else dashboard.prepend(panel);
+      $("cloudAddCandidateForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const form = e.currentTarget;
+        const button = form.querySelector('button[type="submit"]');
+        const handle = cleanHandle($("cloudCandidateHandle").value);
+        const file = $("cloudCandidatePhoto").files[0];
+        if (!/^[a-z0-9_.]{3,30}$/.test(handle)) {
+          msg("cloudCandidateMessage", "Ник: 3–30 символов, латиница, цифры, точка или _.");
+          return;
+        }
+        button.disabled = true;
+        try {
+          let avatarUrl = null;
+          if (file) avatarUrl = await uploadCandidateAvatar(file, handle);
+          const saved = await addCandidateToCloud(handle, avatarUrl);
+          form.reset();
+          msg("cloudCandidateMessage", saved.already_exists
+            ? "Участник уже был в общей базе. Данные синхронизированы."
+            : "Участник сохранён в общей базе и добавлен во все номинации.", true);
+          await refreshCloudCandidates();
+          await refreshCloudAdminCandidatesList();
+          const nominationSelect = $("cloudAdminVoteNomination");
+          const candidateSelect = $("cloudAdminVoteCandidate");
+          if (nominationSelect && candidateSelect) {
+            const rows = await client.from("candidates").select("id,display_name,tiktok_handle")
+              .eq("nomination_id", nominationSelect.value).eq("status", "approved").order("display_name");
+            if (!rows.error) candidateSelect.innerHTML = (rows.data || []).map(x =>
+              '<option value="' + escapeHtml(x.id) + '">' + escapeHtml(x.display_name) + ' · @' + escapeHtml(x.tiktok_handle) + '</option>'
+            ).join("");
+          }
+        } catch (error) {
+          msg("cloudCandidateMessage", error.message || "Не удалось добавить участника.");
+        } finally {
+          button.disabled = false;
+        }
+      });
+    }
+    try {
+      await migrateLocalCandidatesToCloud();
+    } catch (error) {
+      console.warn("[TMA] Legacy local candidate migration failed:", error);
+      msg("cloudCandidateMessage", "Не удалось перенести старые локальные записи: " + (error.message || "ошибка"));
+    }
+    await refreshCloudAdminCandidatesList();
+  }
+
   async function ensureCloudAdminVotesPanel() {
     const dashboard = $("adminDashboard");
     if (!dashboard || $("cloudVoteAdminPanel")) return;
     const panel = document.createElement("section");
     panel.className = "account-card"; panel.id = "cloudVoteAdminPanel"; panel.style.cssText = "margin:20px 0";
     panel.innerHTML = '<h3>ГОЛОСА И РЕЗУЛЬТАТЫ</h3><p class="admin-hint">Облачные голоса. Можно добавить голос вручную или удалить ошибочный. Ручные голоса помечаются отдельно.</p><form id="cloudAdminAddVoteForm" class="admin-form admin-vote-form"><label for="cloudAdminVoteNomination">НОМИНАЦИЯ</label><select id="cloudAdminVoteNomination" required></select><label for="cloudAdminVoteCandidate">УЧАСТНИК</label><select id="cloudAdminVoteCandidate" required></select><button class="btn btn-red" type="submit">Добавить голос вручную</button></form><p class="form-message" id="cloudAdminVoteMessage" aria-live="polite"></p><div id="cloudAdminVoteSummary"></div><h4 class="admin-subhead">ЖУРНАЛ ГОЛОСОВ</h4><div id="cloudAdminVoteLog"><p class="admin-empty">Загружаем голоса…</p></div>';
-    const pending = $("pendingRegistrationsPanel"); if (pending) pending.after(panel); else dashboard.append(panel);
+    const anchor = $("cloudCandidateAdminPanel") || $("pendingRegistrationsPanel"); if (anchor) anchor.after(panel); else dashboard.append(panel);
     const n = await client.from("nominations").select("id,title,sort_order").order("sort_order");
     const ns = $("cloudAdminVoteNomination");
     if (n.error || !ns) { msg("cloudAdminVoteMessage", "Не удалось загрузить номинации."); return; }
@@ -398,8 +559,10 @@
     setTimeout(updateSessionUI, 0);
   });
   updateSessionUI();
+  refreshCloudCandidates();
   refreshCloudTallies();
   setInterval(refreshCloudTallies, 30000);
+  setInterval(refreshCloudCandidates, 30000);
 
   // Show explicit cloud status rather than claiming that a local-only admin panel is secure.
   const localNotice = document.querySelector("#account .local-notice");
