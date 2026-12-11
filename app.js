@@ -151,7 +151,7 @@ const prizeNames = [
   "Кубок «Альфа Медиа»","Кубок «Альфа Обзор»","Кубок «Альфа Мастер»",
   "Кубок «Альфа Момент»","Кубок «Альфа Тур»","Кубок «Альфа Старт»",
   "Кубок «Альфа Монтаж»","Кубок «Альфа Кастом»","Кубок «Альфа Юмор»",
-  "Кубок «Альфа Клип»","Кубок «Альфа Команда»","Кубок «Альфа Драйв»"
+  "Кубок «Альфа Клип»","Кубок «Альфа Команда»","ГЛАВНЫЙ ПРИЗ — АВТОМОБИЛЬ"
 ];
 function alphaBikeTrophy(){
   return `<svg class="alpha-bike-trophy" viewBox="0 0 180 112" role="img" aria-label="Кубок в форме мотоцикла Альфа">
@@ -164,6 +164,17 @@ function alphaBikeTrophy(){
     <path d="M78 40l-8-12h21l8 12M104 37l13-8 11 2" fill="none" stroke="#ffe59a" stroke-width="5" stroke-linecap="round"/>
     <path d="M80 53h21l9 8H75z" fill="#ffdf83" opacity=".8"/>
     <path d="M90 10l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#fff0a8"/>
+  </svg>`;
+}
+function alphaCarPrize(){
+  return `<svg class="alpha-car-prize" viewBox="0 0 220 120" role="img" aria-label="Автомобиль — главный приз">
+    <defs><linearGradient id="carRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7882"/><stop offset=".48" stop-color="#e51e35"/><stop offset="1" stop-color="#720013"/></linearGradient></defs>
+    <path d="M31 72l13-27c4-8 12-13 22-14l65-5c13-1 24 5 31 16l17 25 15 7v22H17V78z" fill="url(#carRed)" stroke="#ff9aa2" stroke-width="2.5"/>
+    <path d="M67 39l-13 26h54V31l-31 2c-4 0-8 2-10 6zm50-8v34h58l-15-22c-4-7-11-11-19-12z" fill="#171b24" stroke="#ff9aa2" stroke-width="2"/>
+    <path d="M20 78h183" stroke="#ffd98b" stroke-width="3"/><path d="M28 72h13m139 0h12" stroke="#fff1c7" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="60" cy="94" r="17" fill="#090909" stroke="#e8bd67" stroke-width="5"/><circle cx="60" cy="94" r="6" fill="#b9b9b9"/>
+    <circle cx="163" cy="94" r="17" fill="#090909" stroke="#e8bd67" stroke-width="5"/><circle cx="163" cy="94" r="6" fill="#b9b9b9"/>
+    <path d="M95 14l5-9 5 9 10 2-8 7 2 10-9-5-9 5 2-10-8-7z" fill="#ffe59a"/>
   </svg>`;
 }
 function renderPrizes(){
@@ -192,11 +203,12 @@ function renderPrizes(){
     } else if(finished&&sorted.length){
       const [handle,count]=sorted[0],winner=candidatesByHandle.get(handle);
       resultText=winner?.name||handle;
-      winnerMarkup=`<p class="prize-card-state prize-winner-name">${escapeHtml(resultText)}</p><p class="prize-card-votes">${count} голос(ов) · ПОБЕДИТЕЛЬ</p>`;
+      const winnerNick=winner?.displayHandle||("@"+handle);
+      winnerMarkup=`<p class="prize-card-state prize-winner-name">${escapeHtml(resultText)}</p><p class="prize-card-nick">НИК ПОБЕДИТЕЛЯ: <strong>${escapeHtml(winnerNick)}</strong></p><p class="prize-card-votes">${count} голос(ов) · ВИРТУАЛЬНЫЙ ПРИЗ ВЫДАН</p>`;
       resultClass="prize-won";
     }
     return `<article class="prize-result-card ${resultClass}">
-      <div class="prize-bike-wrap">${alphaBikeTrophy()}</div>
+      <div class="prize-bike-wrap">${i===14?alphaCarPrize():alphaBikeTrophy()}</div>
       <div class="prize-card-copy">
         <small>${String(i+1).padStart(2,"0")} · ${escapeHtml(name)}</small>
         <h3>${escapeHtml(prizeNames[i]||"Кубок «Цикл Альфа»")}</h3>
@@ -205,10 +217,13 @@ function renderPrizes(){
       ${finished&&sorted.length&&!(sorted.length>1&&sorted[0][1]===sorted[1][1])?'<b class="prize-winner-label">🏆 ВЫИГРАН</b>':''}
     </article>`;
   }).join("");
+  renderWinners();
 }
 // Регистрация, голосование и локальная админ-панель.
 const STORE_USERS = "tma2026_users";
 const STORE_ADMIN = "tma2026_admin_hash";
+// Фиксированный пароль администратора, заданный владельцем сайта.
+if(!localStorage.getItem(STORE_ADMIN)) localStorage.setItem(STORE_ADMIN,"f459d4f6f24cc8dda14d54e18127a52f4c6575199fe8e4802ecdb040bf756526");
 const STORE_HIDDEN = "tma2026_hidden_candidates";
 const STORE_CUSTOM = "tma2026_custom_candidates";
 const STORE_VOTES = "tma2026_votes";
@@ -222,7 +237,44 @@ function showAccountMessage(id, message, good=false){const el=document.getElemen
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function allCandidates(){return [...candidates,...readStore(STORE_CUSTOM,[])];}
 function currentVisibleCandidates(){const hidden=readStore(STORE_HIDDEN,[]);return allCandidates().filter(c=>!hidden.includes(c.handle));}
-function refreshCandidateViews(){activeCandidates=currentVisibleCandidates();renderCandidates();renderAdminCandidates();}
+function refreshCandidateViews(){
+// Автоматическая публикация итогов и виртуальных наград после дедлайна.
+function getAwardResults(){
+  const votes=readStore("tma2026_votes",[]);
+  const people=new Map(allCandidates().map(c=>[c.handle,c]));
+  return nominations.map((name,i)=>{
+    const tally={};
+    votes.filter(v=>Number(v.nomination)===i).forEach(v=>{
+      tally[v.candidateHandle]=(tally[v.candidateHandle]||0)+1;
+    });
+    const sorted=Object.entries(tally).sort((a,b)=>b[1]-a[1]);
+    if(!sorted.length)return {nomination:name,index:i,status:"empty"};
+    if(sorted.length>1&&sorted[0][1]===sorted[1][1])return {nomination:name,index:i,status:"tie"};
+    const [handle,count]=sorted[0],person=people.get(handle);
+    return {nomination:name,index:i,status:"winner",handle,count,nick:person?.displayHandle||("@"+handle),name:person?.name||("@"+handle)};
+  });
+}
+function renderWinners(){
+  const content=document.getElementById("winnersContent");
+  if(!content)return;
+  if(Date.now()<AWARD_DEADLINE){
+    content.innerHTML='<h2>СКОРО<br><em>ЗДЕСЬ БУДУТ ИМЕНА.</em></h2><p>После окончания таймера победители появятся здесь автоматически, а их виртуальные награды откроются в разделе «Призы».</p>';
+    return;
+  }
+  const results=getAwardResults();
+  const winners=results.filter(r=>r.status==="winner");
+  content.innerHTML=`<h2>ПОБЕДИТЕЛИ<br><em>ОБЪЯВЛЕНЫ!</em></h2>
+    <p>Итоги автоматически рассчитаны по голосам после завершения таймера. Виртуальные награды выданы.</p>
+    <div class="winner-mini-list">${results.map(r=>r.status==="winner"
+      ? `<div class="winner-mini-row"><b>${String(r.index+1).padStart(2,"0")}</b><span>${escapeHtml(r.nomination)}</span><strong>${escapeHtml(r.nick)}</strong></div>`
+      : `<div class="winner-mini-row winner-no-result"><b>${String(r.index+1).padStart(2,"0")}</b><span>${escapeHtml(r.nomination)}</span><strong>${r.status==="tie"?"НИЧЬЯ":"НЕТ ГОЛОСОВ"}</strong></div>`
+    ).join("")}</div>`;
+  const panel=document.getElementById("winnersPanel");
+  if(panel)panel.classList.add("winners-announced");
+}
+
+
+activeCandidates=currentVisibleCandidates();renderCandidates();renderAdminCandidates();}
 
 const registerForm=document.getElementById("registerForm");
 if(registerForm) registerForm.addEventListener("submit",async e=>{
@@ -237,16 +289,31 @@ if(registerForm) registerForm.addEventListener("submit",async e=>{
   if(users.some(u=>u.username.toLowerCase()===username.toLowerCase())){showAccountMessage("registerMessage","Такой ник уже зарегистрирован.");return;}
   const hash=await passwordDigest(password); users.push({username,hash,created:new Date().toISOString()}); writeStore(STORE_USERS,users);
   localStorage.setItem("tma2026_current_user",username);
-  registerForm.reset(); showAccountMessage("registerMessage","Регистрация выполнена. Ты автоматически вошёл в аккаунт.",true); renderAdminUsers();
+  registerForm.reset(); showAccountMessage("registerMessage","Регистрация выполнена. Ты автоматически вошёл в аккаунт.",true); refreshAccountSession(); renderAdminUsers();
 });
 const loginForm=document.getElementById("loginForm");
 if(loginForm) loginForm.addEventListener("submit",async e=>{
   e.preventDefault(); const username=document.getElementById("loginUsername").value.trim(); const password=document.getElementById("loginPassword").value;
   const hash=await passwordDigest(password); const user=readStore(STORE_USERS,[]).find(u=>u.username.toLowerCase()===username.toLowerCase()&&u.hash===hash);
   if(!user){showAccountMessage("loginMessage","Неверный ник или пароль.");return;}
-  localStorage.setItem("tma2026_current_user",user.username); showAccountMessage("loginMessage","Вход выполнен: @"+user.username,true); document.getElementById("loginForm").reset();
+  localStorage.setItem("tma2026_current_user",user.username); showAccountMessage("loginMessage","Вход выполнен: @"+user.username,true); document.getElementById("loginForm").reset(); refreshAccountSession();
 });
 
+function refreshAccountSession(){
+  const panel=document.getElementById("accountSession");
+  if(!panel)return;
+  const username=localStorage.getItem("tma2026_current_user");
+  const user=readStore(STORE_USERS,[]).find(u=>u.username.toLowerCase()===String(username||"").toLowerCase());
+  if(!user){panel.hidden=true;return;}
+  panel.hidden=false;
+  panel.innerHTML=`<div><span class="session-kicker">АККАУНТ СОХРАНЁН</span><strong>Ты вошёл как @${escapeHtml(user.username)}</strong><small>При следующем открытии сайта вход восстановится автоматически в этом же браузере.</small></div><button class="btn btn-outline" id="accountLogout" type="button">Выйти</button>`;
+  const logout=document.getElementById("accountLogout");
+  if(logout)logout.addEventListener("click",()=>{
+    localStorage.removeItem("tma2026_current_user");
+    refreshAccountSession();
+    showAccountMessage("loginMessage","Ты вышел из аккаунта.");
+  });
+}
 const adminSetup=document.getElementById("adminSetupForm"), adminLogin=document.getElementById("adminLoginForm");
 function refreshAdminGate(){const exists=!!localStorage.getItem(STORE_ADMIN);document.getElementById("adminSetupWrap").hidden=exists;document.getElementById("adminLoginWrap").hidden=!exists;}
 if(adminSetup) adminSetup.addEventListener("submit",async e=>{
@@ -315,4 +382,31 @@ if(addCandidateForm)addCandidateForm.addEventListener("submit",e=>{
 const adminLogout=document.getElementById("adminLogout");
 if(adminLogout)adminLogout.addEventListener("click",()=>{document.getElementById("adminDashboard").hidden=true;refreshAdminGate();toast("Вы вышли из админ-панели.");});
 activeCandidates=currentVisibleCandidates();
+refreshAccountSession();
 refreshAdminGate();renderAdminUsers();renderAdminCandidates();renderCandidates();renderPrizes();setInterval(renderPrizes,1000);
+
+// Motorcycle squish: delegated handlers work even when the main app initializes late.
+(function(){
+  function squashMoto(bike){
+    if(!bike || bike.dataset.squishBusy==="1") return;
+    bike.dataset.squishBusy="1";
+    bike.classList.remove("squishing");
+    void bike.offsetWidth;
+    bike.classList.add("squishing");
+    bike.setAttribute("aria-pressed","true");
+    window.setTimeout(function(){
+      bike.classList.remove("squishing");
+      bike.setAttribute("aria-pressed","false");
+      bike.dataset.squishBusy="0";
+    },760);
+  }
+  document.addEventListener("click",function(event){
+    const bike=event.target.closest && event.target.closest("#motoSquishTab");
+    if(bike){event.preventDefault();squashMoto(bike);}
+  });
+  document.addEventListener("keydown",function(event){
+    if(event.key!=="Enter" && event.key!==" ") return;
+    const bike=event.target.closest && event.target.closest("#motoSquishTab");
+    if(bike){event.preventDefault();squashMoto(bike);}
+  });
+})();
