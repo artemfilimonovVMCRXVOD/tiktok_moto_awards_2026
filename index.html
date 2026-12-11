@@ -119,6 +119,13 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
           <button class="btn btn-outline" type="submit">Войти в аккаунт ↗</button><p class="form-message" id="loginMessage" aria-live="polite"></p>
         </form>
       </div>
+      <form class="account-card" id="resendConfirmationForm" style="max-width:520px;margin:22px auto 0">
+        <h3>НЕ ПРИШЛО ПИСЬМО?</h3>
+        <label for="resendEmail">EMAIL, УКАЗАННЫЙ ПРИ РЕГИСТРАЦИИ</label>
+        <input id="resendEmail" type="email" autocomplete="email" placeholder="name@example.com" required>
+        <button class="btn btn-outline" type="submit">Отправить письмо ещё раз ↗</button>
+        <p class="form-message" id="resendMessage" aria-live="polite"></p>
+      </form>
       <div id="accountSession" class="account-session" hidden aria-live="polite"></div>
       <p class="local-notice">Облачная регистрация и голосование работают через Supabase после применения SQL-схемы владельцем проекта.</p>
     </section>
