@@ -235,7 +235,12 @@ function passwordDigest(value){
 }
 function showAccountMessage(id, message, good=false){const el=document.getElementById(id);if(el){el.textContent=message;el.className="form-message"+(good?" good":"");}}
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function allCandidates(){return [...candidates,...readStore(STORE_CUSTOM,[])];}
+function allCandidates(){
+  const combined=[...candidates,...readStore(STORE_CUSTOM,[]),...(Array.isArray(window.tmaCloudCandidates)?window.tmaCloudCandidates:[])];
+  const unique=new Map();
+  combined.forEach(c=>{if(c?.handle){const key=String(c.handle).toLowerCase();if(!unique.has(key))unique.set(key,c);}});
+  return [...unique.values()];
+}
 function currentVisibleCandidates(){const hidden=readStore(STORE_HIDDEN,[]);return allCandidates().filter(c=>!hidden.includes(c.handle));}
 function refreshCandidateViews(){
 // Автоматическая публикация итогов и виртуальных наград после дедлайна.
@@ -275,6 +280,13 @@ function renderWinners(){
 
 
 activeCandidates=currentVisibleCandidates();renderCandidates();renderAdminCandidates();}
+window.tmaSetCloudCandidates=function(list){
+  window.tmaCloudCandidates=Array.isArray(list)?list.filter(c=>c&&c.handle):[];
+  activeCandidates=currentVisibleCandidates();
+  selectedCandidate=null;
+  renderCandidates();
+  if(typeof renderPrizes==="function")renderPrizes();
+};
 
 const registerForm=document.getElementById("registerForm");
 if(registerForm) registerForm.addEventListener("submit",async e=>{
