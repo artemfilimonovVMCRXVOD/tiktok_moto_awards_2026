@@ -417,3 +417,62 @@ set display_name = excluded.display_name,
 
 -- After registering your own account, replace the UUID below with its auth.users id:
 -- update public.profiles set role = 'admin' where id = 'YOUR-AUTH-USER-UUID';
+
+
+-- Username-only login for TikTok Moto Awards.
+alter table public.profiles
+  add column if not exists login_key text,
+  add column if not exists login_failed_attempts integer not null default 0,
+  add column if not exists login_locked_until timestamptz;
+create unique index if not exists profiles_login_key_uidx
+  on public.profiles (login_key) where login_key is not null;
+create table if not exists public.auth_rate_limits (
+  bucket_hash text primary key,
+  window_started_at timestamptz not null default now(),
+  attempts integer not null default 0
+);
+alter table public.auth_rate_limits enable row level security;
+revoke all on public.auth_rate_limits from anon, authenticated;
+grant all on public.auth_rate_limits to service_role;
+create or replace function public.tma_rate_limit(
+  p_bucket_hash text, p_max_attempts integer, p_window_seconds integer
+) returns boolean language plpgsql security definer set search_path = '' as $$
+declare v_attempts integer;
+begin
+  insert into public.auth_rate_limits (bucket_hash, window_started_at, attempts)
+  values (p_bucket_hash, now(), 1)
+  on conflict (bucket_hash) do update
+    set attempts = case when public.auth_rate_limits.window_started_at <= now() - make_interval(secs => p_window_seconds)
+      then 1 else public.auth_rate_limits.attempts + 1 end,
+        window_started_at = case when public.auth_rate_limits.window_started_at <= now() - make_interval(secs => p_window_seconds)
+      then now() else public.auth_rate_limits.window_started_at end
+  returning attempts into v_attempts;
+  return v_attempts <= p_max_attempts;
+end;
+$$;
+revoke all on function public.tma_rate_limit(text, integer, integer) from public, anon, authenticated;
+grant execute on function public.tma_rate_limit(text, integer, integer) to service_role;
+
+create or replace function private.handle_new_tma_user()
+returns trigger language plpgsql security definer set search_path = '' as $function$
+begin
+  insert into public.profiles
+    (id, display_name, role, email, contact_method, contact_value, approval_status)
+  values (
+    new.id,
+    nullif(new.raw_user_meta_data->>'name',''),
+    'voter',
+    case when new.email like '%@auth.tiktok-moto-awards.invalid' then null else new.email end,
+    case when new.raw_user_meta_data->>'contact_method' in ('tiktok','telegram')
+      then new.raw_user_meta_data->>'contact_method' else null end,
+    nullif(new.raw_user_meta_data->>'contact_value',''),
+    'pending'
+  )
+  on conflict (id) do update set
+    display_name = coalesce(excluded.display_name, public.profiles.display_name),
+    email = coalesce(excluded.email, public.profiles.email),
+    contact_method = coalesce(excluded.contact_method, public.profiles.contact_method),
+    contact_value = coalesce(excluded.contact_value, public.profiles.contact_value);
+  return new;
+end;
+$function$;
