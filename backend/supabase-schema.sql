@@ -510,3 +510,10 @@ end;
 $$;
 revoke all on function public.tma_rate_limit(text, integer, integer) from public, anon, authenticated;
 grant execute on function public.tma_rate_limit(text, integer, integer) to service_role;
+
+-- Assign the pre-existing owner account its platform-qualified username without changing its UUID.
+update public.profiles
+set login_key = 'tiktok:_.artemcik._',
+    contact_method = 'tiktok',
+    contact_value = '_.artemcik._'
+where role = 'admin' and display_name = '_.artemcik._';
