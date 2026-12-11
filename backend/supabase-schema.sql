@@ -476,3 +476,37 @@ begin
   return new;
 end;
 $function$;
+
+
+-- Final hardening for username-only login: rate-limit buckets stay in private schema.
+create schema if not exists private;
+create table if not exists private.auth_rate_limits (
+  bucket_hash text primary key,
+  window_started_at timestamptz not null default now(),
+  attempts integer not null default 0
+);
+alter table private.auth_rate_limits enable row level security;
+revoke all on private.auth_rate_limits from public, anon, authenticated;
+grant all on private.auth_rate_limits to service_role;
+drop table if exists public.auth_rate_limits;
+alter table public.profiles
+  drop column if exists login_failed_attempts,
+  drop column if exists login_locked_until;
+create or replace function public.tma_rate_limit(
+  p_bucket_hash text, p_max_attempts integer, p_window_seconds integer
+) returns boolean language plpgsql security definer set search_path = '' as $$
+declare v_attempts integer;
+begin
+  insert into private.auth_rate_limits (bucket_hash, window_started_at, attempts)
+  values (p_bucket_hash, now(), 1)
+  on conflict (bucket_hash) do update
+    set attempts = case when private.auth_rate_limits.window_started_at <= now() - make_interval(secs => p_window_seconds)
+      then 1 else private.auth_rate_limits.attempts + 1 end,
+        window_started_at = case when private.auth_rate_limits.window_started_at <= now() - make_interval(secs => p_window_seconds)
+      then now() else private.auth_rate_limits.window_started_at end
+  returning attempts into v_attempts;
+  return v_attempts <= p_max_attempts;
+end;
+$$;
+revoke all on function public.tma_rate_limit(text, integer, integer) from public, anon, authenticated;
+grant execute on function public.tma_rate_limit(text, integer, integer) to service_role;
