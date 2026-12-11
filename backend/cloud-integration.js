@@ -137,7 +137,7 @@
     const dashboard = $("adminDashboard");
     if (!dashboard || $("cloudVoteAdminPanel")) return;
     const panel = document.createElement("section");
-    panel.className = "account-card admin-votes-card"; panel.id = "cloudVoteAdminPanel"; panel.style.cssText = "margin:20px 0";
+    panel.className = "account-card"; panel.id = "cloudVoteAdminPanel"; panel.style.cssText = "margin:20px 0";
     panel.innerHTML = '<h3>ГОЛОСА И РЕЗУЛЬТАТЫ</h3><p class="admin-hint">Облачные голоса. Можно добавить голос вручную или удалить ошибочный. Ручные голоса помечаются отдельно.</p><form id="cloudAdminAddVoteForm" class="admin-form admin-vote-form"><label for="cloudAdminVoteNomination">НОМИНАЦИЯ</label><select id="cloudAdminVoteNomination" required></select><label for="cloudAdminVoteCandidate">УЧАСТНИК</label><select id="cloudAdminVoteCandidate" required></select><button class="btn btn-red" type="submit">Добавить голос вручную</button></form><p class="form-message" id="cloudAdminVoteMessage" aria-live="polite"></p><div id="cloudAdminVoteSummary"></div><h4 class="admin-subhead">ЖУРНАЛ ГОЛОСОВ</h4><div id="cloudAdminVoteLog"><p class="admin-empty">Загружаем голоса…</p></div>';
     const pending = $("pendingRegistrationsPanel"); if (pending) pending.after(panel); else dashboard.append(panel);
     const n = await client.from("nominations").select("id,title,sort_order").order("sort_order");
