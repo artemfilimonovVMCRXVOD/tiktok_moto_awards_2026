@@ -169,7 +169,7 @@ as $$
   select n.id, n.title, c.id, c.display_name, c.tiktok_handle, count(v.id)::bigint
   from public.nominations n
   join public.candidates c on c.nomination_id = n.id
-  left join public.votes v on v.candidate_id = c.id
+  left join public.votes v on v.candidate_id = c.id and v.nomination_id = n.id
   where n.is_active = true and c.status = 'approved'
   group by n.id, n.title, c.id, c.display_name, c.tiktok_handle;
 $$;
