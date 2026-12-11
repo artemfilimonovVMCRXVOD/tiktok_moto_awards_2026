@@ -64,6 +64,8 @@
         adminDash.querySelector(".admin-votes-card")?.setAttribute("hidden", "");
       }
       await renderPendingRegistrations();
+      await ensureCloudAdminVotesPanel();
+      await renderCloudAdminVotes();
     } else {
       if (adminDash) adminDash.hidden = true;
       if (adminLoginWrap) adminLoginWrap.hidden = true;
@@ -130,6 +132,52 @@
       <div id="pendingRegistrationsList"><p class="admin-empty">Загружаем заявки…</p></div>
       <p class="form-message" id="pendingAdminMessage" aria-live="polite"></p>`;
     $("adminDashboard").prepend(panel);
+  }
+  async function ensureCloudAdminVotesPanel() {
+    const dashboard = $("adminDashboard");
+    if (!dashboard || $("cloudVoteAdminPanel")) return;
+    const panel = document.createElement("section");
+    panel.className = "account-card admin-votes-card"; panel.id = "cloudVoteAdminPanel"; panel.style.cssText = "margin:20px 0";
+    panel.innerHTML = '<h3>ГОЛОСА И РЕЗУЛЬТАТЫ</h3><p class="admin-hint">Облачные голоса. Можно добавить голос вручную или удалить ошибочный. Ручные голоса помечаются отдельно.</p><form id="cloudAdminAddVoteForm" class="admin-form admin-vote-form"><label for="cloudAdminVoteNomination">НОМИНАЦИЯ</label><select id="cloudAdminVoteNomination" required></select><label for="cloudAdminVoteCandidate">УЧАСТНИК</label><select id="cloudAdminVoteCandidate" required></select><button class="btn btn-red" type="submit">Добавить голос вручную</button></form><p class="form-message" id="cloudAdminVoteMessage" aria-live="polite"></p><div id="cloudAdminVoteSummary"></div><h4 class="admin-subhead">ЖУРНАЛ ГОЛОСОВ</h4><div id="cloudAdminVoteLog"><p class="admin-empty">Загружаем голоса…</p></div>';
+    const pending = $("pendingRegistrationsPanel"); if (pending) pending.after(panel); else dashboard.append(panel);
+    const n = await client.from("nominations").select("id,title,sort_order").order("sort_order");
+    const ns = $("cloudAdminVoteNomination");
+    if (n.error || !ns) { msg("cloudAdminVoteMessage", "Не удалось загрузить номинации."); return; }
+    ns.innerHTML = (n.data || []).map(x => '<option value="' + escapeHtml(x.id) + '">' + escapeHtml(x.title) + '</option>').join("");
+    const fill = async () => {
+      const cs = $("cloudAdminVoteCandidate");
+      const result = await client.from("candidates").select("id,display_name,tiktok_handle").eq("nomination_id", ns.value).eq("status", "approved").order("display_name");
+      cs.innerHTML = result.error ? "" : (result.data || []).map(x => '<option value="' + escapeHtml(x.id) + '">' + escapeHtml(x.display_name) + ' · @' + escapeHtml(x.tiktok_handle) + '</option>').join("");
+      if (!cs.options.length) cs.innerHTML = '<option value="">Нет допущенных участников</option>';
+    };
+    ns.addEventListener("change", fill); await fill();
+    $("cloudAdminAddVoteForm").addEventListener("submit", async e => {
+      e.preventDefault(); const b = $("cloudAdminAddVoteForm").querySelector("button[type=submit]"); b.disabled = true;
+      const result = await client.functions.invoke("admin-votes", { body: { action: "add_vote", nomination_id: ns.value, candidate_id: $("cloudAdminVoteCandidate").value } });
+      b.disabled = false;
+      if (result.error || result.data?.error) return msg("cloudAdminVoteMessage", await readableFunctionError(result.error, result.data));
+      msg("cloudAdminVoteMessage", "Голос добавлен в облачную базу.", true); await renderCloudAdminVotes(); await refreshCloudTallies();
+    });
+    $("cloudAdminVoteLog").addEventListener("click", async e => {
+      const b = e.target.closest("[data-cloud-delete-vote]"); if (!b) return;
+      if (!window.confirm("Удалить этот голос из результатов голосования?")) return;
+      b.disabled = true;
+      const result = await client.functions.invoke("admin-votes", { body: { action: "delete_vote", vote_id: b.dataset.cloudDeleteVote } });
+      if (result.error || result.data?.error) { b.disabled = false; return msg("cloudAdminVoteMessage", await readableFunctionError(result.error, result.data)); }
+      msg("cloudAdminVoteMessage", "Голос удалён из облачной базы.", true); await renderCloudAdminVotes(); await refreshCloudTallies();
+    });
+  }
+
+  async function renderCloudAdminVotes() {
+    const target = $("cloudAdminVoteLog"); if (!target) return;
+    target.innerHTML = '<p class="admin-empty">Загружаем голоса…</p>';
+    const result = await client.functions.invoke("admin-votes", { body: { action: "list_votes" } });
+    if (result.error || result.data?.error) { target.innerHTML = '<p class="admin-empty">Не удалось загрузить голоса.</p>'; return; }
+    const votes = result.data.votes || [];
+    const counts = new Map(); votes.forEach(v => { const k = v.nomination_title + "||" + v.candidate_name; counts.set(k, (counts.get(k) || 0) + 1); });
+    const summary = $("cloudAdminVoteSummary");
+    summary.innerHTML = '<p class="admin-hint"><b>Всего голосов: ' + votes.length + '</b> · ручных: ' + votes.filter(v => v.is_manual).length + '</p>' + Array.from(counts.entries()).map(([k, count]) => { const p = k.split("||"); return '<div class="admin-list-row"><span>' + escapeHtml(p[0]) + ' · ' + escapeHtml(p[1]) + '</span><strong>' + count + '</strong></div>'; }).join("");
+    target.innerHTML = votes.length ? votes.map(v => '<div class="admin-list-row" style="align-items:flex-start;gap:12px;flex-wrap:wrap"><span><b>' + escapeHtml(v.nomination_title) + '</b><small style="display:block">' + escapeHtml(v.candidate_name) + ' · @' + escapeHtml(v.candidate_handle || "") + '</small><small style="display:block">' + (v.is_manual ? "Добавлен администратором" : "Голос участника") + ' · ' + escapeHtml(v.voter_name || "Пользователь") + (v.voter_contact ? " · " + escapeHtml(v.voter_platform || "") + ": " + escapeHtml(v.voter_contact) : "") + ' · ' + new Date(v.created_at).toLocaleString("ru-RU") + '</small></span><button class="admin-small-btn" type="button" data-cloud-delete-vote="' + escapeHtml(v.id) + '">Удалить голос</button></div>').join("") : '<p class="admin-empty">Голосов пока нет.</p>';
   }
   async function renderPendingRegistrations() {
     const target = $("pendingRegistrationsList");
