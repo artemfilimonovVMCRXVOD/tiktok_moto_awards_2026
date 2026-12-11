@@ -91,7 +91,7 @@
     e.preventDefault();
     e.stopImmediatePropagation();
     const email = $("resendEmail")?.value.trim() || "";
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return msg("resendMessage", "Укажи действующий адрес электронной почты.");
     }
     const button = resendForm.querySelector('button[type="submit"]');
