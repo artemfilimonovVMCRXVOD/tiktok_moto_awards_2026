@@ -104,17 +104,16 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
 
     <section class="section account-section" id="account">
       <div class="section-kicker">08 — ЛИЧНЫЙ КАБИНЕТ</div>
-      <div class="section-heading"><h2>ПРИСОЕДИНЯЙСЯ<br><em>К ПРЕМИИ.</em></h2><p>Создай аккаунт по email, укажи свой TikTok или Telegram и получи одноразовый код от организатора для допуска к голосованию.</p></div>
+      <div class="section-heading"><h2>ПРИСОЕДИНЯЙСЯ<br><em>К ПРЕМИИ.</em></h2><p>Создай аккаунт по нику TikTok или Telegram и паролю. Организатор отправит одноразовый код в выбранный мессенджер для допуска к голосованию.</p></div>
       <div class="account-grid">
         <form class="account-card" id="registerForm">
-          <h3>РЕГИСТРАЦИЯ</h3><label for="regUsername">НИК НА САЙТЕ</label><input id="regUsername" autocomplete="username" placeholder="например, moto_user" required>
-          <label for="regEmail">EMAIL ДЛЯ ВХОДА И ВОССТАНОВЛЕНИЯ</label><input id="regEmail" type="email" autocomplete="email" placeholder="name@example.com" required>
+          <h3>РЕГИСТРАЦИЯ</h3><label for="regUsername">ИМЯ НА САЙТЕ</label><input id="regUsername" autocomplete="nickname" placeholder="например, moto_user" required>
           <label for="regPassword">ПАРОЛЬ</label><input id="regPassword" type="password" autocomplete="new-password" placeholder="Минимум 8 символов" required>
           <label for="regPasswordConfirm">ПОВТОРИ ПАРОЛЬ</label><input id="regPasswordConfirm" type="password" autocomplete="new-password" placeholder="Ещё раз пароль" required>
           <button class="btn btn-red" type="submit">Создать аккаунт ↗</button><p class="form-message" id="registerMessage" aria-live="polite"></p>
         </form>
         <form class="account-card" id="loginForm">
-          <h3>ВХОД</h3><label for="loginEmail">EMAIL</label><input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com" required>
+          <h3>ВХОД</h3><label for="loginContactMethod">ПЛАТФОРМА</label><select id="loginContactMethod" required><option value="tiktok">TikTok</option><option value="telegram">Telegram</option></select><label for="loginContactValue">ТВОЙ НИК</label><input id="loginContactValue" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="@username" required>
           <label for="loginPassword">ПАРОЛЬ</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Твой пароль" required>
           <button class="btn btn-outline" type="submit">Войти в аккаунт ↗</button><p class="form-message" id="loginMessage" aria-live="polite"></p>
         </form>
@@ -218,8 +217,6 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
         <path d="M354 80 369 92" stroke="#ffb4ba" stroke-width="3"/>
         <path d="M96 174h32m264 0h32" stroke="#fff" stroke-width="2" opacity=".18"/>
       </svg>
-      <span class="squish-ground-glow" aria-hidden="true"></span>
-    </div>
       <span class="squish-ground-glow" aria-hidden="true"></span>
     </div>
     <p class="squish-stage-hint">Нажми на мотоцикл — он мягко сомнётся и вернётся в форму</p>
