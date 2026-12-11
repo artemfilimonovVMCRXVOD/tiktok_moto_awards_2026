@@ -175,6 +175,11 @@ as $$
 $$;
 grant execute on function public.public_vote_tallies() to anon, authenticated;
 
+-- Server-only Edge Function permissions. Never expose the service_role key in the browser.
+grant select, update on table public.profiles to service_role;
+grant select on table public.nominations, public.candidates, public.votes to service_role;
+grant insert, delete on table public.votes to service_role;
+
 -- Seed the 15 nomination categories.
 insert into public.nominations (title, sort_order) values
 ('Лучшая Alpha TikTok', 1),
