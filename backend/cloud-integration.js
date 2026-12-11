@@ -45,7 +45,7 @@
     }
     const { data: profile } = await client.from("profiles")
       .select("role,approval_status,contact_method,contact_value").eq("id", user.id).maybeSingle();
-    const display = user.user_metadata?.name || user.email || "пользователь";
+    const display = user.user_metadata?.name || "пользователь";
     if (panel) {
       panel.hidden = false;
       panel.innerHTML = `<div><span class="session-kicker">ОБЛАЧНЫЙ АККАУНТ</span><strong>Ты вошёл как ${escapeHtml(display)}</strong><small>${profile?.role === "admin" ? "Администратор проекта." : profile?.approval_status === "approved" ? "Аккаунт подтверждён." : "Ожидает подтверждения организатором."}</small></div><button class="btn btn-outline" id="cloudLogout" type="button">Выйти</button>`;
@@ -91,7 +91,7 @@
       <select id="regContactMethod" required><option value="tiktok">TikTok</option><option value="telegram">Telegram</option></select>
       <label for="regContactValue">ТВОЙ НИК В ${"TikTok / Telegram"}</label>
       <input id="regContactValue" placeholder="@username" autocomplete="off" autocapitalize="none" spellcheck="false" required>
-      <p class="contact-field-hint">Организатор отправит одноразовый код именно сюда. Проверь, что ник указан без ошибок.</p>`;
+      <p class="contact-field-hint">Этот ник будет логином. Вход выполняется с выбранной платформой и паролем. Организатор отправит код именно сюда.</p>`;
     registerForm.insertBefore(fields, button);
   }
   const resendOld = $("resendConfirmationForm");
@@ -142,7 +142,7 @@
     const users = data.users || [];
     target.innerHTML = users.length ? users.map(u => `
       <div class="admin-list-row" style="align-items:flex-start;gap:12px;flex-wrap:wrap">
-        <span><b>${escapeHtml(u.display_name || "Участник")}</b><small style="display:block">${escapeHtml(u.email || "Email не указан")} · ${escapeHtml(u.contact_method || "мессенджер не выбран")}: ${escapeHtml(u.contact_value || "ник не указан")}</small></span>
+        <span><b>${escapeHtml(u.display_name || "Участник")}</b><small style="display:block">${escapeHtml(u.contact_method || "мессенджер не выбран")}: ${escapeHtml(u.contact_value || "ник не указан")}</small></span>
         <button class="admin-small-btn" type="button" data-create-code="${escapeHtml(u.id)}">Создать код</button>
       </div>`).join("") : '<p class="admin-empty">Новых заявок пока нет.</p>';
     target.querySelectorAll("[data-create-code]").forEach(button => button.addEventListener("click", async () => {
@@ -164,81 +164,65 @@
     await updateSessionUI();
   }, true);
 
-  // Auth is email/password because Supabase Auth does not authenticate by arbitrary username.
+  // Username/password auth is handled server-side; the real email is never requested or shown.
   registerForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
     e.stopImmediatePropagation();
-    const username = $("regUsername")?.value.trim() || "";
-    const email = $("regEmail")?.value.trim() || "";
+    const displayName = $("regUsername")?.value.trim() || "";
     const password = $("regPassword")?.value || "";
     const confirm = $("regPasswordConfirm")?.value || "";
     const contactMethod = $("regContactMethod")?.value || "";
     const contactValue = $("regContactValue")?.value.trim() || "";
-    if (!/^[a-zA-Z0-9_.]{3,24}$/.test(username)) return msg("registerMessage", "Ник: 3–24 символа, латиница, цифры, точка или _.");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return msg("registerMessage", "Укажи действующий адрес электронной почты.");
+    if (!displayName || displayName.length > 40) return msg("registerMessage", "Укажи имя на сайте (до 40 символов).");
     if (password.length < 8) return msg("registerMessage", "Пароль должен содержать минимум 8 символов.");
     if (password !== confirm) return msg("registerMessage", "Пароли не совпадают.");
     if (!["tiktok","telegram"].includes(contactMethod) || !/^@?[a-zA-Z0-9_.]{3,32}$/.test(contactValue))
       return msg("registerMessage", "Укажи корректный ник TikTok или Telegram.");
     const button = registerForm.querySelector('button[type="submit"]');
     if (button) { button.disabled = true; button.textContent = "Создаём аккаунт…"; }
-    const { data, error } = await client.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { name: username, contact_method: contactMethod, contact_value: contactValue },
-        emailRedirectTo: "https://artemfilimonovvmcrxvod.github.io/tiktok_moto_awards_2026/"
-      }
+    const { data, error } = await client.functions.invoke("username-auth", {
+      body: { action: "register", display_name: displayName, contact_method: contactMethod, contact_value: contactValue, password }
     });
     if (button) { button.disabled = false; button.textContent = "Создать аккаунт ↗"; }
-    if (error) return msg("registerMessage", error.message);
-    registerForm.reset();
-    if (data.session) {
-      msg("registerMessage", "Регистрация выполнена. Ты вошёл в облачный аккаунт.", true);
+    if (error || data?.error) return msg("registerMessage", data?.error || error.message);
+    if (data?.session?.access_token && data?.session?.refresh_token) {
+      const { error: sessionError } = await client.auth.setSession({
+        access_token: data.session.access_token,
+        refresh_token: data.session.refresh_token
+      });
+      if (sessionError) return msg("registerMessage", "Аккаунт создан. Теперь войди с тем же ником и паролем.");
+      registerForm.reset();
+      msg("registerMessage", "Аккаунт создан. Получи одноразовый код у организатора в выбранном мессенджере.", true);
       await updateSessionUI();
     } else {
-      msg("registerMessage", "Аккаунт создан. Для входа Supabase пока требует подтверждение email. После отключения Email Confirmations в настройках Supabase ты сможешь получать код подтверждения от организатора вместо письма.", true);
+      msg("registerMessage", data?.message || "Аккаунт создан. Теперь войди с тем же ником и паролем.", true);
     }
-  }, true);
-
-  // Resend confirmation for an existing, unconfirmed email account.
-  const resendForm = $("resendConfirmationForm");
-  resendForm?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    const email = $("resendEmail")?.value.trim() || "";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return msg("resendMessage", "Укажи действующий адрес электронной почты.");
-    }
-    const button = resendForm.querySelector('button[type="submit"]');
-    if (button) { button.disabled = true; button.textContent = "Отправляем…"; }
-    const { error } = await client.auth.resend({
-      type: "signup",
-      email,
-      options: {
-        emailRedirectTo: "https://artemfilimonovvmcrxvod.github.io/tiktok_moto_awards_2026/"
-      }
-    });
-    if (button) { button.disabled = false; button.textContent = "Отправить письмо ещё раз ↗"; }
-    if (error) return msg("resendMessage", error.message);
-    resendForm.reset();
-    msg("resendMessage", "Если для этого адреса есть неподтверждённый аккаунт, письмо отправлено. Проверь входящие и папку «Спам».", true);
   }, true);
 
   const loginForm = $("loginForm");
   loginForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
     e.stopImmediatePropagation();
-    const email = $("loginEmail")?.value.trim() || "";
+    const contactMethod = $("loginContactMethod")?.value || "";
+    const contactValue = $("loginContactValue")?.value.trim() || "";
     const password = $("loginPassword")?.value || "";
-    if (!email || !password) return msg("loginMessage", "Укажи email и пароль.");
+    if (!contactValue || !password) return msg("loginMessage", "Укажи платформу, ник и пароль.");
+    if (!["tiktok","telegram"].includes(contactMethod) || !/^@?[a-zA-Z0-9_.]{3,32}$/.test(contactValue))
+      return msg("loginMessage", "Укажи корректный ник TikTok или Telegram.");
     const button = loginForm.querySelector('button[type="submit"]');
     if (button) { button.disabled = true; button.textContent = "Входим…"; }
-    const { error } = await client.auth.signInWithPassword({ email, password });
+    const { data, error } = await client.functions.invoke("username-auth", {
+      body: { action: "login", contact_method: contactMethod, contact_value: contactValue, password }
+    });
     if (button) { button.disabled = false; button.textContent = "Войти в аккаунт ↗"; }
-    if (error) return msg("loginMessage", error.message);
+    if (error || data?.error) return msg("loginMessage", data?.error || error.message);
+    const { error: sessionError } = await client.auth.setSession({
+      access_token: data.session.access_token,
+      refresh_token: data.session.refresh_token
+    });
+    if (sessionError) return msg("loginMessage", "Не удалось открыть сессию. Попробуй войти ещё раз.");
     loginForm.reset();
-    msg("loginMessage", "Вход выполнен через облачный аккаунт.", true);
+    msg("loginMessage", "Вход выполнен через TikTok/Telegram ник.", true);
     await updateSessionUI();
   }, true);
 
@@ -359,5 +343,5 @@
   // Show explicit cloud status rather than claiming that a local-only admin panel is secure.
   const localNotice = document.querySelector("#account .local-notice");
   if (localNotice) localNotice.textContent =
-    "Email используется только для входа. Для допуска к голосованию участник получает одноразовый код от организатора в TikTok или Telegram.";
+    "Для входа используется ник TikTok или Telegram и пароль. Для допуска к голосованию участник получает одноразовый код от организатора.";
 })();
