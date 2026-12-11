@@ -208,7 +208,10 @@
     return result.data;
   }
 
+  let localCandidateMigrationPromise = null;
   async function migrateLocalCandidatesToCloud() {
+    if (localCandidateMigrationPromise) return localCandidateMigrationPromise;
+    localCandidateMigrationPromise = (async () => {
     if (localStorage.getItem("tma2026_cloud_candidate_migration_v1") === "done") return;
     let legacy = [];
     try { legacy = JSON.parse(localStorage.getItem("tma2026_custom_candidates") || "[]"); } catch {}
@@ -228,12 +231,15 @@
         } catch (error) {
           console.warn("[TMA] Old candidate photo migration skipped:", error);
         }
-      } else if (typeof candidate.avatar === "string" && candidate.avatar.startsWith("https://")) {
+      } else if (typeof candidate.avatar === "string" && candidate.avatar.includes("/storage/v1/object/public/candidate-avatars/")) {
         avatarUrl = candidate.avatar;
       }
       await addCandidateToCloud(handle, avatarUrl);
     }
     localStorage.setItem("tma2026_cloud_candidate_migration_v1", "done");
+    })();
+    try { await localCandidateMigrationPromise; }
+    finally { localCandidateMigrationPromise = null; }
   }
 
   async function ensureCloudAdminCandidatesPanel() {
