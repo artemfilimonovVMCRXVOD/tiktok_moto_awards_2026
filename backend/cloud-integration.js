@@ -358,5 +358,5 @@
   // Show explicit cloud status rather than claiming that a local-only admin panel is secure.
   const localNotice = document.querySelector("#account .local-notice");
   if (localNotice) localNotice.textContent =
-    "Облачный режим: регистрация и голоса используют Supabase. Для работы сначала примени SQL-схему и добавь кандидатов. Админ-управление участниками и журналом голосов пока выполняется через Supabase Dashboard.";
+    "Email используется только для входа. Для допуска к голосованию участник получает одноразовый код от организатора в TikTok или Telegram.";
 })();
