@@ -58,7 +58,11 @@
     if (profile?.role === "admin") {
       if (adminLoginWrap) adminLoginWrap.hidden = true;
       if (adminSetupWrap) adminSetupWrap.hidden = true;
-      if (adminDash) adminDash.hidden = false;
+      if (adminDash) {
+        adminDash.hidden = false;
+        adminDash.querySelector(".admin-columns")?.setAttribute("hidden", "");
+        adminDash.querySelector(".admin-votes-card")?.setAttribute("hidden", "");
+      }
       await renderPendingRegistrations();
     } else {
       if (adminDash) adminDash.hidden = true;
