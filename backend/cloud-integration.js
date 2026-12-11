@@ -184,7 +184,7 @@
       body: { action: "register", display_name: displayName, contact_method: contactMethod, contact_value: contactValue, password }
     });
     if (button) { button.disabled = false; button.textContent = "Создать аккаунт ↗"; }
-    if (error || data?.error) return msg("registerMessage", data?.error || error.message);
+    if (error || data?.error) return msg("registerMessage", await readableFunctionError(error, data));
     if (data?.session?.access_token && data?.session?.refresh_token) {
       const { error: sessionError } = await client.auth.setSession({
         access_token: data.session.access_token,
@@ -198,6 +198,19 @@
       msg("registerMessage", data?.message || "Аккаунт создан. Теперь войди с тем же ником и паролем.", true);
     }
   }, true);
+
+  async function readableFunctionError(error, data) {
+    if (data?.error) return data.error;
+    if (data?.message) return data.message;
+    try {
+      if (error?.context && typeof error.context.json === "function") {
+        const payload = await error.context.json();
+        if (payload?.error) return payload.error;
+        if (payload?.message) return payload.message;
+      }
+    } catch (_) {}
+    return error?.message || "Не удалось выполнить запрос. Попробуй ещё раз.";
+  }
 
   const loginForm = $("loginForm");
   loginForm?.addEventListener("submit", async (e) => {
@@ -215,7 +228,7 @@
       body: { action: "login", contact_method: contactMethod, contact_value: contactValue, password }
     });
     if (button) { button.disabled = false; button.textContent = "Войти в аккаунт ↗"; }
-    if (error || data?.error) return msg("loginMessage", data?.error || error.message);
+    if (error || data?.error) return msg("loginMessage", await readableFunctionError(error, data));
     const { error: sessionError } = await client.auth.setSession({
       access_token: data.session.access_token,
       refresh_token: data.session.refresh_token
