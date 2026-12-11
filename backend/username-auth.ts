@@ -44,7 +44,7 @@ Deno.serve(async (req: Request) => {
     const handle = cleanHandle(body.contact_value);
     const loginKey = method + ":" + handle;
     const password = String(body.password || "");
-    const ip = (req.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim();
+    const ip = (req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "unknown").split(",")[0].trim();
     const ipHash = await hash("ip:" + ip);
     if (!["tiktok", "telegram"].includes(method) || !validHandle(handle))
       return reply({ error: "Укажи корректный TikTok или Telegram ник." }, 400);
