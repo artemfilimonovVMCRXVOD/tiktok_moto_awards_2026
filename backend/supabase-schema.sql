@@ -129,6 +129,12 @@ drop policy if exists "Authenticated users vote once per nomination" on public.v
 create policy "Authenticated users vote once per nomination" on public.votes
 for insert to authenticated with check (
   user_id = auth.uid()
+  and is_manual = false
+  and created_by is null
+  and exists (
+    select 1 from public.profiles p
+    where p.id = auth.uid() and p.approval_status = 'approved'
+  )
   and exists (
     select 1 from public.candidates c
     join public.nominations n on n.id = c.nomination_id
