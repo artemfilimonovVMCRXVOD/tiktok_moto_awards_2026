@@ -87,10 +87,11 @@
   if (registerForm && !$("regContactMethod")) {
     const button = registerForm.querySelector('button[type="submit"]');
     const fields = document.createElement("div");
-    fields.innerHTML = `<label for="regContactMethod">КУДА ОТПРАВИТЬ КОД</label>
+    fields.innerHTML = `<label for="regContactMethod">ГДЕ С ТОБОЙ СВЯЗАТЬСЯ</label>
       <select id="regContactMethod" required><option value="tiktok">TikTok</option><option value="telegram">Telegram</option></select>
-      <label for="regContactValue">ТВОЙ НИК В ВЫБРАННОМ МЕССЕНДЖЕРЕ</label>
-      <input id="regContactValue" placeholder="@username" autocomplete="off" required>`;
+      <label for="regContactValue">ТВОЙ НИК В ${"TikTok / Telegram"}</label>
+      <input id="regContactValue" placeholder="@username" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+      <p class="contact-field-hint">Организатор отправит одноразовый код именно сюда. Проверь, что ник указан без ошибок.</p>`;
     registerForm.insertBefore(fields, button);
   }
   const resendOld = $("resendConfirmationForm");
