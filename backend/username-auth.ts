@@ -19,7 +19,7 @@ const hash = async (value: string) => {
 };
 const cleanHandle = (value: unknown) => String(value || "").trim().replace(/^@/, "").toLowerCase();
 const validHandle = (value: string) => /^[a-z0-9_.]{3,32}$/.test(value);
-const signIn = async (email: string, password: string, apiKey: string) => {
+const signIn = async (email: string, password: string, apiKey: string): Promise<{ session?: any; error?: string }> => {
   const response = await fetch(url + "/auth/v1/token?grant_type=password", {
     method: "POST",
     headers: { "Content-Type": "application/json", apikey: apiKey },
