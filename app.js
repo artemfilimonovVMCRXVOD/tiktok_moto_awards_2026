@@ -220,66 +220,71 @@ function alphaBikeTrophy(){
   </svg>`;
 }
 function alphaCarPrize(){
-  return `<svg class="alpha-car-prize" viewBox="0 0 360 220" role="img" aria-label="Чёрный ВАЗ 2107 с полной тонировкой — главный приз">
+  return `<svg class="alpha-car-prize" viewBox="0 0 360 220" role="img" aria-label="Белый заниженный ВАЗ-2107 с чёрной круговой тонировкой — главный приз">
     <defs>
-      <linearGradient id="ladaPaint" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#69717a"/><stop offset=".18" stop-color="#242a31"/><stop offset=".5" stop-color="#090c10"/><stop offset=".78" stop-color="#303740"/><stop offset="1" stop-color="#050608"/></linearGradient>
-      <linearGradient id="ladaGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#29333c"/><stop offset=".4" stop-color="#070b10"/><stop offset="1" stop-color="#141a20"/></linearGradient>
-      <linearGradient id="ladaChrome" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#aeb8c2"/><stop offset=".65" stop-color="#4a535d"/><stop offset="1" stop-color="#e4e9ed"/></linearGradient>
-      <linearGradient id="ladaTyre" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#3a4149"/><stop offset=".4" stop-color="#050607"/><stop offset="1" stop-color="#20262c"/></linearGradient>
+      <linearGradient id="ladaWhite" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".24" stop-color="#e9edf0"/><stop offset=".52" stop-color="#c5ccd1"/><stop offset=".78" stop-color="#f8fafb"/><stop offset="1" stop-color="#9ca5ac"/></linearGradient>
+      <linearGradient id="ladaTint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17212b"/><stop offset=".45" stop-color="#020508"/><stop offset="1" stop-color="#111820"/></linearGradient>
+      <linearGradient id="ladaSilver" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#d8dfe3"/><stop offset=".62" stop-color="#727d85"/><stop offset="1" stop-color="#f5f7f8"/></linearGradient>
+      <linearGradient id="ladaTyre" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#30363b"/><stop offset=".5" stop-color="#050607"/><stop offset="1" stop-color="#242a2f"/></linearGradient>
+      <linearGradient id="ladaGrille" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e9edf0"/><stop offset=".5" stop-color="#69737b"/><stop offset="1" stop-color="#f5f7f8"/></linearGradient>
       <filter id="ladaShadow" x="-20%" y="-25%" width="140%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="6"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     </defs>
-    <ellipse cx="180" cy="196" rx="153" ry="8" fill="#000" opacity=".65"/>
+    <ellipse cx="180" cy="197" rx="157" ry="8" fill="#000" opacity=".58"/>
     <g filter="url(#ladaShadow)">
-      <!-- wheels: front nearer, rear farther -->
-      <ellipse cx="91" cy="166" rx="31" ry="39" fill="url(#ladaTyre)" stroke="#050607" stroke-width="4"/>
-      <ellipse cx="91" cy="166" rx="20" ry="27" fill="#11161b" stroke="url(#ladaChrome)" stroke-width="4"/>
-      <ellipse cx="91" cy="166" rx="13" ry="18" fill="#252c33" stroke="#9ba5ae" stroke-width="2"/>
-      <circle cx="91" cy="166" r="5" fill="url(#ladaChrome)"/>
-      <g stroke="#c3cbd2" stroke-width="2"><path d="M91 148V184M76 166H106M80 153L102 179M80 179L102 153"/></g>
-      <ellipse cx="274" cy="158" rx="28" ry="35" fill="url(#ladaTyre)" stroke="#050607" stroke-width="4"/>
-      <ellipse cx="274" cy="158" rx="18" ry="24" fill="#11161b" stroke="url(#ladaChrome)" stroke-width="3"/>
-      <circle cx="274" cy="158" r="5" fill="url(#ladaChrome)"/>
-      <g stroke="#c3cbd2" stroke-width="1.8"><path d="M274 142V174M260 158H288M264 146L284 170M264 170L284 146"/></g>
-      <!-- classic squared-off 2107 body, front facing right -->
-      <path d="M25 145L31 119L48 108L80 102L109 78L133 65L224 67L250 81L283 105L321 115L337 132L336 164L308 174L301 159Q295 133 274 132Q250 132 245 169L120 180Q116 143 91 142Q65 142 60 177L31 170Z" fill="url(#ladaPaint)" stroke="#9ca5ae" stroke-width="2"/>
-      <!-- squared roof, pillars and dark all-around tint -->
-      <path d="M104 83L126 66L218 68L247 84L264 110L84 108Z" fill="url(#ladaGlass)" stroke="url(#ladaChrome)" stroke-width="2.5"/>
-      <path d="M126 70L148 70L151 106L93 106Z" fill="#05090e" stroke="#68727c" stroke-width="1.5"/>
-      <path d="M155 70L213 71L239 106L155 106Z" fill="#030609" stroke="#69737d" stroke-width="1.5"/>
-      <path d="M151 69L155 107" stroke="url(#ladaChrome)" stroke-width="3"/>
-      <path d="M131 74L144 73L145 101L107 101Z" fill="#202a34" opacity=".25"/>
-      <path d="M162 74L209 75L229 101L162 101Z" fill="#17212b" opacity=".22"/>
-      <path d="M91 107L264 109" stroke="url(#ladaChrome)" stroke-width="3"/>
-      <!-- bonnet with raised center line -->
-      <path d="M37 118L79 105L273 110L320 122L299 139L68 139L29 137Z" fill="url(#ladaPaint)" stroke="#7d8791" stroke-width="1.5"/>
-      <path d="M68 113L258 116" stroke="#aab3bb" stroke-width="1.5" opacity=".55"/>
-      <!-- chrome grille and four rectangular headlights -->
-      <path d="M295 122L324 126L329 151L300 151Z" fill="#11171d" stroke="url(#ladaChrome)" stroke-width="3"/>
-      <path d="M302 126L313 128L314 145L301 145Z" fill="#d9e3e8" stroke="#fff" stroke-width="1"/>
-      <path d="M317 129L325 131L326 145L317 145Z" fill="#e9f1f3" stroke="#fff" stroke-width="1"/>
-      <path d="M304 129L312 130M304 133L312 134M319 133L325 134" stroke="#fff" stroke-width="1"/>
-      <path d="M282 124L292 123L296 149L284 149Z" fill="#080b0f" stroke="url(#ladaChrome)" stroke-width="2"/>
-      <path d="M288 127L293 127L294 144L288 144Z" fill="#dce8ed"/>
-      <!-- front bumper, indicators and lower grille -->
-      <path d="M300 153L338 154L337 164L302 166Z" fill="#c2cbd2" stroke="#fff" stroke-width="1.5"/>
-      <path d="M304 157L334 158" stroke="#3d454d" stroke-width="2"/>
-      <path d="M30 142L50 140L52 151L31 154Z" fill="#ffb05b" stroke="#e4e8eb" stroke-width="1.5"/>
-      <path d="M34 157L60 159L57 167L33 164Z" fill="#9b1720" stroke="#b9c1c8" stroke-width="1"/>
-      <!-- side mirror, chrome door handles, window trim -->
-      <path d="M79 105L69 96L80 92L91 103Z" fill="#10151b" stroke="url(#ladaChrome)" stroke-width="2"/>
-      <path d="M146 113L145 153M211 111L210 151" stroke="#151b21" stroke-width="2"/>
-      <path d="M163 126h14M221 126h14" stroke="url(#ladaChrome)" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M83 112L281 114" stroke="#080b0e" stroke-width="2"/>
-      <!-- rear light -->
-      <path d="M27 120L43 115L48 132L30 138Z" fill="#a61b24" stroke="#e7b5b7" stroke-width="1.5"/>
-      <!-- body crease and bumpers -->
-      <path d="M42 145L280 147" stroke="#8c959e" stroke-width="1.5" opacity=".55"/>
-      <path d="M27 168L58 171M303 169L337 164" stroke="url(#ladaChrome)" stroke-width="4" stroke-linecap="round"/>
-      <path d="M55 181L119 181M244 175L303 173" stroke="#11161b" stroke-width="5"/>
-      <!-- classic rectangular side markers -->
-      <rect x="57" y="137" width="12" height="5" rx="1" fill="#e5a84e"/>
+      <!-- lowered steel wheels -->
+      <ellipse cx="91" cy="165" rx="31" ry="38" fill="url(#ladaTyre)" stroke="#080a0c" stroke-width="4"/>
+      <ellipse cx="91" cy="165" rx="20" ry="25" fill="#858e94" stroke="#dce1e4" stroke-width="2.5"/>
+      <ellipse cx="91" cy="165" rx="15" ry="20" fill="#5c666d" stroke="#e9edef" stroke-width="2"/>
+      <g stroke="#d9dfe2" stroke-width="2"><path d="M91 146V184M76 165H106M78 152L104 178M78 178L104 152"/></g>
+      <circle cx="91" cy="165" r="6" fill="#30383e" stroke="#f5f6f7" stroke-width="2"/>
+      <ellipse cx="274" cy="160" rx="28" ry="34" fill="url(#ladaTyre)" stroke="#080a0c" stroke-width="4"/>
+      <ellipse cx="274" cy="160" rx="18" ry="23" fill="#858e94" stroke="#dce1e4" stroke-width="2.5"/>
+      <ellipse cx="274" cy="160" rx="13" ry="18" fill="#5c666d" stroke="#e9edef" stroke-width="2"/>
+      <g stroke="#d9dfe2" stroke-width="1.8"><path d="M274 143V177M260 160H288M262 148L286 172M262 172L286 148"/></g>
+      <circle cx="274" cy="160" r="5" fill="#30383e" stroke="#f5f6f7" stroke-width="1.5"/>
+      <!-- classic squared VAZ-2107 low body -->
+      <path d="M24 145L29 119L47 108L80 102L108 78L133 65L224 67L250 81L283 105L321 115L338 132L337 163L309 171L301 158Q295 135 274 134Q251 134 245 170L120 177Q116 143 91 142Q66 142 60 174L31 168Z" fill="url(#ladaWhite)" stroke="#aab2b8" stroke-width="2"/>
+      <!-- roof, pillars and very dark tint all around -->
+      <path d="M104 83L126 66L218 68L247 84L264 110L84 108Z" fill="url(#ladaTint)" stroke="#f7f9fa" stroke-width="3"/>
+      <path d="M126 70L148 70L151 106L93 106Z" fill="#05090d" stroke="#d7dde1" stroke-width="1.6"/>
+      <path d="M155 70L213 71L239 106L155 106Z" fill="#020406" stroke="#c7d0d6" stroke-width="1.6"/>
+      <path d="M151 69L155 107" stroke="#e5e9ec" stroke-width="3"/>
+      <path d="M91 107L264 109" stroke="#fff" stroke-width="2.5"/>
+      <path d="M111 78L124 69M219 70L243 85" stroke="#fff" stroke-width="2" opacity=".85"/>
+      <!-- white bonnet and squared front fenders -->
+      <path d="M37 118L79 105L273 110L320 122L299 139L68 139L29 137Z" fill="url(#ladaWhite)" stroke="#adb6bc" stroke-width="1.5"/>
+      <path d="M68 113L258 116" stroke="#fff" stroke-width="2" opacity=".85"/>
+      <path d="M42 145Q58 132 91 132Q119 133 125 169M244 169Q251 132 274 132Q300 132 307 169" fill="none" stroke="#f8fafb" stroke-width="3"/>
+      <!-- front chrome grille, central badge and rectangular headlights -->
+      <path d="M294 121L324 125L330 151L299 152Z" fill="#171c20" stroke="url(#ladaSilver)" stroke-width="3"/>
+      <g stroke="#d9e0e4" stroke-width="1.6"><path d="M297 126L326 129M296 131L327 134M297 136L328 139M298 141L328 144M299 146L329 149M301 124L303 151M307 124L309 151M314 125L316 151M321 126L323 151"/></g>
+      <rect x="310" y="133" width="7" height="10" rx="1" fill="#aeb7bd" stroke="#fff" stroke-width="1"/>
+      <path d="M282 123L293 122L297 150L284 150Z" fill="#11171b" stroke="url(#ladaSilver)" stroke-width="2"/>
+      <path d="M286 127L293 126L294 145L287 145Z" fill="#eaf1f3" stroke="#fff" stroke-width="1"/>
+      <path d="M302 125L313 127L314 146L301 145Z" fill="#e9f1f3" stroke="#fff" stroke-width="1"/>
+      <path d="M318 128L326 130L327 145L318 145Z" fill="#f3f6f7" stroke="#fff" stroke-width="1"/>
+      <path d="M303 130L312 131M303 135L312 136M319 133L325 134" stroke="#9ba6ad" stroke-width="1"/>
+      <!-- amber corner indicators -->
+      <path d="M329 127L337 130L336 148L329 147Z" fill="#e58a31" stroke="#fff0d6" stroke-width="1.2"/>
+      <path d="M30 142L49 140L52 151L31 154Z" fill="#e58a31" stroke="#f9d6a7" stroke-width="1.2"/>
+      <!-- black classic bumpers -->
+      <path d="M300 153L340 154L339 164L302 166Z" fill="#15191d" stroke="#4b5359" stroke-width="2"/>
+      <path d="M304 157L336 158" stroke="#737d84" stroke-width="1.5"/>
+      <path d="M25 164L59 168L58 177L27 173Z" fill="#15191d" stroke="#555e64" stroke-width="2"/>
+      <!-- mirrors, door seams and chrome handles -->
+      <path d="M79 105L69 96L80 92L91 103Z" fill="#10151a" stroke="#d8dfe3" stroke-width="2"/>
+      <path d="M146 113L145 151M211 111L210 151" stroke="#aeb7bd" stroke-width="1.5"/>
+      <path d="M163 126h14M221 126h14" stroke="url(#ladaSilver)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M83 112L281 114" stroke="#fff" stroke-width="1.5" opacity=".7"/>
+      <!-- rear tail lamp and subtle side marker -->
+      <path d="M27 120L43 115L48 132L30 138Z" fill="#a51f28" stroke="#f2d5d5" stroke-width="1.5"/>
+      <rect x="57" y="137" width="12" height="5" rx="1" fill="#e58a31"/>
+      <path d="M42 145L280 147" stroke="#aeb7bd" stroke-width="1.3" opacity=".7"/>
+      <!-- very low side skirt / suspension stance -->
+      <path d="M120 177L245 170" stroke="#8f999f" stroke-width="3"/>
+      <path d="M59 179L120 179M245 173L303 172" stroke="#101417" stroke-width="4"/>
     </g>
-    <path d="M176 28l5-8 5 8 9 2-7 6 2 9-9-5-8 5 2-9-7-6z" fill="#ffe59a"/>
+    <path d="M176 28l5-8 5 8 9 2-7 6 2 9-9-5-8 5 2-9-7-6z" fill="#fff"/>
   </svg>`;
 }
 function renderPrizes(){
