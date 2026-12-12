@@ -405,60 +405,39 @@ activeCandidates=currentVisibleCandidates();
 refreshAccountSession();
 refreshAdminGate();renderAdminUsers();renderAdminCandidates();renderCandidates();renderPrizes();setInterval(renderPrizes,1000);
 
-// Motorcycle squish: animate directly with Web Animations API.
-// This deliberately bypasses the old duplicated CSS keyframes.
+// Direct pointer/keyboard control for the squishy toy. No delegated click dependency.
 (function(){
-  function squashMoto(bike){
-    if(!bike || bike.dataset.squishBusy==="1") return;
-    const svg=bike.querySelector(".squish-bike");
-    const glow=bike.querySelector(".squish-ground-glow");
-    if(!svg || typeof bike.animate!=="function") return;
-
-    bike.dataset.squishBusy="1";
+  const bike=document.getElementById("motoSquishTab");
+  if(!bike) return;
+  let busy=false;
+  function squash(){
+    if(busy) return;
+    busy=true;
+    bike.classList.remove("squishing");
+    void bike.offsetWidth;
+    bike.classList.add("squishing");
     bike.setAttribute("aria-pressed","true");
-    bike.classList.add("squish-pressing");
-
-    const containerMotion=bike.animate([
-      {transform:"translateY(0) scale(1,1)",offset:0},
-      {transform:"translateY(12px) scale(1.12,.72)",offset:.12},
-      {transform:"translateY(34px) scale(1.34,.38)",offset:.28},
-      {transform:"translateY(29px) scale(1.28,.42)",offset:.38},
-      {transform:"translateY(-13px) scale(.94,1.13)",offset:.52},
-      {transform:"translateY(9px) scale(1.09,.78)",offset:.68},
-      {transform:"translateY(-4px) scale(.98,1.05)",offset:.84},
-      {transform:"translateY(0) scale(1,1)",offset:1}
-    ],{duration:1050,easing:"cubic-bezier(.2,.78,.2,1)",fill:"none"});
-
-    const bikeMotion=svg.animate([
-      {transform:"scale(1,1)",filter:"drop-shadow(0 12px 6px rgba(0,0,0,.75))",offset:0},
-      {transform:"scale(1.08,.82)",filter:"drop-shadow(0 2px 1px rgba(0,0,0,.9))",offset:.28},
-      {transform:"scale(.96,1.12)",filter:"drop-shadow(0 16px 7px rgba(0,0,0,.65))",offset:.52},
-      {transform:"scale(1.05,.86)",offset:.7},
-      {transform:"scale(.99,1.04)",offset:.86},
-      {transform:"scale(1,1)",filter:"drop-shadow(0 12px 6px rgba(0,0,0,.75))",offset:1}
-    ],{duration:1050,easing:"cubic-bezier(.2,.78,.2,1)",fill:"none"});
-
-    if(glow) glow.animate([
-      {transform:"scaleX(1)",opacity:.35},
-      {transform:"scaleX(1.55)",opacity:.95,offset:.3},
-      {transform:"scaleX(.82)",opacity:.25,offset:.55},
-      {transform:"scaleX(1.18)",opacity:.65,offset:.75},
-      {transform:"scaleX(1)",opacity:.35}
-    ],{duration:1050,easing:"ease-out",fill:"none"});
-
-    Promise.all([containerMotion.finished,bikeMotion.finished]).catch(function(){}).finally(function(){
-      bike.classList.remove("squish-pressing");
+    const finish=function(){
+      bike.classList.remove("squishing");
       bike.setAttribute("aria-pressed","false");
-      bike.dataset.squishBusy="0";
+      busy=false;
+    };
+    bike.addEventListener("animationend",function done(event){
+      if(event.target!==bike) return;
+      bike.removeEventListener("animationend",done);
+      finish();
     });
+    window.setTimeout(finish,1450);
   }
-  document.addEventListener("click",function(event){
-    const bike=event.target.closest && event.target.closest("#motoSquishTab");
-    if(bike){event.preventDefault();squashMoto(bike);}
+  bike.addEventListener("pointerdown",function(event){
+    if(event.button!==undefined && event.button!==0) return;
+    event.preventDefault();
+    squash();
   });
-  document.addEventListener("keydown",function(event){
-    if(event.key!=="Enter" && event.key!==" ") return;
-    const bike=event.target.closest && event.target.closest("#motoSquishTab");
-    if(bike){event.preventDefault();squashMoto(bike);}
+  bike.addEventListener("keydown",function(event){
+    if(event.key==="Enter" || event.key===" "){
+      event.preventDefault();
+      squash();
+    }
   });
 })();
