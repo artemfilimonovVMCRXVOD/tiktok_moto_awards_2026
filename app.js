@@ -154,16 +154,26 @@ const prizeNames = [
   "Кубок «Альфа Клип»","Кубок «Альфа Команда»","ГЛАВНЫЙ ПРИЗ — АВТОМОБИЛЬ"
 ];
 function alphaBikeTrophy(){
-  return `<svg class="alpha-bike-trophy" viewBox="0 0 180 112" role="img" aria-label="Кубок в форме мотоцикла Альфа">
-    <defs><linearGradient id="alphaGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset=".45" stop-color="#e5ad43"/><stop offset="1" stop-color="#8f5518"/></linearGradient></defs>
-    <path d="M37 78h106l-8 12H45z" fill="url(#alphaGold)" stroke="#ffdf83" stroke-width="2"/>
-    <path d="M55 90h70v8H55z" fill="#9a601d" stroke="#f4c968" stroke-width="2"/>
-    <circle cx="48" cy="61" r="20" fill="none" stroke="url(#alphaGold)" stroke-width="7"/>
-    <circle cx="133" cy="61" r="20" fill="none" stroke="url(#alphaGold)" stroke-width="7"/>
-    <path d="M48 61l20-22 20 2 17 20 28 0-17-24h-18l-9-11H72l-9 12 13 1-12 22z" fill="none" stroke="url(#alphaGold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M78 40l-8-12h21l8 12M104 37l13-8 11 2" fill="none" stroke="#ffe59a" stroke-width="5" stroke-linecap="round"/>
-    <path d="M80 53h21l9 8H75z" fill="#ffdf83" opacity=".8"/>
-    <path d="M90 10l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#fff0a8"/>
+  return `<svg class="alpha-bike-trophy" viewBox="0 0 240 142" role="img" aria-label="Золотая миниатюра мотоцикла Альфа">
+    <defs>
+      <linearGradient id="alphaGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4bd"/><stop offset=".38" stop-color="#e9b64e"/><stop offset=".72" stop-color="#b87525"/><stop offset="1" stop-color="#754112"/></linearGradient>
+      <linearGradient id="alphaChrome" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff9d8"/><stop offset=".5" stop-color="#c88a31"/><stop offset="1" stop-color="#704016"/></linearGradient>
+    </defs>
+    <ellipse cx="120" cy="126" rx="98" ry="5" fill="#000" opacity=".35"/>
+    <path d="M28 119h184l-8 9H36z" fill="url(#alphaGold)" stroke="#ffe6a0" stroke-width="1.5"/>
+    <circle cx="55" cy="91" r="27" fill="#17130d" stroke="url(#alphaGold)" stroke-width="7"/><circle cx="55" cy="91" r="17" fill="none" stroke="#f7d783" stroke-width="2"/><circle cx="55" cy="91" r="5" fill="#fff0b0"/>
+    <circle cx="190" cy="91" r="27" fill="#17130d" stroke="url(#alphaGold)" stroke-width="7"/><circle cx="190" cy="91" r="17" fill="none" stroke="#f7d783" stroke-width="2"/><circle cx="190" cy="91" r="5" fill="#fff0b0"/>
+    <path d="M55 91 96 59 143 91 190 91 169 53 148 53 132 40 104 42 91 61 115 67 98 91Z" fill="none" stroke="url(#alphaChrome)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M95 53Q111 31 146 40L164 58 151 75 110 74 91 65Z" fill="url(#alphaGold)" stroke="#fff0b0" stroke-width="2.5"/>
+    <path d="M108 48q22-10 42 1" fill="none" stroke="#fff8d5" stroke-width="2.5"/>
+    <path d="M164 48l19-9 15 3" fill="none" stroke="url(#alphaGold)" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="202" cy="48" r="10" fill="#ff9b19" stroke="#fff0b0" stroke-width="4"/>
+    <path d="M112 76 101 99h30l13-23" fill="#9d641e" stroke="#ffe6a0" stroke-width="2.5"/>
+    <path d="M113 83h27v19h-27z" fill="#704316" stroke="#ffe6a0" stroke-width="2"/>
+    <path d="M118 86h17" stroke="#fff0b0" stroke-width="2"/><text x="117" y="66" font-family="Arial" font-size="10" font-weight="bold" fill="#57330d">RX</text>
+    <path d="M100 101h47" stroke="#ffe6a0" stroke-width="4" stroke-linecap="round"/>
+    <path d="M75 48 65 38m10 10-13 8" stroke="#f6d17b" stroke-width="3" stroke-linecap="round"/>
+    <path d="M32 126h176" stroke="#fff0b0" stroke-width="1" opacity=".7"/>
   </svg>`;
 }
 function alphaCarPrize(){
