@@ -154,121 +154,105 @@ const prizeNames = [
   "Награда «Мотоцикл Alpha — Клип»","Награда «Мотоцикл Alpha — Команда»","Главный приз — ВАЗ-2107"
 ];
 function alphaBikeTrophy(){
-  return `<svg class="alpha-bike-trophy" viewBox="0 0 360 220" role="img" aria-label="Золотая миниатюра серого мотоцикла Alpha RX с круглой оранжевой фарой и защитными дугами">
+  return `<svg class="alpha-bike-trophy" viewBox="0 0 360 220" role="img" aria-label="Золотая миниатюра серого мотоцикла Alpha RX с оранжевой круглой фарой">
     <defs>
-      <linearGradient id="trophyGold" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#fff8d8"/><stop offset=".2" stop-color="#f8d77e"/><stop offset=".45" stop-color="#c88a2e"/><stop offset=".68" stop-color="#ffe8a0"/><stop offset="1" stop-color="#9a5c19"/></linearGradient>
-      <linearGradient id="trophyDarkGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8a551d"/><stop offset=".45" stop-color="#302014"/><stop offset="1" stop-color="#d49b43"/></linearGradient>
-      <linearGradient id="trophyRubber" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#34302a"/><stop offset=".5" stop-color="#090909"/><stop offset="1" stop-color="#51402a"/></linearGradient>
-      <radialGradient id="trophyLamp"><stop stop-color="#fffde2"/><stop offset=".55" stop-color="#ffdc72"/><stop offset=".8" stop-color="#f58b20"/><stop offset="1" stop-color="#5a3215"/></radialGradient>
-      <filter id="trophyShadow" x="-20%" y="-30%" width="140%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <linearGradient id="tGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8d8"/><stop offset=".22" stop-color="#f4d27b"/><stop offset=".48" stop-color="#bd812b"/><stop offset=".7" stop-color="#ffe7a0"/><stop offset="1" stop-color="#8f571d"/></linearGradient>
+      <linearGradient id="tDark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8c571e"/><stop offset=".5" stop-color="#302014"/><stop offset="1" stop-color="#d5a04d"/></linearGradient>
+      <linearGradient id="tRubber" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#38332c"/><stop offset=".5" stop-color="#080808"/><stop offset="1" stop-color="#51402a"/></linearGradient>
+      <filter id="tShadow" x="-20%" y="-25%" width="140%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     </defs>
-    <ellipse cx="180" cy="204" rx="150" ry="7" fill="#000" opacity=".45"/>
-    <g filter="url(#trophyShadow)">
-      <ellipse cx="78" cy="153" rx="34" ry="47" transform="rotate(-12 78 153)" fill="url(#trophyRubber)" stroke="#17120d" stroke-width="4"/>
-      <ellipse cx="78" cy="153" rx="25" ry="35" transform="rotate(-12 78 153)" fill="#17130e" stroke="url(#trophyGold)" stroke-width="3"/>
-      <ellipse cx="78" cy="153" rx="6" ry="9" fill="url(#trophyGold)"/>
-      <g stroke="url(#trophyGold)" stroke-width="1.8"><path d="M78 118V188M52 153H104M59 128L97 178M59 178L97 128"/></g>
-      <ellipse cx="286" cy="156" rx="38" ry="54" transform="rotate(-10 286 156)" fill="url(#trophyRubber)" stroke="#17120d" stroke-width="4"/>
-      <ellipse cx="286" cy="156" rx="28" ry="42" transform="rotate(-10 286 156)" fill="#17130e" stroke="url(#trophyGold)" stroke-width="3"/>
-      <ellipse cx="286" cy="156" rx="7" ry="10" fill="url(#trophyGold)"/>
-      <g stroke="url(#trophyGold)" stroke-width="2"><path d="M286 113V199M256 156H316M261 126L311 186M261 186L311 126"/></g>
-      <!-- rear rack, raised tail and long black seat -->
-      <path d="M28 133Q55 98 105 111L127 137L111 145Q74 119 40 158Z" fill="url(#trophyDarkGold)" stroke="url(#trophyGold)" stroke-width="3"/>
-      <path d="M28 109L45 91L112 104L132 123" fill="none" stroke="url(#trophyGold)" stroke-width="4" stroke-linecap="round"/>
-      <path d="M72 111Q83 87 124 90L191 97Q209 100 220 119L200 131L116 126Q85 127 72 111Z" fill="url(#trophyRubber)" stroke="url(#trophyGold)" stroke-width="3"/>
-      <!-- silver-like tank represented in gold, RX badge -->
-      <path d="M126 102Q145 72 190 73Q231 73 250 104L238 135Q205 147 163 134L123 120Z" fill="url(#trophyGold)" stroke="#fff0b7" stroke-width="3"/>
+    <ellipse cx="180" cy="204" rx="150" ry="7" fill="#000" opacity=".4"/>
+    <g filter="url(#tShadow)">
+      <!-- alloy wheels -->
+      <ellipse cx="78" cy="153" rx="31" ry="44" fill="url(#tRubber)" stroke="#17120d" stroke-width="4"/>
+      <ellipse cx="78" cy="153" rx="23" ry="33" fill="#17130e" stroke="url(#tGold)" stroke-width="3"/>
+      <g stroke="url(#tGold)" stroke-width="1.8"><path d="M78 120V186M52 153H104M59 130L97 176M59 176L97 130"/></g><circle cx="78" cy="153" r="6" fill="url(#tGold)"/>
+      <ellipse cx="286" cy="157" rx="35" ry="49" fill="url(#tRubber)" stroke="#17120d" stroke-width="4"/>
+      <ellipse cx="286" cy="157" rx="26" ry="38" fill="#17130e" stroke="url(#tGold)" stroke-width="3"/>
+      <g stroke="url(#tGold)" stroke-width="2"><path d="M286 119V195M257 157H315M260 130L312 184M260 184L312 130"/></g><circle cx="286" cy="157" r="6" fill="url(#tGold)"/>
+      <!-- raised rear rack and long dark saddle -->
+      <path d="M29 132L45 105L109 113L132 133" fill="none" stroke="url(#tGold)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M69 111Q82 87 124 90L191 98Q210 101 220 119L200 132L115 127Q83 128 69 111Z" fill="url(#tRubber)" stroke="url(#tGold)" stroke-width="3"/>
+      <!-- silver-gray tank, gold RX detail -->
+      <path d="M126 104Q145 73 190 74Q231 73 250 104L238 135Q205 147 163 134L123 120Z" fill="url(#tGold)" stroke="#fff0b7" stroke-width="3"/>
       <path d="M143 103Q185 82 225 101" fill="none" stroke="#fff8d7" stroke-width="3"/>
-      <path d="M145 120L190 101L237 114L222 132L165 136Z" fill="url(#trophyDarkGold)" stroke="#f6d78e" stroke-width="1.5"/>
+      <path d="M145 120L190 101L237 114L222 132L165 136Z" fill="url(#tDark)" stroke="#f6d78e" stroke-width="1.5"/>
       <text x="191" y="125" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="900" font-style="italic" fill="#fff1bd">RX</text>
-      <!-- visible horizontal single-cylinder engine -->
-      <path d="M178 137L226 132L245 160L233 185L188 188L166 164Z" fill="url(#trophyDarkGold)" stroke="url(#trophyGold)" stroke-width="3"/>
+      <!-- horizontal cylinder, fins and crankcase -->
+      <path d="M178 137L226 132L245 160L233 185L188 188L166 164Z" fill="url(#tDark)" stroke="url(#tGold)" stroke-width="3"/>
       <path d="M181 143L228 141M177 151L234 150M175 160L239 159M182 169L234 169" stroke="#f8dc9c" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M183 170Q210 157 237 174L232 192Q208 201 180 185Z" fill="#4a3018" stroke="url(#trophyGold)" stroke-width="2.5"/>
-      <circle cx="209" cy="180" r="11" fill="#1c1710" stroke="url(#trophyGold)" stroke-width="3"/>
-      <!-- frame and chrome crash bars -->
-      <path d="M78 153L140 174L221 151L286 156M119 130L140 174L221 151L242 111" fill="none" stroke="url(#trophyGold)" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M183 170Q210 157 237 174L232 192Q208 201 180 185Z" fill="#4a3018" stroke="url(#tGold)" stroke-width="2.5"/><circle cx="209" cy="180" r="11" fill="#1c1710" stroke="url(#tGold)" stroke-width="3"/>
+      <!-- frame, crash bars and left chrome exhaust -->
+      <path d="M78 153L140 174L221 151L286 157M119 130L140 174L221 151L242 111" fill="none" stroke="url(#tGold)" stroke-width="6" stroke-linejoin="round"/>
       <path d="M140 145Q119 163 126 190L146 205L166 195M140 145L163 150" fill="none" stroke="#fff0bd" stroke-width="5" stroke-linecap="round"/>
-      <!-- exhaust -->
-      <path d="M188 184Q165 205 128 196L99 185" fill="none" stroke="url(#trophyGold)" stroke-width="7" stroke-linecap="round"/>
-      <path d="M100 183L58 169Q49 166 45 174L42 182Q40 190 51 194L105 207Q118 208 121 198Z" fill="url(#trophyDarkGold)" stroke="url(#trophyGold)" stroke-width="3"/>
-      <!-- front forks, mudguard, orange halo headlamp -->
-      <path d="M241 116L275 153M256 112L294 153" stroke="url(#trophyGold)" stroke-width="7" stroke-linecap="round"/>
-      <path d="M238 145Q273 125 318 147L311 159Q275 140 248 163Z" fill="url(#trophyDarkGold)" stroke="url(#trophyGold)" stroke-width="3"/>
+      <path d="M188 184Q165 205 128 196L99 185" fill="none" stroke="url(#tGold)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M100 183L58 169Q49 166 45 174L42 182Q40 190 51 194L105 207Q118 208 121 198Z" fill="url(#tDark)" stroke="url(#tGold)" stroke-width="3"/>
+      <!-- fork, front mudguard and orange-ring round headlight -->
+      <path d="M241 116L275 153M256 112L294 153" stroke="url(#tGold)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M238 145Q273 125 318 147L311 159Q275 140 248 163Z" fill="url(#tDark)" stroke="url(#tGold)" stroke-width="3"/>
       <circle cx="258" cy="91" r="22" fill="#21180e" stroke="#f58d24" stroke-width="7"/>
-      <circle cx="258" cy="91" r="15" fill="url(#trophyLamp)" stroke="#fff3c8" stroke-width="2"/>
-      <ellipse cx="231" cy="117" rx="8" ry="6" fill="#f58d24" stroke="#ffe6a0" stroke-width="2"/>
-      <ellipse cx="286" cy="117" rx="8" ry="6" fill="#f58d24" stroke="#ffe6a0" stroke-width="2"/>
-      <!-- twin round gauges and two mirrors -->
-      <path d="M245 72L226 51L207 49M268 70L289 50L309 49" fill="none" stroke="url(#trophyGold)" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="218" cy="42" r="12" fill="#1a1711" stroke="url(#trophyGold)" stroke-width="3"/>
-      <circle cx="299" cy="42" r="12" fill="#1a1711" stroke="url(#trophyGold)" stroke-width="3"/>
-      <path d="M215 34L201 18M302 34L316 18" stroke="url(#trophyGold)" stroke-width="3"/>
-      <ellipse cx="198" cy="15" rx="10" ry="7" fill="#241b10" stroke="url(#trophyGold)" stroke-width="2"/>
-      <ellipse cx="319" cy="15" rx="10" ry="7" fill="#241b10" stroke="url(#trophyGold)" stroke-width="2"/>
-      <!-- green/black helmet accent, a distinctive detail of the reference bike -->
-      <path d="M80 99Q82 80 101 77Q122 77 130 96L125 109L94 111Z" fill="#182016" stroke="url(#trophyGold)" stroke-width="2"/>
-      <path d="M85 94Q104 81 123 91L128 99L99 103Z" fill="#a6dc36" stroke="#fff0b7" stroke-width="1.5"/>
+      <circle cx="258" cy="91" r="15" fill="#f8e9bf" stroke="#fff3c8" stroke-width="2"/>
+      <ellipse cx="231" cy="117" rx="8" ry="6" fill="#f58d24" stroke="#ffe6a0" stroke-width="2"/><ellipse cx="286" cy="117" rx="8" ry="6" fill="#f58d24" stroke="#ffe6a0" stroke-width="2"/>
+      <!-- twin round instruments and mirrors -->
+      <path d="M245 72L226 51L207 49M268 70L289 50L309 49" fill="none" stroke="url(#tGold)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="218" cy="42" r="12" fill="#1a1711" stroke="url(#tGold)" stroke-width="3"/><circle cx="299" cy="42" r="12" fill="#1a1711" stroke="url(#tGold)" stroke-width="3"/>
+      <path d="M215 34L201 18M302 34L316 18" stroke="url(#tGold)" stroke-width="3"/>
+      <ellipse cx="198" cy="15" rx="10" ry="7" fill="#241b10" stroke="url(#tGold)" stroke-width="2"/><ellipse cx="319" cy="15" rx="10" ry="7" fill="#241b10" stroke="url(#tGold)" stroke-width="2"/>
     </g>
   </svg>`;
-}
-function alphaCarPrize(){
-  return `<svg class="alpha-car-prize" viewBox="0 0 360 220" role="img" aria-label="Белый заниженный ВАЗ-2107 с чёрной круговой тонировкой, как на фотографии">
+}function alphaCarPrize(){
+  return `<svg class="alpha-car-prize" viewBox="0 0 360 220" role="img" aria-label="Белая квадратная заниженная ВАЗ-2107 с чёрной круговой тонировкой, прямоугольными фарами и хромированной решёткой">
     <defs>
-      <linearGradient id="ladaWhite" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="#e7ecef"/><stop offset=".55" stop-color="#bfc8ce"/><stop offset=".8" stop-color="#f8fafb"/><stop offset="1" stop-color="#8f9aa2"/></linearGradient>
-      <linearGradient id="ladaTint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b2630"/><stop offset=".5" stop-color="#020508"/><stop offset="1" stop-color="#101820"/></linearGradient>
-      <linearGradient id="ladaChrome" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#b7c0c6"/><stop offset=".55" stop-color="#59636b"/><stop offset=".8" stop-color="#eef2f4"/><stop offset="1" stop-color="#818b92"/></linearGradient>
-      <linearGradient id="ladaTyre" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#333a40"/><stop offset=".5" stop-color="#050607"/><stop offset="1" stop-color="#20262b"/></linearGradient>
-      <filter id="ladaShadow" x="-20%" y="-25%" width="140%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".5"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <linearGradient id="sevenWhite" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".28" stop-color="#e4e9ec"/><stop offset=".62" stop-color="#aeb8bf"/><stop offset=".82" stop-color="#f8fafb"/><stop offset="1" stop-color="#8d979e"/></linearGradient>
+      <linearGradient id="sevenGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#25313c"/><stop offset=".4" stop-color="#020508"/><stop offset="1" stop-color="#111820"/></linearGradient>
+      <linearGradient id="sevenChrome" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#b9c1c6"/><stop offset=".55" stop-color="#525c64"/><stop offset=".8" stop-color="#f7f9fa"/><stop offset="1" stop-color="#747e85"/></linearGradient>
+      <linearGradient id="sevenTyre" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#333a40"/><stop offset=".5" stop-color="#050607"/><stop offset="1" stop-color="#20262b"/></linearGradient>
+      <filter id="sevenShadow" x="-20%" y="-25%" width="140%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".5"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     </defs>
-    <ellipse cx="184" cy="197" rx="157" ry="8" fill="#000" opacity=".55"/>
-    <g filter="url(#ladaShadow)">
-      <!-- lowered rear wheel and front wheel, perspective -->
-      <ellipse cx="91" cy="159" rx="25" ry="35" fill="url(#ladaTyre)" stroke="#080a0c" stroke-width="4"/>
-      <ellipse cx="91" cy="159" rx="16" ry="24" fill="#6c767e" stroke="url(#ladaChrome)" stroke-width="2.5"/>
-      <g stroke="#dce2e5" stroke-width="1.8"><path d="M91 137V181M74 159H108M78 144L104 174M78 174L104 144"/></g>
-      <circle cx="91" cy="159" r="5" fill="#30383e" stroke="#fff" stroke-width="1.5"/>
-      <ellipse cx="266" cy="164" rx="29" ry="35" fill="url(#ladaTyre)" stroke="#080a0c" stroke-width="4"/>
-      <ellipse cx="266" cy="164" rx="19" ry="24" fill="#737e86" stroke="url(#ladaChrome)" stroke-width="2.5"/>
-      <ellipse cx="266" cy="164" rx="13" ry="18" fill="#414b53" stroke="#e8edef" stroke-width="1.8"/>
-      <g stroke="#dce2e5" stroke-width="1.7"><path d="M266 145V183M250 164H282M253 151L279 177M253 177L279 151"/></g>
-      <circle cx="266" cy="164" r="5" fill="#30383e" stroke="#fff" stroke-width="1.5"/>
-      <!-- classic boxy lowered VAZ-2107 body, front toward right -->
-      <path d="M24 147L31 119L57 106L96 100L122 74L148 60L224 62L255 80L280 105L319 116L340 137L339 164L306 174L294 157Q287 138 266 138Q244 138 239 174L119 179Q115 143 91 140Q66 140 60 175L29 169Z" fill="url(#ladaWhite)" stroke="#aab4bb" stroke-width="2"/>
-      <!-- roof and deep black all-round tint -->
-      <path d="M113 82L137 63L216 65L245 83L265 109L91 107Z" fill="url(#ladaTint)" stroke="#f8fafb" stroke-width="3"/>
-      <path d="M135 67L153 67L153 105L99 105Z" fill="#030609" stroke="#dce2e5" stroke-width="1.8"/>
-      <path d="M159 67L211 68L238 105L159 105Z" fill="#020406" stroke="#d5dce0" stroke-width="1.8"/>
-      <path d="M154 66L157 107" stroke="#f5f7f8" stroke-width="3"/>
-      <path d="M91 108L265 110" stroke="#fff" stroke-width="2.5"/>
-      <path d="M116 79L132 66M218 68L242 84" stroke="#fff" stroke-width="2" opacity=".8"/>
-      <!-- bonnet, broad front fenders and crisp body creases -->
-      <path d="M42 117L84 104L267 110L317 122L300 143L65 141L30 136Z" fill="url(#ladaWhite)" stroke="#aeb7bd" stroke-width="1.5"/>
-      <path d="M56 119L255 119" stroke="#fff" stroke-width="2" opacity=".8"/>
-      <path d="M42 146Q60 130 91 132Q117 133 124 171M237 171Q244 135 266 135Q292 135 304 170" fill="none" stroke="#f8fafb" stroke-width="3"/>
-      <!-- iconic upright rectangular headlamps and chrome seven grille -->
-      <path d="M291 119L324 124L331 151L297 153Z" fill="#151a1e" stroke="url(#ladaChrome)" stroke-width="3"/>
-      <path d="M282 120L294 120L299 151L285 151Z" fill="#12171b" stroke="url(#ladaChrome)" stroke-width="2"/>
-      <path d="M285 125L293 124L295 146L287 146Z" fill="#edf3f5" stroke="#fff" stroke-width="1"/>
-      <path d="M301 125L313 127L315 147L301 146Z" fill="#eaf1f4" stroke="#fff" stroke-width="1"/>
-      <path d="M319 129L326 130L328 147L319 146Z" fill="#f2f6f7" stroke="#fff" stroke-width="1"/>
-      <g stroke="#dce2e5" stroke-width="1.5"><path d="M298 126L327 130M298 131L328 135M299 136L329 140M300 141L329 145M302 146L330 150M303 123L305 152M310 124L312 152M317 126L319 152M324 127L326 151"/></g>
-      <rect x="311" y="133" width="7" height="10" rx="1" fill="#aeb8bf" stroke="#fff" stroke-width="1"/>
-      <!-- amber corner lamps -->
-      <path d="M330 128L338 131L337 149L330 148Z" fill="#e88d36" stroke="#ffe0ad" stroke-width="1.2"/>
-      <path d="M31 141L49 139L52 151L32 155Z" fill="#e88d36" stroke="#ffe0ad" stroke-width="1.2"/>
-      <!-- deep black bumpers and chrome strip -->
-      <path d="M299 154L341 155L340 166L302 168Z" fill="#11161a" stroke="#59636b" stroke-width="2"/>
-      <path d="M304 157L338 159" stroke="url(#ladaChrome)" stroke-width="2"/>
-      <path d="M24 165L61 169L59 179L27 174Z" fill="#11161a" stroke="#59636b" stroke-width="2"/>
-      <!-- side mirrors, door handles, chrome trim -->
-      <path d="M84 105L72 96L84 91L96 103Z" fill="#10151a" stroke="url(#ladaChrome)" stroke-width="2"/>
-      <path d="M150 111L149 153M211 111L211 153" stroke="#aeb8bf" stroke-width="1.5"/>
-      <path d="M164 128h14M221 128h13" stroke="url(#ladaChrome)" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M83 113L281 115" stroke="#fff" stroke-width="1.5" opacity=".7"/>
-      <path d="M27 120L43 115L48 133L30 139Z" fill="#a51f28" stroke="#f2d5d5" stroke-width="1.5"/>
-      <!-- very low suspension and wheel arch details -->
-      <path d="M60 179L120 180M239 175L300 174" stroke="#11161a" stroke-width="4"/>
+    <ellipse cx="183" cy="199" rx="157" ry="8" fill="#000" opacity=".55"/>
+    <g filter="url(#sevenShadow)">
+      <!-- compact black wheels, steel-style rims -->
+      <ellipse cx="88" cy="165" rx="25" ry="34" fill="url(#sevenTyre)" stroke="#07090b" stroke-width="4"/>
+      <ellipse cx="88" cy="165" rx="16" ry="23" fill="#717c84" stroke="url(#sevenChrome)" stroke-width="2.5"/>
+      <g stroke="#e2e7ea" stroke-width="1.7"><path d="M88 143V187M72 165H104M75 152L101 178M75 178L101 152"/></g>
+      <circle cx="88" cy="165" r="5" fill="#30383e" stroke="#fff" stroke-width="1.5"/>
+      <ellipse cx="266" cy="166" rx="28" ry="34" fill="url(#sevenTyre)" stroke="#07090b" stroke-width="4"/>
+      <ellipse cx="266" cy="166" rx="19" ry="24" fill="#717c84" stroke="url(#sevenChrome)" stroke-width="2.5"/>
+      <g stroke="#e2e7ea" stroke-width="1.7"><path d="M266 143V189M249 166H283M250 150L282 182M250 182L282 150"/></g>
+      <circle cx="266" cy="166" r="5" fill="#30383e" stroke="#fff" stroke-width="1.5"/>
+      <!-- classic squared seven body, upright trunk, flat hood and sharp edges -->
+      <path d="M22 150L25 124L43 113L89 106L111 79L135 58L226 59L254 79L277 108L321 119L342 139L341 167L304 176L295 158Q288 139 266 139Q244 139 238 176L116 180Q111 143 88 142Q64 142 58 176L27 171Z" fill="url(#sevenWhite)" stroke="#9ca7ae" stroke-width="2"/>
+      <!-- flat roof and deeply tinted upright windows -->
+      <path d="M112 83L137 62L222 63L249 83L266 111L88 109Z" fill="url(#sevenGlass)" stroke="#f8fafb" stroke-width="3"/>
+      <path d="M135 66L153 66L153 106L98 106Z" fill="#020507" stroke="#dce2e5" stroke-width="1.8"/>
+      <path d="M159 66L218 67L240 106L159 106Z" fill="#020406" stroke="#cbd3d9" stroke-width="1.8"/>
+      <path d="M154 65L157 108" stroke="#f4f6f7" stroke-width="3"/>
+      <path d="M88 110L266 112" stroke="#fff" stroke-width="2.5"/>
+      <!-- broad flat hood and squared front face -->
+      <path d="M34 120L81 107L270 112L321 124L326 145L299 151L65 145L28 139Z" fill="url(#sevenWhite)" stroke="#aab4bb" stroke-width="1.5"/>
+      <path d="M56 121L286 124" stroke="#fff" stroke-width="2" opacity=".8"/>
+      <!-- iconic upright rectangular headlamps and narrow chrome grille -->
+      <path d="M289 120L325 125L331 153L296 155Z" fill="#10161b" stroke="url(#sevenChrome)" stroke-width="3"/>
+      <path d="M278 120L292 120L298 153L282 153Z" fill="#11171c" stroke="url(#sevenChrome)" stroke-width="2"/>
+      <path d="M282 125L291 124L294 148L284 148Z" fill="#edf3f6" stroke="#fff" stroke-width="1"/>
+      <path d="M300 126L314 127L316 149L301 148Z" fill="#eef3f5" stroke="#fff" stroke-width="1"/>
+      <path d="M319 129L327 131L328 149L319 148Z" fill="#f4f7f8" stroke="#fff" stroke-width="1"/>
+      <g stroke="#dce2e5" stroke-width="1.5"><path d="M297 127L328 131M297 132L329 136M298 137L329 141M299 142L330 146M301 147L330 151M303 124L305 154M310 125L312 154M317 127L319 154M324 128L326 153"/></g>
+      <rect x="311" y="134" width="7" height="10" rx="1" fill="#aeb8bf" stroke="#fff" stroke-width="1"/>
+      <!-- orange corner indicators -->
+      <path d="M330 129L338 132L337 150L330 149Z" fill="#e88d36" stroke="#ffe0ad" stroke-width="1.2"/>
+      <path d="M29 143L48 141L51 153L30 157Z" fill="#e88d36" stroke="#ffe0ad" stroke-width="1.2"/>
+      <!-- thick black bumpers and chrome strip -->
+      <path d="M299 156L342 157L341 169L302 171Z" fill="#101519" stroke="#59636b" stroke-width="2"/>
+      <path d="M304 159L339 161" stroke="url(#sevenChrome)" stroke-width="2"/>
+      <path d="M22 168L60 172L59 182L25 177Z" fill="#101519" stroke="#59636b" stroke-width="2"/>
+      <!-- door seams, chrome handles and side trim -->
+      <path d="M149 112L148 155M210 112L210 155" stroke="#9da8af" stroke-width="1.5"/>
+      <path d="M163 129h14M221 129h13" stroke="url(#sevenChrome)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M84 114L282 117" stroke="#fff" stroke-width="1.5" opacity=".7"/>
+      <path d="M84 106L72 97L84 92L96 104Z" fill="#10151a" stroke="url(#sevenChrome)" stroke-width="2"/>
+      <path d="M26 124L43 118L48 136L29 141Z" fill="#a51f28" stroke="#f2d5d5" stroke-width="1.5"/>
+      <path d="M58 180L118 181M238 177L303 176" stroke="#101519" stroke-width="4"/>
     </g>
   </svg>`;
 }
