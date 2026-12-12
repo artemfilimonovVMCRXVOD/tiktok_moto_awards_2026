@@ -154,68 +154,61 @@ const prizeNames = [
   "Награда «Мотоцикл Alpha — Клип»","Награда «Мотоцикл Alpha — Команда»","Главный приз — ВАЗ-2107"
 ];
 function alphaBikeTrophy(){
-  return `<svg class="alpha-bike-trophy" viewBox="0 0 360 220" role="img" aria-label="Реалистичная золотая миниатюра мотоцикла Alpha RX">
+  return `<svg class="alpha-bike-trophy" viewBox="0 0 360 220" role="img" aria-label="Золотая миниатюра серого мотоцикла Alpha RX с круглой оранжевой фарой и защитными дугами">
     <defs>
-      <linearGradient id="trophyGold" x1="0" y1="0" x2="0.2" y2="1"><stop stop-color="#fff8d8"/><stop offset=".18" stop-color="#f8d77e"/><stop offset=".42" stop-color="#c88a2e"/><stop offset=".64" stop-color="#ffe8a0"/><stop offset=".86" stop-color="#9a5c19"/><stop offset="1" stop-color="#f4cb69"/></linearGradient>
-      <linearGradient id="trophyDarkGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8a551d"/><stop offset=".45" stop-color="#3b2615"/><stop offset="1" stop-color="#d49b43"/></linearGradient>
+      <linearGradient id="trophyGold" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#fff8d8"/><stop offset=".2" stop-color="#f8d77e"/><stop offset=".45" stop-color="#c88a2e"/><stop offset=".68" stop-color="#ffe8a0"/><stop offset="1" stop-color="#9a5c19"/></linearGradient>
+      <linearGradient id="trophyDarkGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8a551d"/><stop offset=".45" stop-color="#302014"/><stop offset="1" stop-color="#d49b43"/></linearGradient>
       <linearGradient id="trophyRubber" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#34302a"/><stop offset=".5" stop-color="#090909"/><stop offset="1" stop-color="#51402a"/></linearGradient>
       <radialGradient id="trophyLamp"><stop stop-color="#fffde2"/><stop offset=".55" stop-color="#ffdc72"/><stop offset=".8" stop-color="#f58b20"/><stop offset="1" stop-color="#5a3215"/></radialGradient>
       <filter id="trophyShadow" x="-20%" y="-30%" width="140%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="3"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     </defs>
-    <ellipse cx="180" cy="202" rx="150" ry="7" fill="#000" opacity=".45"/>
+    <ellipse cx="180" cy="204" rx="150" ry="7" fill="#000" opacity=".45"/>
     <g filter="url(#trophyShadow)">
-      <!-- rear and front tyres -->
-      <circle cx="78" cy="151" r="48" fill="url(#trophyRubber)" stroke="#17120d" stroke-width="5"/>
-      <circle cx="78" cy="151" r="39" fill="none" stroke="#705020" stroke-width="1.5" stroke-dasharray="3 3"/>
-      <circle cx="78" cy="151" r="31" fill="#17130e" stroke="url(#trophyGold)" stroke-width="4"/>
-      <circle cx="78" cy="151" r="7" fill="url(#trophyGold)"/>
-      <g stroke="url(#trophyGold)" stroke-width="2"><path d="M78 120V182M47 151H109M56 129L100 173M56 173L100 129M66 122L90 180M49 138L107 164M49 164L107 138M66 180L90 122"/></g>
-      <circle cx="286" cy="151" r="48" fill="url(#trophyRubber)" stroke="#17120d" stroke-width="5"/>
-      <circle cx="286" cy="151" r="39" fill="none" stroke="#705020" stroke-width="1.5" stroke-dasharray="3 3"/>
-      <circle cx="286" cy="151" r="31" fill="#17130e" stroke="url(#trophyGold)" stroke-width="4"/>
-      <circle cx="286" cy="151" r="7" fill="url(#trophyGold)"/>
-      <g stroke="url(#trophyGold)" stroke-width="2"><path d="M286 120V182M255 151H317M264 129L308 173M264 173L308 129M274 122L298 180M257 138L315 164M257 164L315 138M274 180L298 122"/></g>
-      <!-- rear mudguard, tail light, rack and seat -->
-      <path d="M29 135Q52 92 103 104L126 130L111 139Q75 113 40 151Z" fill="url(#trophyDarkGold)" stroke="url(#trophyGold)" stroke-width="3"/>
-      <path d="M30 105L44 88L113 95L131 112M37 110L30 95M111 98L126 110" fill="none" stroke="url(#trophyGold)" stroke-width="5" stroke-linecap="round"/>
-      <rect x="26" y="126" width="17" height="10" rx="4" fill="#e45b2d" stroke="#ffdb88" stroke-width="2"/>
-      <path d="M73 105Q83 84 124 86L191 91Q208 93 220 111L202 124L116 124Q85 123 73 105Z" fill="url(#trophyRubber)" stroke="url(#trophyGold)" stroke-width="3"/>
-      <path d="M91 100Q145 90 197 109M108 117L110 94M139 119L140 92M169 120L170 95" fill="none" stroke="#f4d28a" stroke-width="1.5" opacity=".8"/>
-      <!-- steel frame and suspension -->
-      <path d="M78 151L140 169L221 145L286 151M119 119L140 169L221 145L242 102" fill="none" stroke="url(#trophyGold)" stroke-width="7" stroke-linejoin="round"/>
-      <path d="M112 125L94 151M123 127L105 153" stroke="url(#trophyGold)" stroke-width="5"/>
-      <path d="M104 124L91 151M117 126L104 153" stroke="#fff1bc" stroke-width="1.5" stroke-dasharray="3 3"/>
-      <!-- tank with Alpha RX silhouette -->
-      <path d="M126 91Q145 62 190 64Q231 65 250 95L239 124Q206 139 163 127L123 113Z" fill="url(#trophyGold)" stroke="#fff0b7" stroke-width="3"/>
-      <path d="M143 91Q185 72 225 91" fill="none" stroke="#fff8d7" stroke-width="3" opacity=".9"/>
-      <path d="M145 111L190 91L237 103L222 122L165 126Z" fill="url(#trophyDarkGold)" stroke="#f6d78e" stroke-width="1.5"/>
-      <text x="191" y="115" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="900" font-style="italic" fill="#fff1bd">RX</text>
-      <!-- detailed single cylinder engine and crankcase -->
-      <path d="M178 127L226 124L245 153L233 181L188 185L166 159Z" fill="url(#trophyDarkGold)" stroke="url(#trophyGold)" stroke-width="3"/>
-      <path d="M181 132L228 132M177 140L234 140M175 148L239 148M176 156L239 156M182 164L234 164" stroke="#f8dc9c" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M190 129V162M201 127V165M212 127V165M223 129V164" stroke="#79501e" stroke-width="1.5"/>
-      <path d="M183 164Q210 151 237 169L232 188Q208 198 180 181Z" fill="#4a3018" stroke="url(#trophyGold)" stroke-width="2.5"/>
-      <circle cx="209" cy="177" r="12" fill="#1c1710" stroke="url(#trophyGold)" stroke-width="3"/><circle cx="209" cy="177" r="4" fill="#ffe6a0"/>
-      <!-- chrome exhaust -->
-      <path d="M188 179Q165 197 128 191L99 180" fill="none" stroke="url(#trophyGold)" stroke-width="8" stroke-linecap="round"/>
-      <path d="M100 178L58 164Q49 161 45 169L42 177Q40 185 51 189L105 204Q118 205 121 194Z" fill="url(#trophyDarkGold)" stroke="url(#trophyGold)" stroke-width="3"/>
-      <path d="M51 174L110 192" stroke="#fff0b5" stroke-width="2"/>
-      <!-- front forks, fender, round headlight and orange indicators -->
-      <path d="M241 105L275 148M256 101L294 148" stroke="url(#trophyGold)" stroke-width="8" stroke-linecap="round"/>
-      <path d="M245 119L254 132M250 115L260 128M255 111L265 124" stroke="#4b3219" stroke-width="4"/>
-      <path d="M238 137Q273 117 318 139L311 151Q275 132 248 155Z" fill="url(#trophyDarkGold)" stroke="url(#trophyGold)" stroke-width="3"/>
-      <circle cx="258" cy="83" r="22" fill="#21180e" stroke="url(#trophyGold)" stroke-width="6"/>
-      <circle cx="258" cy="83" r="16" fill="url(#trophyLamp)" stroke="#fff3c8" stroke-width="2"/>
-      <circle cx="258" cy="83" r="9" fill="none" stroke="#fff8dd" stroke-width="2"/>
-      <ellipse cx="231" cy="109" rx="9" ry="6" fill="#f58d24" stroke="#ffe6a0" stroke-width="2"/>
-      <ellipse cx="286" cy="109" rx="9" ry="6" fill="#f58d24" stroke="#ffe6a0" stroke-width="2"/>
-      <!-- dual gauges, handlebar, mirrors -->
-      <path d="M245 64L226 45L207 43M268 62L289 44L309 43" fill="none" stroke="url(#trophyGold)" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="218" cy="35" r="12" fill="#1a1711" stroke="url(#trophyGold)" stroke-width="3"/><circle cx="218" cy="35" r="7" fill="#51402a"/><path d="M218 35L222 31" stroke="#fff0b8" stroke-width="1.5"/>
-      <circle cx="299" cy="35" r="12" fill="#1a1711" stroke="url(#trophyGold)" stroke-width="3"/><circle cx="299" cy="35" r="7" fill="#51402a"/><path d="M299 35L295 31" stroke="#fff0b8" stroke-width="1.5"/>
-      <path d="M215 28L201 12M302 28L316 12" stroke="url(#trophyGold)" stroke-width="3"/>
-      <ellipse cx="198" cy="10" rx="10" ry="7" fill="#241b10" stroke="url(#trophyGold)" stroke-width="2"/>
-      <ellipse cx="319" cy="10" rx="10" ry="7" fill="#241b10" stroke="url(#trophyGold)" stroke-width="2"/>
+      <ellipse cx="78" cy="153" rx="34" ry="47" transform="rotate(-12 78 153)" fill="url(#trophyRubber)" stroke="#17120d" stroke-width="4"/>
+      <ellipse cx="78" cy="153" rx="25" ry="35" transform="rotate(-12 78 153)" fill="#17130e" stroke="url(#trophyGold)" stroke-width="3"/>
+      <ellipse cx="78" cy="153" rx="6" ry="9" fill="url(#trophyGold)"/>
+      <g stroke="url(#trophyGold)" stroke-width="1.8"><path d="M78 118V188M52 153H104M59 128L97 178M59 178L97 128"/></g>
+      <ellipse cx="286" cy="156" rx="38" ry="54" transform="rotate(-10 286 156)" fill="url(#trophyRubber)" stroke="#17120d" stroke-width="4"/>
+      <ellipse cx="286" cy="156" rx="28" ry="42" transform="rotate(-10 286 156)" fill="#17130e" stroke="url(#trophyGold)" stroke-width="3"/>
+      <ellipse cx="286" cy="156" rx="7" ry="10" fill="url(#trophyGold)"/>
+      <g stroke="url(#trophyGold)" stroke-width="2"><path d="M286 113V199M256 156H316M261 126L311 186M261 186L311 126"/></g>
+      <!-- rear rack, raised tail and long black seat -->
+      <path d="M28 133Q55 98 105 111L127 137L111 145Q74 119 40 158Z" fill="url(#trophyDarkGold)" stroke="url(#trophyGold)" stroke-width="3"/>
+      <path d="M28 109L45 91L112 104L132 123" fill="none" stroke="url(#trophyGold)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M72 111Q83 87 124 90L191 97Q209 100 220 119L200 131L116 126Q85 127 72 111Z" fill="url(#trophyRubber)" stroke="url(#trophyGold)" stroke-width="3"/>
+      <!-- silver-like tank represented in gold, RX badge -->
+      <path d="M126 102Q145 72 190 73Q231 73 250 104L238 135Q205 147 163 134L123 120Z" fill="url(#trophyGold)" stroke="#fff0b7" stroke-width="3"/>
+      <path d="M143 103Q185 82 225 101" fill="none" stroke="#fff8d7" stroke-width="3"/>
+      <path d="M145 120L190 101L237 114L222 132L165 136Z" fill="url(#trophyDarkGold)" stroke="#f6d78e" stroke-width="1.5"/>
+      <text x="191" y="125" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="900" font-style="italic" fill="#fff1bd">RX</text>
+      <!-- visible horizontal single-cylinder engine -->
+      <path d="M178 137L226 132L245 160L233 185L188 188L166 164Z" fill="url(#trophyDarkGold)" stroke="url(#trophyGold)" stroke-width="3"/>
+      <path d="M181 143L228 141M177 151L234 150M175 160L239 159M182 169L234 169" stroke="#f8dc9c" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M183 170Q210 157 237 174L232 192Q208 201 180 185Z" fill="#4a3018" stroke="url(#trophyGold)" stroke-width="2.5"/>
+      <circle cx="209" cy="180" r="11" fill="#1c1710" stroke="url(#trophyGold)" stroke-width="3"/>
+      <!-- frame and chrome crash bars -->
+      <path d="M78 153L140 174L221 151L286 156M119 130L140 174L221 151L242 111" fill="none" stroke="url(#trophyGold)" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M140 145Q119 163 126 190L146 205L166 195M140 145L163 150" fill="none" stroke="#fff0bd" stroke-width="5" stroke-linecap="round"/>
+      <!-- exhaust -->
+      <path d="M188 184Q165 205 128 196L99 185" fill="none" stroke="url(#trophyGold)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M100 183L58 169Q49 166 45 174L42 182Q40 190 51 194L105 207Q118 208 121 198Z" fill="url(#trophyDarkGold)" stroke="url(#trophyGold)" stroke-width="3"/>
+      <!-- front forks, mudguard, orange halo headlamp -->
+      <path d="M241 116L275 153M256 112L294 153" stroke="url(#trophyGold)" stroke-width="7" stroke-linecap="round"/>
+      <path d="M238 145Q273 125 318 147L311 159Q275 140 248 163Z" fill="url(#trophyDarkGold)" stroke="url(#trophyGold)" stroke-width="3"/>
+      <circle cx="258" cy="91" r="22" fill="#21180e" stroke="#f58d24" stroke-width="7"/>
+      <circle cx="258" cy="91" r="15" fill="url(#trophyLamp)" stroke="#fff3c8" stroke-width="2"/>
+      <ellipse cx="231" cy="117" rx="8" ry="6" fill="#f58d24" stroke="#ffe6a0" stroke-width="2"/>
+      <ellipse cx="286" cy="117" rx="8" ry="6" fill="#f58d24" stroke="#ffe6a0" stroke-width="2"/>
+      <!-- twin round gauges and two mirrors -->
+      <path d="M245 72L226 51L207 49M268 70L289 50L309 49" fill="none" stroke="url(#trophyGold)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="218" cy="42" r="12" fill="#1a1711" stroke="url(#trophyGold)" stroke-width="3"/>
+      <circle cx="299" cy="42" r="12" fill="#1a1711" stroke="url(#trophyGold)" stroke-width="3"/>
+      <path d="M215 34L201 18M302 34L316 18" stroke="url(#trophyGold)" stroke-width="3"/>
+      <ellipse cx="198" cy="15" rx="10" ry="7" fill="#241b10" stroke="url(#trophyGold)" stroke-width="2"/>
+      <ellipse cx="319" cy="15" rx="10" ry="7" fill="#241b10" stroke="url(#trophyGold)" stroke-width="2"/>
+      <!-- green/black helmet accent, a distinctive detail of the reference bike -->
+      <path d="M80 99Q82 80 101 77Q122 77 130 96L125 109L94 111Z" fill="#182016" stroke="url(#trophyGold)" stroke-width="2"/>
+      <path d="M85 94Q104 81 123 91L128 99L99 103Z" fill="#a6dc36" stroke="#fff0b7" stroke-width="1.5"/>
     </g>
   </svg>`;
 }
