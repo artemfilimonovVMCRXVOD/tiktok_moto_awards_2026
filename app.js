@@ -239,7 +239,11 @@ function allCandidates(){
   const combined=[...candidates,...readStore(STORE_CUSTOM,[]),...(Array.isArray(window.tmaCloudCandidates)?window.tmaCloudCandidates:[])];
   const unique=new Map();
   combined.forEach(c=>{if(c?.handle){const key=String(c.handle).toLowerCase();if(!unique.has(key))unique.set(key,c);}});
-  return [...unique.values()];
+  return [...unique.values()].sort((a,b)=>{
+    const aFirst=String(a.handle).toLowerCase()==="_.artemcik._" || a.organizer===true;
+    const bFirst=String(b.handle).toLowerCase()==="_.artemcik._" || b.organizer===true;
+    return Number(bFirst)-Number(aFirst);
+  });
 }
 function currentVisibleCandidates(){const hidden=readStore(STORE_HIDDEN,[]);return allCandidates().filter(c=>!hidden.includes(c.handle));}
 function refreshCandidateViews(){
