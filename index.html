@@ -151,65 +151,55 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
     <div class="moto-squish-object" id="motoSquishTab" role="button" tabindex="0"
          aria-label="Сжать мотоцикл-сквиш" aria-pressed="false">
       <svg class="squish-bike" viewBox="0 0 520 250" aria-hidden="true">
- <defs>
-  <linearGradient id="toy-rubber" x1="0" y1="0" x2="0.2" y2="1"><stop stop-color="#ff9da7"/><stop offset=".22" stop-color="#f04459"/><stop offset=".62" stop-color="#bd102b"/><stop offset="1" stop-color="#650819"/></linearGradient>
-  <linearGradient id="toy-side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6475"/><stop offset=".5" stop-color="#e51e3d"/><stop offset="1" stop-color="#8d0921"/></linearGradient>
-  <linearGradient id="toy-black" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#555b65"/><stop offset=".3" stop-color="#252a32"/><stop offset="1" stop-color="#080a0e"/></linearGradient>
-  <linearGradient id="toy-chrome" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="#9ca7b2"/><stop offset=".55" stop-color="#e7edf2"/><stop offset="1" stop-color="#5a626d"/></linearGradient>
-  <radialGradient id="toy-wheel"><stop offset=".3" stop-color="#454b53"/><stop offset=".34" stop-color="#171a20"/><stop offset=".72" stop-color="#090b0f"/><stop offset="1" stop-color="#020304"/></radialGradient>
-  <filter id="toy-shadow" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
- </defs>
- <!-- soft contact shadow -->
- <ellipse cx="260" cy="218" rx="190" ry="15" fill="#000" opacity=".8" filter="url(#toy-shadow)"/>
- <ellipse class="toy-impact" cx="260" cy="216" rx="160" ry="7" fill="#ff344e" opacity=".42"/>
- <!-- oversized soft chunky tyres -->
- <g stroke-linejoin="round">
-  <circle cx="116" cy="174" r="63" fill="url(#toy-wheel)" stroke="#050609" stroke-width="8"/>
-  <circle cx="116" cy="174" r="51" fill="none" stroke="#525963" stroke-width="2" stroke-dasharray="4 5"/>
-  <circle cx="116" cy="174" r="35" fill="none" stroke="url(#toy-chrome)" stroke-width="8"/>
-  <circle cx="116" cy="174" r="20" fill="#252a32" stroke="#aab3bd" stroke-width="4"/>
-  <circle cx="116" cy="174" r="8" fill="#e9edf1"/>
-  <circle cx="404" cy="174" r="63" fill="url(#toy-wheel)" stroke="#050609" stroke-width="8"/>
-  <circle cx="404" cy="174" r="51" fill="none" stroke="#525963" stroke-width="2" stroke-dasharray="4 5"/>
-  <circle cx="404" cy="174" r="35" fill="none" stroke="url(#toy-chrome)" stroke-width="8"/>
-  <circle cx="404" cy="174" r="20" fill="#252a32" stroke="#aab3bd" stroke-width="4"/>
-  <circle cx="404" cy="174" r="8" fill="#e9edf1"/>
- </g>
- <!-- rounded swingarm and soft frame -->
- <path d="M116 174Q185 109 267 140L404 174" fill="none" stroke="#171b22" stroke-width="24" stroke-linecap="round"/>
- <path d="M116 174Q185 109 267 140L404 174" fill="none" stroke="url(#toy-chrome)" stroke-width="8" stroke-linecap="round"/>
- <!-- plush-looking seat -->
- <path d="M142 84Q157 55 201 55L265 62Q284 66 284 82L271 99 171 105Q143 104 142 84Z" fill="url(#toy-black)" stroke="#8e98a3" stroke-width="4"/>
- <path d="M159 76Q193 62 250 73" fill="none" stroke="#dce2e8" stroke-width="3" stroke-linecap="round" opacity=".8"/>
- <!-- oversized pillowy tank and fairing -->
- <path d="M177 95Q182 61 227 57Q265 47 304 66Q336 48 367 72Q395 94 379 133Q367 163 329 164L284 151Q256 168 216 150Q181 137 177 95Z" fill="url(#toy-rubber)" stroke="#ff9aa6" stroke-width="5"/>
- <path d="M205 94Q214 72 250 72Q279 70 302 89Q322 73 350 84Q373 95 361 119Q350 141 323 141L285 130Q259 146 231 130Q205 118 205 94Z" fill="url(#toy-side)" stroke="#ffbac1" stroke-width="3"/>
- <path d="M226 91Q256 77 284 94Q302 104 324 91" fill="none" stroke="#ffdce0" stroke-width="6" stroke-linecap="round" opacity=".85"/>
- <path d="M225 119Q258 137 291 119" fill="none" stroke="#85091f" stroke-width="6" stroke-linecap="round" opacity=".8"/>
- <!-- rounded front cowl and big headlamp -->
- <path d="M327 78Q361 58 389 82Q414 104 391 142Q378 160 350 155L326 136Q347 111 327 78Z" fill="url(#toy-rubber)" stroke="#ff9ba5" stroke-width="4"/>
- <path d="M365 91Q385 91 389 111Q390 126 374 136Q358 133 355 117Q354 100 365 91Z" fill="#f8fbff" stroke="#fff" stroke-width="4"/>
- <path d="M363 99Q376 96 382 108" fill="none" stroke="#bceeff" stroke-width="4" stroke-linecap="round"/>
- <!-- stubby windscreen, handlebars -->
- <path d="M318 77Q326 34 357 34Q379 42 382 77L357 88Z" fill="#b9e8f7" fill-opacity=".72" stroke="#edfaff" stroke-width="4"/>
- <path d="M334 70Q344 47 359 47" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>
- <path d="M333 80 298 48 264 45M349 77 379 48 410 45" fill="none" stroke="url(#toy-chrome)" stroke-width="7" stroke-linecap="round"/>
- <path d="M261 45h-15m165 0h15" stroke="#171b22" stroke-width="10" stroke-linecap="round"/>
- <!-- squat engine, rounded exhaust -->
- <path d="M223 145Q252 126 291 143L311 174Q294 198 257 193L225 178Z" fill="url(#toy-black)" stroke="#aeb7c0" stroke-width="4"/>
- <path d="M239 153Q266 142 291 157M236 164Q263 154 292 169M244 176Q268 168 290 180" fill="none" stroke="#78828d" stroke-width="5" stroke-linecap="round"/>
- <path d="M245 187Q295 205 349 187L387 180" fill="none" stroke="#171b22" stroke-width="18" stroke-linecap="round"/>
- <path d="M247 184Q299 200 349 182L386 176" fill="none" stroke="url(#toy-chrome)" stroke-width="8" stroke-linecap="round"/>
- <!-- chunky fork, shock and fender -->
- <path d="M350 91 395 169M370 88 415 166" stroke="url(#toy-chrome)" stroke-width="12" stroke-linecap="round"/>
- <path d="M354 88Q402 48 437 113" fill="none" stroke="#a90d29" stroke-width="13" stroke-linecap="round"/>
- <path d="M354 88Q402 48 437 113" fill="none" stroke="#ff9ba6" stroke-width="3" stroke-linecap="round"/>
- <path d="M78 144Q116 101 154 144" fill="none" stroke="#e21c3a" stroke-width="13" stroke-linecap="round"/>
- <path d="M78 144Q116 101 154 144" fill="none" stroke="#ff9da7" stroke-width="3" stroke-linecap="round"/>
- <!-- squishy seams and highlights -->
- <path d="M190 105Q190 143 222 153M303 69Q322 58 344 68" fill="none" stroke="#ffccd1" stroke-width="3" stroke-linecap="round" opacity=".8"/>
- <circle cx="211" cy="143" r="4" fill="#fff"/><circle cx="316" cy="151" r="4" fill="#fff"/>
- <path d="M178 174 163 190M210 181 197 198" stroke="url(#toy-chrome)" stroke-width="7" stroke-linecap="round"/>
+<defs>
+ <linearGradient id="rx-metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".28" stop-color="#858e98"/><stop offset=".5" stop-color="#e6ebef"/><stop offset=".76" stop-color="#4c545d"/><stop offset="1" stop-color="#c5cbd1"/></linearGradient>
+ <linearGradient id="rx-gray" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#b6bdc5"/><stop offset=".35" stop-color="#626a73"/><stop offset=".75" stop-color="#272d34"/><stop offset="1" stop-color="#858c94"/></linearGradient>
+ <linearGradient id="rx-black" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#414850"/><stop offset=".5" stop-color="#090b0e"/><stop offset="1" stop-color="#292f36"/></linearGradient>
+ <radialGradient id="rx-lamp"><stop stop-color="#fff8d8"/><stop offset=".62" stop-color="#ff9b18"/><stop offset=".82" stop-color="#f35a00"/><stop offset="1" stop-color="#562000"/></radialGradient>
+ <filter id="rx-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="rx-shadow" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<ellipse cx="258" cy="220" rx="190" ry="12" fill="#000" opacity=".72" filter="url(#rx-shadow)"/>
+<!-- rear and front tyres -->
+<g><circle cx="112" cy="174" r="56" fill="#080a0d" stroke="#343a42" stroke-width="7"/><circle cx="112" cy="174" r="43" fill="none" stroke="#9ba4ad" stroke-width="3"/><circle cx="112" cy="174" r="14" fill="url(#rx-metal)"/><g stroke="#aab3bc" stroke-width="2"><path d="M112 131V217M69 174H155M82 144L142 204M82 204L142 144"/></g></g>
+<g><circle cx="405" cy="177" r="58" fill="#080a0d" stroke="#343a42" stroke-width="7"/><circle cx="405" cy="177" r="44" fill="none" stroke="#aeb6bf" stroke-width="3"/><circle cx="405" cy="177" r="15" fill="url(#rx-metal)"/><circle cx="405" cy="177" r="30" fill="none" stroke="#7f8993" stroke-width="2"/><g stroke="#aab3bc" stroke-width="2"><path d="M405 133V221M361 177H449M374 146L436 208M374 208L436 146"/></g></g>
+<!-- black rear luggage rack and rear fender -->
+<path d="M61 133 50 108 60 102 81 130M59 106Q101 88 159 111L193 135 183 145 151 124 88 121 72 145Z" fill="none" stroke="#080a0d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M62 164Q90 126 146 135L174 161 159 171Q111 146 75 178Z" fill="#151a20" stroke="url(#rx-metal)" stroke-width="3"/>
+<path d="M57 155 42 151 39 162 59 169Z" fill="#151a20" stroke="#929ba4" stroke-width="2"/><rect x="41" y="153" width="17" height="8" rx="3" fill="#d53b31"/>
+<!-- padded long seat -->
+<path d="M94 111Q112 91 157 93L244 101Q264 104 271 119L255 136 136 138Q102 135 94 111Z" fill="url(#rx-black)" stroke="#858e98" stroke-width="3"/>
+<path d="M116 111Q166 99 235 116" fill="none" stroke="#9da6af" stroke-width="2" opacity=".7"/>
+<!-- frame and twin rear shocks -->
+<path d="M112 174 214 197 302 163 405 177M152 137 214 197 302 163" fill="none" stroke="url(#rx-metal)" stroke-width="8" stroke-linejoin="round"/>
+<path d="M142 143 128 187M154 145 140 189" stroke="#151a20" stroke-width="7"/><path d="M142 145 129 184M154 147 141 186" stroke="#aab3bc" stroke-width="2" stroke-dasharray="3 3"/>
+<!-- classic grey tank with RX mark -->
+<path d="M174 101Q194 75 245 77Q289 77 310 105L299 139Q264 154 216 143L176 129Z" fill="url(#rx-gray)" stroke="url(#rx-metal)" stroke-width="4"/>
+<path d="M194 101Q227 84 273 96" fill="none" stroke="#e1e5e9" stroke-width="3" opacity=".75"/>
+<path d="M205 118 270 101 289 111 269 128 207 135Z" fill="#252b32" opacity=".85"/>
+<text x="246" y="126" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="800" font-style="italic" fill="#f3f5f7" stroke="#343a42" stroke-width=".8">RX</text>
+<!-- horizontal single-cylinder engine: cylinder lies along the bike, fins are horizontal -->
+<path d="M226 145Q246 135 267 147L288 159 286 184 265 194 227 187 210 169Z" fill="url(#rx-black)" stroke="url(#rx-metal)" stroke-width="4"/>
+<path d="M226 151 274 163M220 159 282 171M219 168 281 180M227 178 270 187" stroke="#aeb7c0" stroke-width="5" stroke-linecap="round"/>
+<path d="M251 160 270 165 273 180 254 178Z" fill="#151a20" stroke="#7d8791" stroke-width="2"/>
+<circle cx="244" cy="183" r="17" fill="#101419" stroke="#8e98a3" stroke-width="4"/><circle cx="244" cy="183" r="6" fill="url(#rx-metal)"/>
+<!-- side cover -->
+<path d="M169 144Q194 132 215 150L207 177 171 169Z" fill="url(#rx-gray)" stroke="#8f99a3" stroke-width="3"/>
+<!-- exhaust -->
+<path d="M204 193Q259 215 329 196L367 189" fill="none" stroke="#090b0e" stroke-width="16" stroke-linecap="round"/><path d="M205 190Q259 211 329 193L367 186" fill="none" stroke="url(#rx-metal)" stroke-width="8" stroke-linecap="round"/>
+<!-- front fork and mudguard -->
+<path d="M347 109 397 174M365 108 414 174" stroke="url(#rx-metal)" stroke-width="9" stroke-linecap="round"/>
+<path d="M343 157Q401 125 452 162L445 175Q400 148 350 174Z" fill="url(#rx-gray)" stroke="#d4dbe2" stroke-width="3"/>
+<!-- single round headlamp with orange rim -->
+<g filter="url(#rx-glow)"><circle cx="356" cy="91" r="29" fill="#14191f" stroke="#ff8b16" stroke-width="7"/><circle cx="356" cy="91" r="21" fill="url(#rx-lamp)" stroke="#ffc15b" stroke-width="2"/><circle cx="356" cy="91" r="14" fill="none" stroke="#fff1c8" stroke-width="2"/></g>
+<circle cx="324" cy="120" r="7" fill="#ff951c" stroke="#f4c27c" stroke-width="2"/><circle cx="390" cy="120" r="7" fill="#ff951c" stroke="#f4c27c" stroke-width="2"/>
+<!-- two round dashboard gauges -->
+<path d="M337 64 318 45M370 64 391 45" stroke="url(#rx-metal)" stroke-width="5" stroke-linecap="round"/>
+<circle cx="315" cy="40" r="14" fill="#10151b" stroke="url(#rx-metal)" stroke-width="3"/><circle cx="315" cy="40" r="9" fill="#222b34" stroke="#7e8b98" stroke-width="1.5"/><path d="M315 40 320 34" stroke="#ff9b28" stroke-width="2"/>
+<circle cx="394" cy="40" r="14" fill="#10151b" stroke="url(#rx-metal)" stroke-width="3"/><circle cx="394" cy="40" r="9" fill="#222b34" stroke="#7e8b98" stroke-width="1.5"/><path d="M394 40 389 34" stroke="#ff9b28" stroke-width="2"/>
+<!-- handlebar and mirrors -->
+<path d="M348 65 329 50 298 48M366 65 388 50 418 48" fill="none" stroke="url(#rx-metal)" stroke-width="5" stroke-linecap="round"/><path d="M294 48H285M421 48H430" stroke="#101419" stroke-width="9" stroke-linecap="round"/>
+<path d="M300 48 291 20M411 48 421 20" stroke="url(#rx-metal)" stroke-width="3"/><ellipse cx="290" cy="17" rx="10" ry="7" fill="#242a31" stroke="#dce3e9" stroke-width="2"/><ellipse cx="422" cy="17" rx="10" ry="7" fill="#242a31" stroke="#dce3e9" stroke-width="2"/>
 </svg>
       <span class="squish-ground-glow" aria-hidden="true"></span>
     </div>
