@@ -150,7 +150,7 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
     <p class="squish-stage-caption">МОТО-СКВИШ · НАЖМИ, ЧТОБЫ СЖАТЬ</p>
     <div class="moto-squish-object" id="motoSquishTab" role="button" tabindex="0"
          aria-label="Сжать мотоцикл-сквиш" aria-pressed="false">
-      <svg class="squish-bike" viewBox="0 0 520 250" aria-hidden="true">
+      <svg class="squish-bike" viewBox="0 0 640 360" aria-hidden="true">
 <defs>
  <linearGradient id="rx-metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".28" stop-color="#858e98"/><stop offset=".5" stop-color="#e6ebef"/><stop offset=".76" stop-color="#4c545d"/><stop offset="1" stop-color="#c5cbd1"/></linearGradient>
  <linearGradient id="rx-gray" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#b6bdc5"/><stop offset=".35" stop-color="#626a73"/><stop offset=".75" stop-color="#272d34"/><stop offset="1" stop-color="#858c94"/></linearGradient>
@@ -210,5 +210,44 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="backend/supabase-config.js"></script>
 <script src="backend/cloud-integration.js"></script>
+
+<script>
+/* Standalone RX squish runtime: independent from app.js and legacy CSS animations. */
+(function () {
+  const toy = document.getElementById("motoSquishTab");
+  if (!toy || toy.dataset.rxStandaloneReady === "1") return;
+  toy.dataset.rxStandaloneReady = "1";
+  let activeAnimations = [];
+  function squash() {
+    activeAnimations.forEach(animation => animation.cancel());
+    const options = { duration: 720, easing: "cubic-bezier(.2,.72,.24,1)", fill: "none" };
+    activeAnimations = [
+      toy.animate([
+        { transform: "translateY(0) scale(1,1)", offset: 0 },
+        { transform: "translateY(10px) scale(1.08,.86)", offset: .18 },
+        { transform: "translateY(22px) scale(1.18,.70)", offset: .36 },
+        { transform: "translateY(16px) scale(1.14,.75)", offset: .48 },
+        { transform: "translateY(-8px) scale(.96,1.10)", offset: .66 },
+        { transform: "translateY(4px) scale(1.04,.96)", offset: .84 },
+        { transform: "translateY(0) scale(1,1)", offset: 1 }
+      ], options)
+    ];
+    toy.setAttribute("aria-pressed", "true");
+    activeAnimations[0].onfinish = () => toy.setAttribute("aria-pressed", "false");
+  }
+  toy.addEventListener("pointerdown", event => {
+    if (event.button !== undefined && event.button !== 0) return;
+    event.preventDefault();
+    squash();
+  }, { passive: false });
+  toy.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      squash();
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
