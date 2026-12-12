@@ -405,39 +405,39 @@ activeCandidates=currentVisibleCandidates();
 refreshAccountSession();
 refreshAdminGate();renderAdminUsers();renderAdminCandidates();renderCandidates();renderPrizes();setInterval(renderPrizes,1000);
 
-// Direct pointer/keyboard control for the squishy toy. No delegated click dependency.
+// RX motorcycle squish interaction — restart the full squash animation on every press.
 (function(){
-  const bike=document.getElementById("motoSquishTab");
-  if(!bike) return;
-  let busy=false;
-  function squash(){
-    if(busy) return;
-    busy=true;
-    bike.classList.remove("squishing");
-    void bike.offsetWidth;
-    bike.classList.add("squishing");
-    bike.setAttribute("aria-pressed","true");
-    const finish=function(){
-      bike.classList.remove("squishing");
-      bike.setAttribute("aria-pressed","false");
-      busy=false;
-    };
-    bike.addEventListener("animationend",function done(event){
-      if(event.target!==bike) return;
-      bike.removeEventListener("animationend",done);
-      finish();
-    });
-    window.setTimeout(finish,1450);
+  const toy=document.getElementById("motoSquishTab");
+  if(!toy || toy.dataset.rxPressReady==="1") return;
+  toy.dataset.rxPressReady="1";
+  let releaseTimer=0;
+  function press(){
+    window.clearTimeout(releaseTimer);
+    toy.classList.remove("squishing");
+    void toy.offsetWidth;
+    toy.classList.add("squishing");
+    toy.setAttribute("aria-pressed","true");
+    releaseTimer=window.setTimeout(function(){
+      toy.classList.remove("squishing");
+      toy.setAttribute("aria-pressed","false");
+    },820);
   }
-  bike.addEventListener("pointerdown",function(event){
+  toy.addEventListener("pointerdown",function(event){
     if(event.button!==undefined && event.button!==0) return;
     event.preventDefault();
-    squash();
+    press();
   });
-  bike.addEventListener("keydown",function(event){
+  toy.addEventListener("keydown",function(event){
     if(event.key==="Enter" || event.key===" "){
       event.preventDefault();
-      squash();
+      press();
+    }
+  });
+  toy.addEventListener("animationend",function(event){
+    if(event.target===toy && event.animationName==="rxToyPress"){
+      window.clearTimeout(releaseTimer);
+      toy.classList.remove("squishing");
+      toy.setAttribute("aria-pressed","false");
     }
   });
 })();
