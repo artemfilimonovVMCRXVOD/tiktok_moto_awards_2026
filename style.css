@@ -551,3 +551,26 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
   57%{transform:scaleX(.82);opacity:.25}
   72%{transform:scaleX(1.22);opacity:.7}
 }
+
+/* Final RX toy press animation: animate the complete motorcycle silhouette. */
+#motoSquishTab{touch-action:manipulation;cursor:pointer;transform-origin:50% 88%;will-change:transform}
+#motoSquishTab .squish-bike{display:block;transform-origin:50% 82%;transform-box:fill-box;will-change:transform}
+#motoSquishTab.squishing{animation:rxToyPress 760ms cubic-bezier(.2,.72,.24,1) both!important}
+#motoSquishTab.squishing .squish-bike{animation:rxToyBikePress 760ms cubic-bezier(.2,.72,.24,1) both!important}
+@keyframes rxToyPress{
+  0%{transform:translateY(0) scale(1,1)}
+  18%{transform:translateY(9px) scale(1.07,.82)}
+  38%{transform:translateY(20px) scale(1.18,.62)}
+  52%{transform:translateY(13px) scale(1.12,.72)}
+  68%{transform:translateY(-7px) scale(.96,1.10)}
+  84%{transform:translateY(3px) scale(1.04,.95)}
+  100%{transform:translateY(0) scale(1,1)}
+}
+@keyframes rxToyBikePress{
+  0%,100%{transform:scale(1,1)}
+  18%{transform:scale(1.06,.88)}
+  38%{transform:scale(1.14,.72)}
+  52%{transform:scale(1.10,.78)}
+  68%{transform:scale(.97,1.08)}
+  84%{transform:scale(1.03,.96)}
+}
