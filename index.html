@@ -163,97 +163,95 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
     <p class="squish-stage-caption">МОТО-СКВИШ · НАЖМИ, ЧТОБЫ СЖАТЬ</p>
     <div class="moto-squish-object" id="motoSquishTab" role="button" tabindex="0"
          aria-label="Сжать мотоцикл-сквиш" aria-pressed="false">
-      <svg class="squish-bike" viewBox="0 0 600 300" role="img" aria-label="Серый мотоцикл Alpha RX, как на фотографии">
+      <svg class="squish-bike" viewBox="0 0 600 300" role="img" aria-label="Серый мотоцикл Alpha RX с оранжевой фарой, дугами, двумя зеркалами и зелёно-чёрными шлемами">
 <defs>
  <linearGradient id="rx-metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f8fbff"/><stop offset=".22" stop-color="#7d8791"/><stop offset=".43" stop-color="#e4e9ee"/><stop offset=".7" stop-color="#424a53"/><stop offset="1" stop-color="#b9c1c9"/></linearGradient>
- <linearGradient id="rx-tank" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#c5cbd1"/><stop offset=".28" stop-color="#777f88"/><stop offset=".7" stop-color="#343b44"/><stop offset="1" stop-color="#171c22"/></linearGradient>
+ <linearGradient id="rx-tank" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#d5dbe0"/><stop offset=".32" stop-color="#858e97"/><stop offset=".72" stop-color="#454d56"/><stop offset="1" stop-color="#20262d"/></linearGradient>
  <linearGradient id="rx-seat" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#343a41"/><stop offset=".55" stop-color="#080a0d"/><stop offset="1" stop-color="#20252b"/></linearGradient>
- <linearGradient id="rx-engine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8e98a2"/><stop offset=".3" stop-color="#252b32"/><stop offset=".65" stop-color="#090c10"/><stop offset="1" stop-color="#626c76"/></linearGradient>
- <radialGradient id="rx-glass"><stop stop-color="#fff"/><stop offset=".42" stop-color="#e9f4ff"/><stop offset=".78" stop-color="#9eb4c9"/><stop offset="1" stop-color="#252c34"/></radialGradient>
- <filter id="rx-drop" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="7"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="rx-engine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#aeb8c1"/><stop offset=".3" stop-color="#252b32"/><stop offset=".7" stop-color="#090c10"/><stop offset="1" stop-color="#737e88"/></linearGradient>
+ <radialGradient id="rx-glass"><stop stop-color="#fff"/><stop offset=".45" stop-color="#e9f4ff"/><stop offset=".8" stop-color="#9eb4c9"/><stop offset="1" stop-color="#252c34"/></radialGradient>
+ <linearGradient id="rx-helmet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b8f34b"/><stop offset=".4" stop-color="#5d9c19"/><stop offset=".7" stop-color="#161d22"/><stop offset="1" stop-color="#05080a"/></linearGradient>
+ <filter id="rx-drop" x="-25%" y="-25%" width="150%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="6"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<ellipse cx="300" cy="275" rx="245" ry="12" fill="#000" opacity=".65"/>
+<ellipse cx="300" cy="278" rx="245" ry="10" fill="#000" opacity=".55"/>
 <g filter="url(#rx-drop)">
- <!-- rear wheel, tyre tread and alloy rim -->
- <circle cx="142" cy="211" r="73" fill="#080a0d" stroke="#252b31" stroke-width="12"/>
- <circle cx="142" cy="211" r="61" fill="none" stroke="#555f69" stroke-width="2" stroke-dasharray="4 5"/>
- <circle cx="142" cy="211" r="48" fill="#11161b" stroke="url(#rx-metal)" stroke-width="5"/>
- <circle cx="142" cy="211" r="10" fill="url(#rx-metal)" stroke="#252b31" stroke-width="3"/>
- <g stroke="#aab3bc" stroke-width="2.3"><path d="M142 164V258M95 211H189M109 178L175 244M109 244L175 178M124 166L160 256M97 193L187 229M97 229L187 193M124 256L160 166"/></g>
- <!-- front wheel with disc brake -->
- <circle cx="467" cy="211" r="82" fill="#080a0d" stroke="#252b31" stroke-width="13"/>
- <circle cx="467" cy="211" r="69" fill="none" stroke="#59636d" stroke-width="2" stroke-dasharray="4 5"/>
- <circle cx="467" cy="211" r="54" fill="#11161b" stroke="url(#rx-metal)" stroke-width="5"/>
- <circle cx="467" cy="211" r="40" fill="none" stroke="#9ba5af" stroke-width="2"/>
- <circle cx="467" cy="211" r="11" fill="url(#rx-metal)" stroke="#242a31" stroke-width="3"/>
- <g stroke="#aeb7c0" stroke-width="2.4"><path d="M467 157V265M413 211H521M429 173L505 249M429 249L505 173M448 160L486 262M416 192L518 230M416 230L518 192M448 262L486 160"/></g>
- <circle cx="467" cy="211" r="31" fill="none" stroke="#c1c8cf" stroke-width="4" stroke-dasharray="3 5"/>
- <!-- rear mudguard, tail lamp and black carrier -->
- <path d="M64 174Q90 126 163 131Q198 132 219 166L202 179Q165 144 99 161L79 195Z" fill="#20262d" stroke="url(#rx-metal)" stroke-width="4"/>
- <path d="M48 111Q104 78 166 100L207 127" fill="none" stroke="#07090c" stroke-width="10" stroke-linecap="round"/>
- <path d="M48 108Q104 75 166 97L207 124M57 119L49 105M190 111L211 128" fill="none" stroke="#454e57" stroke-width="4" stroke-linecap="round"/>
- <path d="M77 119L67 145M181 111L190 139" fill="none" stroke="#171c22" stroke-width="6" stroke-linecap="round"/>
- <rect x="48" y="156" width="27" height="13" rx="5" fill="#b52d31" stroke="#f27c75" stroke-width="2"/>
- <!-- long black stitched seat -->
- <path d="M120 119Q134 95 184 96L282 104Q303 106 318 127L300 145L178 144Q137 143 120 119Z" fill="url(#rx-seat)" stroke="#68727c" stroke-width="3"/>
- <path d="M144 116Q199 105 273 121M158 132Q214 121 288 135M181 102l-2 34m31-32-1 34m31-32-1 34m31-29-2 29" fill="none" stroke="#68717a" stroke-width="1.8" opacity=".75"/>
- <!-- frame and twin rear suspension springs -->
- <path d="M143 211L222 235L333 205L467 211M190 143L222 235L333 205L385 135" fill="none" stroke="#171c22" stroke-width="15" stroke-linejoin="round"/>
- <path d="M143 211L222 235L333 205L467 211M190 143L222 235L333 205L385 135" fill="none" stroke="url(#rx-metal)" stroke-width="4" stroke-linejoin="round"/>
- <path d="M180 148L160 206M194 150L174 208" stroke="#11161b" stroke-width="9"/>
- <path d="M180 151L161 202M194 153L175 204" stroke="#c0c7ce" stroke-width="2.5" stroke-dasharray="3 4"/>
- <!-- grey fuel tank with RX mark -->
- <path d="M202 104Q222 76 274 76Q328 74 357 110L343 151Q306 166 248 153L199 135Z" fill="url(#rx-tank)" stroke="url(#rx-metal)" stroke-width="4"/>
- <path d="M224 104Q270 84 323 101" fill="none" stroke="#e0e5e9" stroke-width="3" opacity=".8"/>
- <path d="M220 126L278 107L337 119L317 142L244 148Z" fill="#20262d" stroke="#7f8993" stroke-width="2"/>
- <text x="284" y="135" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="800" font-style="italic" fill="#f3f5f7" stroke="#343a42" stroke-width=".8">RX</text>
- <path d="M266 83Q280 76 297 79" fill="none" stroke="#dce2e7" stroke-width="3"/>
+ <!-- rear wheel, narrower in perspective -->
+ <ellipse cx="164" cy="218" rx="49" ry="62" transform="rotate(-13 164 218)" fill="#080a0d" stroke="#303840" stroke-width="8"/>
+ <ellipse cx="164" cy="218" rx="36" ry="48" transform="rotate(-13 164 218)" fill="#151a20" stroke="url(#rx-metal)" stroke-width="4"/>
+ <ellipse cx="164" cy="218" rx="8" ry="12" fill="url(#rx-metal)"/>
+ <g stroke="#aeb7c0" stroke-width="2"><path d="M164 170L164 266M126 218H202M137 184L191 252M137 252L191 184M148 174L180 262"/></g>
+ <!-- prominent front wheel angled toward viewer -->
+ <ellipse cx="427" cy="230" rx="58" ry="78" transform="rotate(-10 427 230)" fill="#07090b" stroke="#343c44" stroke-width="9"/>
+ <ellipse cx="427" cy="230" rx="43" ry="62" transform="rotate(-10 427 230)" fill="#11171d" stroke="url(#rx-metal)" stroke-width="5"/>
+ <ellipse cx="427" cy="230" rx="31" ry="48" transform="rotate(-10 427 230)" fill="none" stroke="#89949e" stroke-width="2"/>
+ <ellipse cx="427" cy="230" rx="9" ry="13" fill="url(#rx-metal)" stroke="#252b31" stroke-width="3"/>
+ <g stroke="#aeb7c0" stroke-width="2.5"><path d="M425 169L429 291M385 230H469M394 185L460 275M392 275L462 185M407 174L447 286"/></g>
+ <!-- raised rear carrier and rear mudguard -->
+ <path d="M104 175Q142 143 191 160L213 194L193 201Q155 168 118 194Z" fill="#20262d" stroke="url(#rx-metal)" stroke-width="3"/>
+ <path d="M91 125L113 103L188 116L215 143L205 153L132 134L103 145Z" fill="none" stroke="#090c10" stroke-width="8" stroke-linejoin="round"/>
+ <path d="M91 125L113 103L188 116L215 143" fill="none" stroke="#737e88" stroke-width="3"/>
+ <rect x="106" y="169" width="21" height="10" rx="4" fill="#a72c31" stroke="#f08c83" stroke-width="2"/>
+ <!-- green/black helmet resting on rear -->
+ <path d="M101 107Q101 78 130 72Q162 67 178 92L171 112L128 120Z" fill="url(#rx-helmet)" stroke="#111820" stroke-width="3"/>
+ <path d="M109 97Q126 77 158 85L171 98L142 105L119 111Z" fill="#a9e83b" stroke="#d4ff72" stroke-width="2"/>
+ <path d="M119 110L167 98L158 115L128 120Z" fill="#05090d"/>
+ <path d="M130 79L144 76L158 88L143 91Z" fill="#d5e5f4" opacity=".75"/>
+ <!-- long black seat -->
+ <path d="M166 135Q179 111 222 108L293 119Q314 123 326 146L304 160L216 153Q183 153 166 135Z" fill="url(#rx-seat)" stroke="#707a84" stroke-width="3"/>
+ <path d="M190 131Q244 116 298 140M207 145Q261 131 309 151" fill="none" stroke="#7e8993" stroke-width="1.5"/>
+ <!-- rear shocks and frame -->
+ <path d="M164 218L235 240L332 205L427 230M207 151L235 240L332 205L369 139" fill="none" stroke="#151a20" stroke-width="15" stroke-linejoin="round"/>
+ <path d="M164 218L235 240L332 205L427 230M207 151L235 240L332 205L369 139" fill="none" stroke="url(#rx-metal)" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M196 154L177 210M210 155L191 214" stroke="#10151a" stroke-width="8"/>
+ <path d="M197 158L180 205M210 159L194 209" stroke="#c3cbd2" stroke-width="2.5" stroke-dasharray="3 4"/>
+ <!-- gray tank with RX badge -->
+ <path d="M226 112Q246 82 291 79Q342 77 372 112L359 157Q323 174 267 157L222 139Z" fill="url(#rx-tank)" stroke="url(#rx-metal)" stroke-width="4"/>
+ <path d="M246 108Q293 88 346 106" fill="none" stroke="#f0f3f5" stroke-width="3" opacity=".8"/>
+ <path d="M245 132L295 111L356 124L336 150L268 154Z" fill="#29313a" stroke="#929da7" stroke-width="2"/>
+ <text x="303" y="139" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="900" font-style="italic" fill="#f3f5f7">RX</text>
  <!-- horizontal single-cylinder engine and crankcase -->
- <path d="M256 166Q276 151 307 157L368 170L378 198L356 220L276 219L251 198Z" fill="url(#rx-engine)" stroke="#aab3bc" stroke-width="3"/>
- <path d="M270 166L354 178M264 176L365 188M260 187L367 199M267 199L357 210" stroke="#b8c0c8" stroke-width="5" stroke-linecap="round"/>
- <path d="M279 160L275 214M290 159L287 218M301 160L299 219M312 162L311 219" stroke="#343c44" stroke-width="2"/>
- <path d="M276 204Q310 194 346 207L348 235Q313 250 280 230Z" fill="#171c22" stroke="url(#rx-metal)" stroke-width="3"/>
- <circle cx="315" cy="221" r="17" fill="#11161b" stroke="#8d98a2" stroke-width="4"/>
- <circle cx="315" cy="221" r="6" fill="url(#rx-metal)"/>
- <g fill="#c2c9d0"><circle cx="288" cy="212" r="2.5"/><circle cx="341" cy="212" r="2.5"/><circle cx="330" cy="233" r="2.5"/></g>
- <!-- side cover with diagonal silver graphic -->
- <path d="M204 151Q232 138 259 157L253 194L209 184Z" fill="#333b44" stroke="#8e98a2" stroke-width="3"/>
- <path d="M213 159L245 169L239 179L211 171Z" fill="#aeb7c0" opacity=".85"/>
- <!-- chrome exhaust and muffler -->
- <path d="M286 226Q264 251 220 252L176 239" fill="none" stroke="#171c22" stroke-width="13" stroke-linecap="round"/>
- <path d="M286 226Q264 251 220 252L176 239" fill="none" stroke="url(#rx-metal)" stroke-width="7" stroke-linecap="round"/>
- <path d="M178 239L104 222Q91 220 87 232L83 247Q81 255 95 260L176 270Q193 269 195 254Z" fill="url(#rx-metal)" stroke="#dce2e8" stroke-width="3"/>
- <path d="M94 238L179 255" stroke="#555e67" stroke-width="3"/>
- <!-- front forks, gaiters and fender -->
- <path d="M385 119L450 204M403 119L482 199" stroke="url(#rx-metal)" stroke-width="11" stroke-linecap="round"/>
- <path d="M394 138L407 155M399 147L412 164M404 156L417 173" stroke="#171c22" stroke-width="8"/>
- <path d="M384 184Q425 151 500 181L495 197Q436 170 393 203Z" fill="url(#rx-tank)" stroke="url(#rx-metal)" stroke-width="4"/>
- <path d="M391 187Q440 166 491 185" fill="none" stroke="#e5e9ed" stroke-width="2"/>
- <!-- round headlight, chrome rim and orange turn signals -->
- <circle cx="397" cy="102" r="37" fill="#151a20" stroke="#ff8a18" stroke-width="9"/>
- <circle cx="397" cy="102" r="28" fill="url(#rx-glass)" stroke="#ffb04a" stroke-width="3"/>
- <circle cx="397" cy="102" r="18" fill="none" stroke="#f7fbff" stroke-width="2" opacity=".9"/>
- <path d="M386 91Q397 79 409 92M386 110Q398 119 409 108" fill="none" stroke="#fff" stroke-width="2" opacity=".75"/>
- <path d="M359 122L344 128M434 122L449 128" stroke="#20262d" stroke-width="5" stroke-linecap="round"/>
- <ellipse cx="344" cy="130" rx="12" ry="8" fill="#ff9b22" stroke="#f5c078" stroke-width="3"/>
- <ellipse cx="451" cy="130" rx="12" ry="8" fill="#ff9b22" stroke="#f5c078" stroke-width="3"/>
- <!-- twin round instrument pods -->
- <path d="M381 68L369 48M405 68L420 48" stroke="url(#rx-metal)" stroke-width="5" stroke-linecap="round"/>
- <circle cx="366" cy="42" r="17" fill="#090d12" stroke="url(#rx-metal)" stroke-width="4"/>
- <circle cx="366" cy="42" r="11" fill="#18212b" stroke="#788590" stroke-width="1.5"/>
- <path d="M366 42L373 35" stroke="#ff9b28" stroke-width="2" stroke-linecap="round"/>
- <circle cx="417" cy="42" r="17" fill="#090d12" stroke="url(#rx-metal)" stroke-width="4"/>
- <circle cx="417" cy="42" r="11" fill="#18212b" stroke="#788590" stroke-width="1.5"/>
- <path d="M417 42L410 35" stroke="#ff9b28" stroke-width="2" stroke-linecap="round"/>
- <!-- handlebars, grips and mirrors -->
- <path d="M379 68L354 51L328 49M408 68L432 51L460 49" fill="none" stroke="url(#rx-metal)" stroke-width="5" stroke-linecap="round"/>
- <path d="M329 49H318M460 49H471" stroke="#11161b" stroke-width="9" stroke-linecap="round"/>
- <path d="M341 48L328 19M448 48L461 19" stroke="url(#rx-metal)" stroke-width="3"/>
- <ellipse cx="326" cy="16" rx="15" ry="10" fill="#1b222a" stroke="#b9c2ca" stroke-width="3"/>
- <ellipse cx="463" cy="16" rx="15" ry="10" fill="#1b222a" stroke="#b9c2ca" stroke-width="3"/>
- <path d="M319 14Q326 8 333 14M456 14Q463 8 470 14" stroke="#8b98a4" stroke-width="2" fill="none"/>
-</g>
-</svg>
+ <path d="M267 166Q288 149 322 157L372 174L382 204L357 228L283 223L260 197Z" fill="url(#rx-engine)" stroke="#aab3bc" stroke-width="3"/>
+ <path d="M274 171L362 184M267 182L371 194M266 194L369 205M278 207L357 216" stroke="#c0c8d0" stroke-width="4.5" stroke-linecap="round"/>
+ <path d="M285 163L282 218M297 160L295 222M309 160L308 224M321 164L320 224" stroke="#303942" stroke-width="2"/>
+ <path d="M282 208Q318 195 354 211L351 240Q316 252 285 233Z" fill="#171c22" stroke="url(#rx-metal)" stroke-width="3"/>
+ <circle cx="319" cy="225" r="17" fill="#10151a" stroke="#a4afb8" stroke-width="4"/><circle cx="319" cy="225" r="6" fill="url(#rx-metal)"/>
+ <!-- chrome crash bars around engine -->
+ <path d="M244 156Q219 174 222 211L239 245Q248 255 264 249L279 238M244 157L268 164M222 211L201 229" fill="none" stroke="#111820" stroke-width="12" stroke-linecap="round"/>
+ <path d="M244 156Q219 174 222 211L239 245Q248 255 264 249L279 238M244 157L268 164M222 211L201 229" fill="none" stroke="url(#rx-metal)" stroke-width="6" stroke-linecap="round"/>
+ <!-- left-side chrome exhaust -->
+ <path d="M289 233Q263 260 219 257L171 242" fill="none" stroke="#161c22" stroke-width="13" stroke-linecap="round"/>
+ <path d="M289 233Q263 260 219 257L171 242" fill="none" stroke="url(#rx-metal)" stroke-width="7" stroke-linecap="round"/>
+ <path d="M171 242L117 225Q103 221 98 234L95 247Q94 255 108 260L169 274Q185 274 188 259Z" fill="url(#rx-metal)" stroke="#e1e6eb" stroke-width="3"/>
+ <path d="M104 238L177 258" stroke="#626c76" stroke-width="3"/>
+ <!-- front fork and front mudguard -->
+ <path d="M372 137L414 214M392 132L442 211" stroke="url(#rx-metal)" stroke-width="11" stroke-linecap="round"/>
+ <path d="M378 154L391 172M385 149L399 168M392 145L406 164" stroke="#171c22" stroke-width="8"/>
+ <path d="M375 196Q414 168 482 194L474 211Q425 184 386 216Z" fill="url(#rx-tank)" stroke="url(#rx-metal)" stroke-width="4"/>
+ <!-- single round headlamp with orange halo and indicators -->
+ <circle cx="383" cy="112" r="34" fill="#11171d" stroke="#ff8a18" stroke-width="9"/>
+ <circle cx="383" cy="112" r="26" fill="url(#rx-glass)" stroke="#ffb04a" stroke-width="3"/>
+ <circle cx="383" cy="112" r="16" fill="none" stroke="#f8fbff" stroke-width="2"/>
+ <path d="M371 101Q383 89 395 102M371 120Q383 129 395 118" fill="none" stroke="#fff" stroke-width="2"/>
+ <path d="M351 135L336 141M414 135L430 143" stroke="#20262d" stroke-width="5" stroke-linecap="round"/>
+ <ellipse cx="335" cy="144" rx="12" ry="8" fill="#ff9b22" stroke="#f5c078" stroke-width="3"/>
+ <ellipse cx="432" cy="146" rx="12" ry="8" fill="#ff9b22" stroke="#f5c078" stroke-width="3"/>
+ <!-- dual round instrument pods -->
+ <path d="M371 78L355 55M395 78L414 55" stroke="url(#rx-metal)" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="350" cy="49" r="18" fill="#090d12" stroke="url(#rx-metal)" stroke-width="4"/><circle cx="350" cy="49" r="11" fill="#18212b" stroke="#788590" stroke-width="1.5"/>
+ <circle cx="414" cy="49" r="18" fill="#090d12" stroke="url(#rx-metal)" stroke-width="4"/><circle cx="414" cy="49" r="11" fill="#18212b" stroke="#788590" stroke-width="1.5"/>
+ <path d="M350 49L357 42M414 49L407 42" stroke="#ff9b28" stroke-width="2"/>
+ <!-- handlebars and mirrors -->
+ <path d="M369 78L339 58L311 58M399 78L427 58L458 58" fill="none" stroke="url(#rx-metal)" stroke-width="5" stroke-linecap="round"/>
+ <path d="M312 58H300M458 58H470" stroke="#11161b" stroke-width="9" stroke-linecap="round"/>
+ <path d="M333 56L319 24M439 56L454 22" stroke="url(#rx-metal)" stroke-width="3"/>
+ <ellipse cx="315" cy="20" rx="17" ry="12" fill="#111820" stroke="#aeb8c1" stroke-width="3"/>
+ <ellipse cx="458" cy="18" rx="17" ry="12" fill="#111820" stroke="#aeb8c1" stroke-width="3"/>
+ <!-- second black/neon-green helmet hanging by right handlebar -->
+ <path d="M460 87Q456 57 480 48Q510 43 523 67L516 92L478 101Z" fill="url(#rx-helmet)" stroke="#111820" stroke-width="3"/>
+ <path d="M466 69Q485 54 512 63L520 75L489 81L470 88Z" fill="#a7e83b" stroke="#d4ff72" stroke-width="2"/>
+ <path d="M477 91L516 78L508 96L483 101Z" fill="#05090d"/>
+ <path d="M482 55L496 52L508 62L492 66Z" fill="#d9e7f2" opacity=".8"/>
+</g></svg>
       <span class="squish-ground-glow" aria-hidden="true"></span>
     </div>
     <p class="squish-stage-hint">Нажми на мотоцикл — он мягко сомнётся и вернётся в форму</p>
