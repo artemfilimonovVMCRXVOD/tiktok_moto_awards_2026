@@ -144,14 +144,14 @@ updateCountdown();setInterval(updateCountdown,1000);
 
 
 
-// Призы: у каждой номинации есть собственная награда в стиле «Цикл Альфа».
+// Призы: персональные награды в стиле мотоцикла Alpha.
 const AWARD_DEADLINE = new Date("2027-01-01T20:00:00+03:00").getTime();
 const prizeNames = [
-  "Кубок «Альфа Легенда»","Кубок «Альфа Стант»","Кубок «Альфа Эндуро»",
-  "Кубок «Альфа Медиа»","Кубок «Альфа Обзор»","Кубок «Альфа Мастер»",
-  "Кубок «Альфа Момент»","Кубок «Альфа Тур»","Кубок «Альфа Старт»",
-  "Кубок «Альфа Монтаж»","Кубок «Альфа Кастом»","Кубок «Альфа Юмор»",
-  "Кубок «Альфа Клип»","Кубок «Альфа Команда»","ГЛАВНЫЙ ПРИЗ — АВТОМОБИЛЬ"
+  "Награда «Мотоцикл Alpha — Легенда»","Награда «Мотоцикл Alpha — Стант»","Награда «Мотоцикл Alpha — Эндуро»",
+  "Награда «Мотоцикл Alpha — Медиа»","Награда «Мотоцикл Alpha — Обзор»","Награда «Мотоцикл Alpha — Мастер»",
+  "Награда «Мотоцикл Alpha — Момент»","Награда «Мотоцикл Alpha — Тур»","Награда «Мотоцикл Alpha — Старт»",
+  "Награда «Мотоцикл Alpha — Монтаж»","Награда «Мотоцикл Alpha — Кастом»","Награда «Мотоцикл Alpha — Юмор»",
+  "Награда «Мотоцикл Alpha — Клип»","Награда «Мотоцикл Alpha — Команда»","Главный приз — автомобиль"
 ];
 function alphaBikeTrophy(){
   return `<svg class="alpha-bike-trophy" viewBox="0 0 240 142" role="img" aria-label="Золотая миниатюра мотоцикла Альфа">
@@ -177,14 +177,52 @@ function alphaBikeTrophy(){
   </svg>`;
 }
 function alphaCarPrize(){
-  return `<svg class="alpha-car-prize" viewBox="0 0 220 120" role="img" aria-label="Автомобиль — главный приз">
-    <defs><linearGradient id="carRed" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7882"/><stop offset=".48" stop-color="#e51e35"/><stop offset="1" stop-color="#720013"/></linearGradient></defs>
-    <path d="M31 72l13-27c4-8 12-13 22-14l65-5c13-1 24 5 31 16l17 25 15 7v22H17V78z" fill="url(#carRed)" stroke="#ff9aa2" stroke-width="2.5"/>
-    <path d="M67 39l-13 26h54V31l-31 2c-4 0-8 2-10 6zm50-8v34h58l-15-22c-4-7-11-11-19-12z" fill="#171b24" stroke="#ff9aa2" stroke-width="2"/>
-    <path d="M20 78h183" stroke="#ffd98b" stroke-width="3"/><path d="M28 72h13m139 0h12" stroke="#fff1c7" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="60" cy="94" r="17" fill="#090909" stroke="#e8bd67" stroke-width="5"/><circle cx="60" cy="94" r="6" fill="#b9b9b9"/>
-    <circle cx="163" cy="94" r="17" fill="#090909" stroke="#e8bd67" stroke-width="5"/><circle cx="163" cy="94" r="6" fill="#b9b9b9"/>
-    <path d="M95 14l5-9 5 9 10 2-8 7 2 10-9-5-9 5 2-10-8-7z" fill="#ffe59a"/>
+  return `<svg class="alpha-car-prize" viewBox="0 0 300 160" role="img" aria-label="Реалистичный красный автомобиль — главный приз">
+    <defs>
+      <linearGradient id="carPaint" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#ff9b9f"/><stop offset=".2" stop-color="#e83c4b"/><stop offset=".55" stop-color="#a90d20"/><stop offset=".82" stop-color="#650817"/><stop offset="1" stop-color="#31040b"/></linearGradient>
+      <linearGradient id="carGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8fa9bd"/><stop offset=".35" stop-color="#263d50"/><stop offset="1" stop-color="#080f18"/></linearGradient>
+      <linearGradient id="carChrome" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#aeb8c2"/><stop offset="1" stop-color="#434b55"/></linearGradient>
+      <filter id="carShadow" x="-20%" y="-30%" width="140%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <ellipse cx="151" cy="143" rx="125" ry="8" fill="#000" opacity=".55"/>
+    <g filter="url(#carShadow)">
+      <!-- tyres and detailed alloy rims -->
+      <ellipse cx="77" cy="119" rx="25" ry="29" fill="#080a0d" stroke="#333b44" stroke-width="5"/>
+      <ellipse cx="77" cy="119" rx="16" ry="20" fill="#151a20" stroke="url(#carChrome)" stroke-width="4"/>
+      <circle cx="77" cy="119" r="5" fill="#d5dce2"/>
+      <g stroke="#c7d0d8" stroke-width="2"><path d="M77 100V138M62 119H92M66 106L88 132M66 132L88 106"/></g>
+      <ellipse cx="225" cy="119" rx="25" ry="29" fill="#080a0d" stroke="#333b44" stroke-width="5"/>
+      <ellipse cx="225" cy="119" rx="16" ry="20" fill="#151a20" stroke="url(#carChrome)" stroke-width="4"/>
+      <circle cx="225" cy="119" r="5" fill="#d5dce2"/>
+      <g stroke="#c7d0d8" stroke-width="2"><path d="M225 100V138M210 119H240M214 106L236 132M214 132L236 106"/></g>
+      <!-- sculpted body -->
+      <path d="M22 111L30 92Q36 85 51 82L78 75L102 42Q110 31 127 29L190 31Q206 32 218 46L247 82L269 91Q278 95 281 106L279 128L250 132Q245 104 225 103Q204 103 199 132L103 132Q98 103 77 103Q55 103 51 132L27 128Z" fill="url(#carPaint)" stroke="#ff9da4" stroke-width="2.5"/>
+      <!-- hood and shoulder highlights -->
+      <path d="M36 91Q91 75 140 81L256 91" fill="none" stroke="#ffb5b8" stroke-width="2" opacity=".65"/>
+      <path d="M32 107Q78 96 113 98L194 98Q244 96 275 108" fill="none" stroke="#5d0714" stroke-width="2" opacity=".8"/>
+      <!-- windshield, roof and side windows -->
+      <path d="M86 76L109 43Q115 35 128 35L151 35L151 79Z" fill="url(#carGlass)" stroke="#c6d0d9" stroke-width="2"/>
+      <path d="M157 35L188 37Q200 38 209 50L230 79L157 79Z" fill="url(#carGlass)" stroke="#c6d0d9" stroke-width="2"/>
+      <path d="M154 35V79" stroke="#d7e0e7" stroke-width="3"/>
+      <path d="M112 43Q131 35 149 37" stroke="#f4f8fc" stroke-width="2" fill="none" opacity=".75"/>
+      <path d="M164 39L189 41Q199 44 206 54" stroke="#f4f8fc" stroke-width="2" fill="none" opacity=".6"/>
+      <!-- side mirror, door lines and handles -->
+      <path d="M228 78L243 73L250 79L244 85Z" fill="#242a32" stroke="#aab4bd" stroke-width="1.5"/>
+      <path d="M156 82L154 119M211 83L213 106M163 97L181 97" fill="none" stroke="#690918" stroke-width="2"/>
+      <path d="M174 91h12" stroke="#f4c9ca" stroke-width="2" stroke-linecap="round"/>
+      <!-- headlights and grille -->
+      <path d="M253 91Q267 91 276 102L263 108L247 104Z" fill="#f3f5ef" stroke="#fff" stroke-width="2"/>
+      <path d="M31 96L48 88L58 91L48 103L29 105Z" fill="#f3f5ef" stroke="#fff" stroke-width="2"/>
+      <path d="M268 111L283 112L281 123L263 124Z" fill="#111820" stroke="#9ca7b1" stroke-width="1.5"/>
+      <path d="M271 115h8M270 119h9" stroke="#89949e" stroke-width="1.5"/>
+      <path d="M20 115L36 114L37 124L23 125Z" fill="#ffb2a5" stroke="#fff" stroke-width="1.5"/>
+      <!-- lower bumper, air intake and splitter -->
+      <path d="M40 124Q86 132 122 129L193 129Q242 132 268 124" fill="none" stroke="#ff9ca3" stroke-width="3"/>
+      <path d="M128 119L177 119L184 127L122 127Z" fill="#111820" stroke="#7d8791" stroke-width="1.5"/>
+      <path d="M135 122h35M139 125h28" stroke="#87929d" stroke-width="1.2"/>
+      <path d="M27 130L48 133M253 133L277 128" stroke="#d9e0e6" stroke-width="2"/>
+    </g>
+    <path d="M104 15l5-9 5 9 10 2-8 7 2 10-9-5-9 5 2-10-8-7z" fill="#ffe59a"/>
   </svg>`;
 }
 function renderPrizes(){
@@ -192,7 +230,7 @@ function renderPrizes(){
   if(!target)return;
   const finished=Date.now()>=AWARD_DEADLINE;
   const status=document.getElementById("prizeStatus");
-  if(status)status.textContent=finished?"ИТОГИ ГОЛОСОВАНИЯ · КУБКИ ОТКРЫТЫ":"15 ПЕРСОНАЛЬНЫХ КУБКОВ · ПОБЕДИТЕЛИ ПОСЛЕ ТАЙМЕРА";
+  if(status)status.textContent=finished?"ИТОГИ ГОЛОСОВАНИЯ · НАГРАДЫ ОТКРЫТЫ":"15 ПЕРСОНАЛЬНЫХ НАГРАД · ПОБЕДИТЕЛИ ПОСЛЕ ТАЙМЕРА";
   const votes=readStore("tma2026_votes",[]);
   const candidatesByHandle=new Map(allCandidates().map(c=>[c.handle,c]));
   target.innerHTML=nominations.map((name,i)=>{
@@ -221,7 +259,7 @@ function renderPrizes(){
       <div class="prize-bike-wrap">${i===14?alphaCarPrize():alphaBikeTrophy()}</div>
       <div class="prize-card-copy">
         <small>${String(i+1).padStart(2,"0")} · ${escapeHtml(name)}</small>
-        <h3>${escapeHtml(prizeNames[i]||"Кубок «Цикл Альфа»")}</h3>
+        <h3>${escapeHtml(prizeNames[i]||"Награда «Мотоцикл Alpha»")}</h3>
         ${winnerMarkup}
       </div>
       ${finished&&sorted.length&&!(sorted.length>1&&sorted[0][1]===sorted[1][1])?'<b class="prize-winner-label">🏆 ВЫИГРАН</b>':''}
