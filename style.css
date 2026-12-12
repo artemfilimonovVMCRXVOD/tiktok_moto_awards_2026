@@ -412,3 +412,64 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
     animation-duration:920ms!important;
   }
 }
+
+
+/* Moto squish v3: animate the complete toy as a deformable rubber object.
+   The container animation is intentional: it avoids SVG transform quirks on mobile. */
+.moto-squish-object{
+  transform-origin:50% 88%;
+  will-change:transform;
+  isolation:isolate;
+}
+.moto-squish-object .squish-bike{
+  transform-origin:50% 88%;
+  transform-box:view-box;
+  filter:
+    drop-shadow(0 13px 5px rgba(0,0,0,.78))
+    drop-shadow(0 3px 1px rgba(255,255,255,.16))
+    drop-shadow(0 0 7px rgba(255,38,56,.12));
+  will-change:filter,transform;
+}
+.moto-squish-object.squishing{
+  animation:motoSquishContainer 940ms cubic-bezier(.2,.72,.2,1) both!important;
+}
+.moto-squish-object.squishing .squish-bike{
+  animation:motoSquishBike 940ms cubic-bezier(.2,.72,.2,1) both!important;
+}
+@keyframes motoSquishContainer{
+  0%{transform:translateY(0) scaleX(1) scaleY(1)}
+  12%{transform:translateY(14px) scaleX(1.08) scaleY(.72)}
+  25%{transform:translateY(35px) scaleX(1.24) scaleY(.34)}
+  36%{transform:translateY(22px) scaleX(1.18) scaleY(.42)}
+  48%{transform:translateY(-9px) scaleX(.94) scaleY(1.12)}
+  63%{transform:translateY(9px) scaleX(1.08) scaleY(.78)}
+  78%{transform:translateY(-4px) scaleX(.98) scaleY(1.06)}
+  90%{transform:translateY(2px) scaleX(1.015) scaleY(.97)}
+  100%{transform:translateY(0) scaleX(1) scaleY(1)}
+}
+@keyframes motoSquishBike{
+  0%{transform:scaleX(1) scaleY(1);filter:drop-shadow(0 13px 5px rgba(0,0,0,.78))}
+  25%{transform:scaleX(1.08) scaleY(.78);filter:drop-shadow(0 2px 1px rgba(0,0,0,.85))}
+  42%{transform:scaleX(.96) scaleY(1.13);filter:drop-shadow(0 16px 6px rgba(0,0,0,.65))}
+  64%{transform:scaleX(1.04) scaleY(.88)}
+  82%{transform:scaleX(.99) scaleY(1.04)}
+  100%{transform:scaleX(1) scaleY(1);filter:drop-shadow(0 13px 5px rgba(0,0,0,.78))}
+}
+.moto-squish-object.squishing .squish-ground-glow{
+  animation:groundSquashReal 940ms ease-out both!important;
+}
+@media(max-width:520px){
+  .moto-squish-object.squishing{
+    animation:motoSquishContainer 940ms cubic-bezier(.2,.72,.2,1) both!important;
+  }
+  .moto-squish-object.squishing .squish-bike{
+    animation:motoSquishBike 940ms cubic-bezier(.2,.72,.2,1) both!important;
+  }
+}
+/* Keep the tactile squash even when the device requests reduced motion. */
+@media(prefers-reduced-motion:reduce){
+  .moto-squish-object.squishing,
+  .moto-squish-object.squishing .squish-bike{
+    animation-duration:940ms!important;
+  }
+}
