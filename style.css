@@ -356,3 +356,59 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
   35%{transform:scale(1.12,.72) translateY(12px)}
   70%{transform:scale(.98,1.06) translateY(-3px)}
 }
+
+
+/* Moto squish v2 — visible rubber/body compression, not a glow-only effect */
+.moto-squish-object{
+  perspective:700px;
+  transform-origin:50% 88%;
+}
+.moto-squish-object .squish-bike{
+  transform-origin:50% 88%;
+  transform-box:fill-box;
+  filter:drop-shadow(0 11px 5px rgba(0,0,0,.72)) drop-shadow(0 2px 2px rgba(255,35,55,.22));
+  will-change:transform,filter;
+}
+.moto-squish-object.squishing .squish-bike{
+  animation:motoSquashReal 920ms cubic-bezier(.18,.78,.2,1) both!important;
+}
+.moto-squish-object.squishing .squish-ground-glow{
+  animation:groundSquashReal 920ms ease-out both!important;
+}
+@keyframes motoSquashReal{
+  0%{
+    transform:translateY(0) scaleX(1) scaleY(1) rotateX(0);
+    filter:drop-shadow(0 11px 5px rgba(0,0,0,.72)) drop-shadow(0 2px 2px rgba(255,35,55,.22));
+  }
+  13%{
+    transform:translateY(18px) scaleX(1.12) scaleY(.58) rotateX(8deg);
+    filter:drop-shadow(0 3px 2px rgba(0,0,0,.8)) drop-shadow(0 0 12px rgba(255,35,55,.2));
+  }
+  27%{
+    transform:translateY(24px) scaleX(1.24) scaleY(.34) rotateX(3deg);
+    filter:drop-shadow(0 1px 1px rgba(0,0,0,.85)) drop-shadow(0 0 18px rgba(255,35,55,.25));
+  }
+  39%{
+    transform:translateY(-10px) scaleX(.94) scaleY(1.12) rotateX(-4deg);
+    filter:drop-shadow(0 15px 7px rgba(0,0,0,.65));
+  }
+  55%{transform:translateY(9px) scaleX(1.08) scaleY(.76) rotateX(3deg)}
+  72%{transform:translateY(-4px) scaleX(.98) scaleY(1.06) rotateX(-2deg)}
+  88%{transform:translateY(2px) scaleX(1.015) scaleY(.97) rotateX(1deg)}
+  100%{
+    transform:translateY(0) scaleX(1) scaleY(1) rotateX(0);
+    filter:drop-shadow(0 11px 5px rgba(0,0,0,.72)) drop-shadow(0 2px 2px rgba(255,35,55,.22));
+  }
+}
+@keyframes groundSquashReal{
+  0%,100%{transform:scaleX(1);opacity:.38}
+  18%,28%{transform:scaleX(1.45);opacity:.82}
+  42%{transform:scaleX(.82);opacity:.28}
+  62%{transform:scaleX(1.2);opacity:.58}
+}
+@media(max-width:520px){
+  .moto-squish-object.squishing .squish-bike{
+    animation-name:motoSquashReal!important;
+    animation-duration:920ms!important;
+  }
+}
