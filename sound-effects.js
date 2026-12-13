@@ -41,9 +41,11 @@
     };
     function play(name){
       if(!enabled||!sounds[name])return;
-      // Resume and schedule the oscillator synchronously in the real click gesture.
-      unlock();
-      try{sounds[name]();}catch(e){console.warn("TMA sound error",e);}
+      // Wait until the browser has actually resumed the audio context.
+      unlock().then(ok=>{
+        if(!ok||!enabled)return;
+        try{sounds[name]();}catch(e){console.warn("TMA sound error",e);}
+      });
     }
     const button=document.createElement("button");
     button.type="button";button.id="soundToggle";button.className="sound-toggle";
