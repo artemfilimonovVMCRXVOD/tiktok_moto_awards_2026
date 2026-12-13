@@ -1,68 +1,61 @@
-// Reliable gesture-activated Web Audio effects for TikTok Moto Awards.
+// Audio effects using short PCM WAV clips played by HTMLAudioElement on real user gestures.
+// This avoids WebAudio autoplay/resume restrictions that silenced the previous implementation.
 (function(){
  "use strict";
  function boot(){
   if(window.__tmaSoundReady)return;
   window.__tmaSoundReady=true;
-  const AudioCtx=window.AudioContext||window.webkitAudioContext;
-  let ctx=null,master=null,enabled=false;
+  let enabled=false;
   try{enabled=localStorage.getItem("tma-sound-enabled")==="true";}catch(e){}
-  function getContext(){
-   if(!AudioCtx)throw new Error("Этот браузер не поддерживает Web Audio");
-   if(!ctx){
-    ctx=new AudioCtx();
-    master=ctx.createGain();
-    master.gain.value=.85;
-    master.connect(ctx.destination);
+  const RATE=22050;
+  function makeWav(kind){
+   const duration=kind==="squish"?.78:kind==="prize"?.72:kind==="vote"?.62:.22;
+   const count=Math.floor(RATE*duration),bytes=new Uint8Array(44+count*2);
+   const view=new DataView(bytes.buffer);
+   function str(pos,value){for(let i=0;i<value.length;i++)bytes[pos+i]=value.charCodeAt(i);}
+   str(0,"RIFF");view.setUint32(4,36+count*2,true);str(8,"WAVE");str(12,"fmt ");
+   view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);
+   view.setUint32(24,RATE,true);view.setUint32(28,RATE*2,true);view.setUint16(32,2,true);
+   view.setUint16(34,16,true);str(36,"data");view.setUint32(40,count*2,true);
+   for(let i=0;i<count;i++){
+    const t=i/RATE,progress=i/count;
+    let v=0;
+    if(kind==="squish"){
+     const f=105-66*progress;
+     v=.48*Math.sin(2*Math.PI*f*t)+.23*Math.sin(2*Math.PI*f*2.03*t)+.12*Math.sin(2*Math.PI*f*3.1*t);
+     v+=.13*(Math.random()*2-1)*Math.max(0,1-progress);
+    }else if(kind==="prize"||kind==="test"||kind==="vote"){
+     const notes=kind==="vote"?[440,554,659,880]:[523,659,784,1047];
+     const segment=Math.min(3,Math.floor(progress*4));
+     const f=notes[segment];
+     v=.55*Math.sin(2*Math.PI*f*t)+.18*Math.sin(2*Math.PI*f*2*t);
+    }else{
+     const f=kind==="select"?640:kind==="click"?880:740;
+     v=.55*Math.sin(2*Math.PI*f*t)+.12*Math.sin(2*Math.PI*(f*1.5)*t);
+    }
+    const attack=Math.min(1,t/.018),release=Math.min(1,(duration-t)/.06);
+    let envelope=Math.max(0,Math.min(attack,release));
+    if(kind==="squish")envelope*=.85+.15*Math.sin(progress*Math.PI);
+    const sample=Math.max(-1,Math.min(1,v*envelope*.88));
+    view.setInt16(44+i*2,Math.round(sample*32767),true);
    }
-   return ctx;
+   let binary="";
+   for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode.apply(null,bytes.subarray(i,Math.min(i+0x8000,bytes.length)));
+   return "data:audio/wav;base64,"+btoa(binary);
   }
-  function resume(){
-   const c=getContext();
-   if(c.state==="suspended")return c.resume();
-   return Promise.resolve();
-  }
-  function tone(freq,end,duration,volume,type,delay){
-   const c=getContext(),t=c.currentTime+(delay||0);
-   const osc=c.createOscillator(),gain=c.createGain();
-   osc.type=type||"sine";
-   osc.frequency.setValueAtTime(freq,t);
-   if(end)osc.frequency.exponentialRampToValueAtTime(Math.max(1,end),t+duration);
-   gain.gain.setValueAtTime(.0001,t);
-   gain.gain.linearRampToValueAtTime(volume,t+.025);
-   gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
-   osc.connect(gain);gain.connect(master);
-   osc.start(t);osc.stop(t+duration+.04);
-  }
-  function noise(duration,volume,delay){
-   const c=getContext(),n=Math.ceil(c.sampleRate*duration);
-   const buffer=c.createBuffer(1,n,c.sampleRate),data=buffer.getChannelData(0);
-   for(let i=0;i<n;i++)data[i]=(Math.random()*2-1)*(1-i/n);
-   const src=c.createBufferSource(),filter=c.createBiquadFilter(),gain=c.createGain(),t=c.currentTime+(delay||0);
-   src.buffer=buffer;filter.type="lowpass";filter.frequency.value=1100;
-   gain.gain.setValueAtTime(volume,t);gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
-   src.connect(filter);filter.connect(gain);gain.connect(master);src.start(t);src.stop(t+duration);
-  }
-  const sounds={
-   test(){tone(880,880,.22,.85,"sine");tone(1175,1175,.3,.75,"sine",.2);tone(1568,1568,.38,.7,"sine",.42);},
-   click(){tone(720,980,.12,.65,"square");},
-   select(){tone(540,810,.18,.7,"triangle");tone(810,1080,.2,.55,"sine",.1);},
-   vote(){tone(440,660,.22,.7,"triangle");tone(660,990,.26,.7,"triangle",.16);tone(990,1320,.35,.65,"sine",.34);},
-   prize(){tone(523,784,.28,.7,"sine");tone(784,1175,.32,.7,"sine",.18);tone(1175,1568,.45,.65,"sine",.38);},
-   squish(){tone(115,48,.48,.95,"sawtooth");tone(72,38,.44,.9,"square",.07);tone(155,65,.32,.7,"triangle",.28);noise(.4,.42,.02);}
-  };
+  const clips={};
+  ["test","click","select","vote","prize","squish"].forEach(k=>clips[k]=makeWav(k));
+  let active=[];
   function play(name){
    if(!enabled)return;
    try{
-    const c=getContext();
-    const ready=c.state==="running"?Promise.resolve():resume();
-    ready.then(()=>{if(enabled)(sounds[name]||sounds.click)();}).catch(err=>showError(err));
+    const audio=new Audio(clips[name]||clips.click);
+    audio.volume=1;
+    active.push(audio);
+    audio.addEventListener("ended",()=>{active=active.filter(x=>x!==audio);},{once:true});
+    const result=audio.play();
+    if(result&&typeof result.catch==="function")result.catch(err=>showError(err));
    }catch(err){showError(err);}
-  }
-  function showError(err){
-   console.error("TMA audio:",err);
-   button.textContent="⚠️ ЗВУК НЕДОСТУПЕН";
-   button.title=String(err&&err.message||err);
   }
   const button=document.createElement("button");
   button.type="button";button.id="soundToggle";button.className="sound-toggle";
@@ -71,43 +64,37 @@
    button.textContent=enabled?"🔊 ЗВУК ВКЛЮЧЁН":"🔇 ВКЛЮЧИТЬ ЗВУК";
    button.setAttribute("aria-label",enabled?"Выключить звуковые эффекты":"Включить звуковые эффекты");
   }
-  paint();
-  function activate(){
-   enabled=true;
-   try{localStorage.setItem("tma-sound-enabled","true");}catch(e){}
-   paint();
-   try{resume().then(()=>{if(enabled)sounds.test();}).catch(showError);}catch(err){showError(err);}
+  function showError(err){
+   console.error("TMA audio playback error",err);
+   button.textContent="⚠️ ОШИБКА ЗВУКА";
+   button.title="Браузер не разрешил воспроизведение: "+(err&&err.message||err);
   }
-  document.body.appendChild(button);
-  // Start/resume the audio context directly during the trusted pointer gesture.
-  button.addEventListener("pointerdown",()=>{try{resume().catch(showError);}catch(err){showError(err);}},true);
-  button.addEventListener("click",()=>{
+  paint();document.body.appendChild(button);
+  button.addEventListener("click",function(){
    if(enabled){
     enabled=false;
     try{localStorage.setItem("tma-sound-enabled","false");}catch(e){}
     paint();
-   }else activate();
-  });
-  function handleTarget(target){
-   const t=target&&target.closest?target.closest("#motoSquishTab,.candidate-card,.nomination-row,.prize-card,button,[role=button]"):null;
-   if(!t||t.id==="soundToggle"||t.closest("#soundToggle"))return;
-   if(t.closest("#motoSquishTab"))return play("squish");
-   if(t.closest(".candidate-card")||t.closest(".nomination-row"))return play("select");
-   if(t.closest(".prize-card"))return play("prize");
-   play("click");
-  }
-  document.addEventListener("pointerdown",e=>handleTarget(e.target),true);
-  document.addEventListener("keydown",e=>{
-   if(e.key==="Enter"||e.key===" "){
-    const t=e.target;
-    if(t&&t.id==="motoSquishTab")play("squish");
-    else if(t&&t.closest&&t.closest("button,[role=button]"))handleTarget(t);
+   }else{
+    enabled=true;
+    try{localStorage.setItem("tma-sound-enabled","true");}catch(e){}
+    paint();
+    // play() is called synchronously inside the trusted click handler.
+    play("test");
    }
+  });
+  document.addEventListener("pointerdown",function(event){
+   const target=event.target&&event.target.closest?event.target.closest("#soundToggle,#motoSquishTab,.candidate-card,.nomination-row,.prize-card,button,[role=button],a,input,select"):null;
+   if(!target||target.id==="soundToggle"||target.closest("#soundToggle"))return;
+   if(target.closest("#motoSquishTab"))return play("squish");
+   if(target.closest(".candidate-card")||target.closest(".nomination-row"))return play("select");
+   if(target.closest(".prize-card"))return play("prize");
+   play("click");
   },true);
-  document.addEventListener("submit",e=>{
-   if(/vote/i.test((e.target.id||"")+" "+(e.target.className||"")))play("vote");
+  document.addEventListener("submit",function(event){
+   if(/vote/i.test((event.target.id||"")+" "+(event.target.className||"")))play("vote");
   },true);
-  window.TMASounds={play,enable:activate,disable(){enabled=false;try{localStorage.setItem("tma-sound-enabled","false");}catch(e){}paint();}};
+  window.TMASounds={play,enable:function(){if(!enabled){enabled=true;try{localStorage.setItem("tma-sound-enabled","true");}catch(e){}paint();}play("test");},disable:function(){enabled=false;try{localStorage.setItem("tma-sound-enabled","false");}catch(e){}paint();}};
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 })();
