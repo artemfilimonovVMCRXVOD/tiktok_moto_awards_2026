@@ -926,3 +926,11 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
 #prizeResults .award-car-image{filter:sepia(1) saturate(4.5) hue-rotate(2deg) brightness(1.12) contrast(1.08) drop-shadow(0 0 12px rgba(239,184,76,.48))!important}
 #motoSquishTab .squish-bike{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
 @media(max-width:700px){#prizeResults .award-bike-image,#prizeResults .award-car-image{max-width:118px!important;height:100px!important}}
+
+/* Keep the original Alpha bike artwork visible and make the 15th VAZ photo fit. */
+#prizeResults .prize-result-card .prize-bike-wrap{display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;overflow:visible!important}
+#prizeResults .prize-result-card .award-bike-image,
+#prizeResults .prize-result-card .award-car-image{display:block!important;visibility:visible!important;opacity:1!important;max-width:100%!important;width:164px!important;height:128px!important;object-fit:contain!important;object-position:center!important}
+#prizeResults .prize-result-card .award-bike-image{filter:sepia(1) saturate(4.5) hue-rotate(2deg) brightness(1.12) contrast(1.08) drop-shadow(0 0 12px rgba(239,184,76,.48))!important}
+#prizeResults .prize-result-card:nth-child(15) .award-car-image{width:190px!important;height:132px!important;filter:sepia(.7) saturate(3.2) hue-rotate(2deg) brightness(1.08) contrast(1.08) drop-shadow(0 0 12px rgba(239,184,76,.48))!important}
+@media(max-width:700px){#prizeResults .prize-result-card .award-bike-image{width:116px!important;height:100px!important}#prizeResults .prize-result-card:nth-child(15) .award-car-image{width:132px!important;height:104px!important}}
