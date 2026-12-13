@@ -852,3 +852,12 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
   width:min(100%,290px)!important;height:190px!important;margin:auto!important;
   object-fit:contain!important;filter:sepia(1) saturate(4.5) hue-rotate(2deg) brightness(1.08) contrast(1.08)!important;
 }
+
+/* Пятнадцатая награда — белая ВАЗ-2107 («семёрка»), остальные 14 — золотые Alpha. */
+.prize-bike-wrap .alpha-car-prize{
+  display:block!important;width:min(100%,230px)!important;height:auto!important;
+  filter:sepia(1) saturate(3.8) hue-rotate(2deg) brightness(1.12) contrast(1.08) drop-shadow(0 0 12px rgba(226,174,79,.32))!important;
+  animation:carPrizeFloat 3s ease-in-out infinite!important;
+}
+.prize-result-card:nth-child(15) .prize-bike-wrap{flex-basis:190px!important}
+.prize-result-card:nth-child(15) .prize-bike-wrap .alpha-car-prize{width:min(100%,250px)!important}
