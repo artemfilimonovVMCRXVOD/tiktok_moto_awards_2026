@@ -680,3 +680,22 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
 @media(prefers-reduced-motion:reduce){
   #motoSquishTab.is-releasing,#motoSquishTab.is-releasing .squish-bike{animation-duration:420ms!important}
 }
+
+/* Keep the user's real Alpha photograph as the hero image, with a portrait-friendly frame. */
+.hero-photo-wrap{
+  right:6%!important;top:8%!important;
+  width:min(38%,460px)!important;height:84%!important;
+  border-radius:7px;overflow:hidden;
+}
+.hero-photo{
+  object-fit:contain!important;object-position:center center!important;
+  width:100%;height:100%;transform:none!important;
+}
+@media(max-width:850px){
+  .hero-photo-wrap{
+    right:4%!important;top:45%!important;
+    width:min(78%,320px)!important;height:320px!important;
+    opacity:.52!important;
+  }
+  .hero-photo{object-fit:contain!important}
+}
