@@ -1,0 +1,54 @@
+<svg width="360" height="220" class="alpha-car-prize" viewBox="0 0 360 220" role="img" aria-label="Белая квадратная заниженная ВАЗ-2107 с чёрной круговой тонировкой, прямоугольными фарами и хромированной решёткой">
+    <defs>
+      <linearGradient id="sevenWhite" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".28" stop-color="#e4e9ec"/><stop offset=".62" stop-color="#aeb8bf"/><stop offset=".82" stop-color="#f8fafb"/><stop offset="1" stop-color="#8d979e"/></linearGradient>
+      <linearGradient id="sevenGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#25313c"/><stop offset=".4" stop-color="#020508"/><stop offset="1" stop-color="#111820"/></linearGradient>
+      <linearGradient id="sevenChrome" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#b9c1c6"/><stop offset=".55" stop-color="#525c64"/><stop offset=".8" stop-color="#f7f9fa"/><stop offset="1" stop-color="#747e85"/></linearGradient>
+      <linearGradient id="sevenTyre" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#333a40"/><stop offset=".5" stop-color="#050607"/><stop offset="1" stop-color="#20262b"/></linearGradient>
+      <filter id="sevenShadow" x="-20%" y="-25%" width="140%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".5"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <ellipse cx="183" cy="199" rx="157" ry="8" fill="#000" opacity=".55"/>
+    <g filter="url(#sevenShadow)">
+      <!-- compact black wheels, steel-style rims -->
+      <ellipse cx="88" cy="165" rx="25" ry="34" fill="url(#sevenTyre)" stroke="#07090b" stroke-width="4"/>
+      <ellipse cx="88" cy="165" rx="16" ry="23" fill="#717c84" stroke="url(#sevenChrome)" stroke-width="2.5"/>
+      <g stroke="#e2e7ea" stroke-width="1.7"><path d="M88 143V187M72 165H104M75 152L101 178M75 178L101 152"/></g>
+      <circle cx="88" cy="165" r="5" fill="#30383e" stroke="#fff" stroke-width="1.5"/>
+      <ellipse cx="266" cy="166" rx="28" ry="34" fill="url(#sevenTyre)" stroke="#07090b" stroke-width="4"/>
+      <ellipse cx="266" cy="166" rx="19" ry="24" fill="#717c84" stroke="url(#sevenChrome)" stroke-width="2.5"/>
+      <g stroke="#e2e7ea" stroke-width="1.7"><path d="M266 143V189M249 166H283M250 150L282 182M250 182L282 150"/></g>
+      <circle cx="266" cy="166" r="5" fill="#30383e" stroke="#fff" stroke-width="1.5"/>
+      <!-- classic squared seven body, upright trunk, flat hood and sharp edges -->
+      <path d="M22 150L25 124L43 113L89 106L111 79L135 58L226 59L254 79L277 108L321 119L342 139L341 167L304 176L295 158Q288 139 266 139Q244 139 238 176L116 180Q111 143 88 142Q64 142 58 176L27 171Z" fill="url(#sevenWhite)" stroke="#9ca7ae" stroke-width="2"/>
+      <!-- flat roof and deeply tinted upright windows -->
+      <path d="M112 83L137 62L222 63L249 83L266 111L88 109Z" fill="url(#sevenGlass)" stroke="#f8fafb" stroke-width="3"/>
+      <path d="M135 66L153 66L153 106L98 106Z" fill="#020507" stroke="#dce2e5" stroke-width="1.8"/>
+      <path d="M159 66L218 67L240 106L159 106Z" fill="#020406" stroke="#cbd3d9" stroke-width="1.8"/>
+      <path d="M154 65L157 108" stroke="#f4f6f7" stroke-width="3"/>
+      <path d="M88 110L266 112" stroke="#fff" stroke-width="2.5"/>
+      <!-- broad flat hood and squared front face -->
+      <path d="M34 120L81 107L270 112L321 124L326 145L299 151L65 145L28 139Z" fill="url(#sevenWhite)" stroke="#aab4bb" stroke-width="1.5"/>
+      <path d="M56 121L286 124" stroke="#fff" stroke-width="2" opacity=".8"/>
+      <!-- iconic upright rectangular headlamps and narrow chrome grille -->
+      <path d="M289 120L325 125L331 153L296 155Z" fill="#10161b" stroke="url(#sevenChrome)" stroke-width="3"/>
+      <path d="M278 120L292 120L298 153L282 153Z" fill="#11171c" stroke="url(#sevenChrome)" stroke-width="2"/>
+      <path d="M282 125L291 124L294 148L284 148Z" fill="#edf3f6" stroke="#fff" stroke-width="1"/>
+      <path d="M300 126L314 127L316 149L301 148Z" fill="#eef3f5" stroke="#fff" stroke-width="1"/>
+      <path d="M319 129L327 131L328 149L319 148Z" fill="#f4f7f8" stroke="#fff" stroke-width="1"/>
+      <g stroke="#dce2e5" stroke-width="1.5"><path d="M297 127L328 131M297 132L329 136M298 137L329 141M299 142L330 146M301 147L330 151M303 124L305 154M310 125L312 154M317 127L319 154M324 128L326 153"/></g>
+      <rect x="311" y="134" width="7" height="10" rx="1" fill="#aeb8bf" stroke="#fff" stroke-width="1"/>
+      <!-- orange corner indicators -->
+      <path d="M330 129L338 132L337 150L330 149Z" fill="#e88d36" stroke="#ffe0ad" stroke-width="1.2"/>
+      <path d="M29 143L48 141L51 153L30 157Z" fill="#e88d36" stroke="#ffe0ad" stroke-width="1.2"/>
+      <!-- thick black bumpers and chrome strip -->
+      <path d="M299 156L342 157L341 169L302 171Z" fill="#101519" stroke="#59636b" stroke-width="2"/>
+      <path d="M304 159L339 161" stroke="url(#sevenChrome)" stroke-width="2"/>
+      <path d="M22 168L60 172L59 182L25 177Z" fill="#101519" stroke="#59636b" stroke-width="2"/>
+      <!-- door seams, chrome handles and side trim -->
+      <path d="M149 112L148 155M210 112L210 155" stroke="#9da8af" stroke-width="1.5"/>
+      <path d="M163 129h14M221 129h13" stroke="url(#sevenChrome)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M84 114L282 117" stroke="#fff" stroke-width="1.5" opacity=".7"/>
+      <path d="M84 106L72 97L84 92L96 104Z" fill="#10151a" stroke="url(#sevenChrome)" stroke-width="2"/>
+      <path d="M26 124L43 118L48 136L29 141Z" fill="#a51f28" stroke="#f2d5d5" stroke-width="1.5"/>
+      <path d="M58 180L118 181M238 177L303 176" stroke="#101519" stroke-width="4"/>
+    </g>
+  </svg>
