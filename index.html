@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090909">
+  <meta name="theme-color" content="#151b22">
   <title>TikTok Moto Awards 2026</title>
+  <link rel="icon" type="image/svg+xml" href="assets/tma-favicon.svg?v=20261213">
+  <link rel="shortcut icon" href="assets/tma-favicon.svg?v=20261213">
+  <link rel="apple-touch-icon" href="assets/tma-favicon.svg?v=20261213">
+  <link rel="preload" as="image" href="assets/alpha-gray-hero.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -55,7 +59,7 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
         <div class="hero-actions"><a class="btn btn-red" href="#vote">Перейти к голосованию <b>↗</b></a><a class="text-link" href="#nominations">Смотреть номинации</a></div>
         <div class="countdown-wrap"><span class="countdown-label">ДО ОКОНЧАНИЯ ГОЛОСОВАНИЯ</span><div id="countdown" class="countdown"><b>--</b><small>дней</small><b>--</b><small>часов</small><b>--</b><small>минут</small><b>--</b><small>секунд</small></div><small class="deadline">1 января 2027 · 20:00 · МСК (UTC+3)</small></div>
       </div>
-      <div class="hero-art hero-photo-wrap" aria-label="Alpha Артёма"><img class="hero-photo" src="assets/artem-alpha.webp" alt="Две мотоциклетные Alpha Артёма на набережной"><div class="hero-stamp">ARTEM’S<br><b>ALPHA</b><br>2026</div></div>
+      <div class="hero-art hero-photo-wrap" aria-label="Серый мотоцикл Alpha Артёма"><img class="hero-photo" src="assets/alpha-gray-hero.webp" alt="Серый мотоцикл Alpha с круглой оранжевой фарой на набережной"><div class="hero-stamp">ARTEM’S<br><b>ALPHA</b><br>2026</div></div>
       <div class="hero-bottom"><span>01 / 2026</span><span>ТВОЯ МОТОИСТОРИЯ ИМЕЕТ ЗНАЧЕНИЕ</span><span>SCROLL ↓</span></div>
     </section>
 
@@ -160,7 +164,7 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
 
   <footer><a class="brand" href="#home"><span class="brand-mark">M</span><span>TIKTOK <b>MOTO AWARDS</b><small>2026</small></span></a><p>ВИРТУАЛЬНАЯ МОТОПРЕМИЯ · RUSSIA & CIS</p><a href="https://www.tiktok.com/@_.artemcik._" target="_blank" rel="noreferrer">@_.artemcik._ ↗</a></footer>
   <section class="moto-squish-stage" aria-label="Интерактивный мотоцикл-сквиш">
-    <p class="squish-stage-caption">МОТО-СКВИШ · НАЖМИ, ЧТОБЫ СЖАТЬ</p>
+    <p class="squish-stage-caption">МОТО-СКВИШ ALPHA · НАЖМИ И УДЕРЖИ, ОТПУСТИ ДЛЯ ОТСКОКА</p>
     <div class="moto-squish-object" id="motoSquishTab" role="button" tabindex="0"
          aria-label="Сжать мотоцикл-сквиш" aria-pressed="false">
       <svg class="squish-bike" viewBox="0 0 600 300" role="img" aria-label="Серый мотоцикл Alpha RX, как на фотографии">
@@ -302,7 +306,7 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
 </g></svg>
       <span class="squish-ground-glow" aria-hidden="true"></span>
     </div>
-    <p class="squish-stage-hint">Нажми на мотоцикл — он мягко сомнётся и вернётся в форму</p>
+    <p class="squish-stage-hint">Удерживай нажатие — мотоцикл мягко сожмётся. Отпусти — он упруго восстановит форму.</p>
   </section>
   <div class="toast" id="toast" role="status"></div>
   <script src="app.js"></script>
@@ -310,44 +314,6 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="backend/supabase-config.js"></script>
 <script src="backend/cloud-integration.js"></script>
-
-<script>
-/* Standalone RX squish runtime: independent from app.js and legacy CSS animations. */
-(function () {
-  const toy = document.getElementById("motoSquishTab");
-  if (!toy || toy.dataset.rxStandaloneReady === "1") return;
-  toy.dataset.rxStandaloneReady = "1";
-  let activeAnimations = [];
-  function squash() {
-    activeAnimations.forEach(animation => animation.cancel());
-    const options = { duration: 720, easing: "cubic-bezier(.2,.72,.24,1)", fill: "none" };
-    activeAnimations = [
-      toy.animate([
-        { transform: "translateY(0) scale(1,1)", offset: 0 },
-        { transform: "translateY(10px) scale(1.08,.86)", offset: .18 },
-        { transform: "translateY(22px) scale(1.18,.70)", offset: .36 },
-        { transform: "translateY(16px) scale(1.14,.75)", offset: .48 },
-        { transform: "translateY(-8px) scale(.96,1.10)", offset: .66 },
-        { transform: "translateY(4px) scale(1.04,.96)", offset: .84 },
-        { transform: "translateY(0) scale(1,1)", offset: 1 }
-      ], options)
-    ];
-    toy.setAttribute("aria-pressed", "true");
-    activeAnimations[0].onfinish = () => toy.setAttribute("aria-pressed", "false");
-  }
-  toy.addEventListener("pointerdown", event => {
-    if (event.button !== undefined && event.button !== 0) return;
-    event.preventDefault();
-    squash();
-  }, { passive: false });
-  toy.addEventListener("keydown", event => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      squash();
-    }
-  });
-})();
-</script>
 
 </body>
 </html>

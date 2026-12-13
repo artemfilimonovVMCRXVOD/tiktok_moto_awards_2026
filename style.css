@@ -588,3 +588,95 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
 .prize-result-card{border-color:#5a472d;background:radial-gradient(ellipse at 12% 50%,#d49a3b1a,transparent 58%),linear-gradient(125deg,#191711,#101010 72%)}
 .prize-result-card.prize-won{border-color:#d6a64d;box-shadow:inset 0 0 26px #d79a3d1c,0 0 15px #d79a3d14}
 @media(max-width:700px){.prize-trophy{width:205px;height:145px}.prize-bike-wrap{flex-basis:110px}.alpha-bike-trophy{max-width:108px}}
+
+/* Alpha RX visual refresh: realistic graphite/silver bike with warm halo lighting. */
+.hero{
+  background:
+    radial-gradient(ellipse at 78% 48%,rgba(83,103,119,.30),transparent 40%),
+    radial-gradient(ellipse at 54% 92%,rgba(225,137,45,.11),transparent 44%),
+    linear-gradient(120deg,#080b0f 0%,#111820 58%,#090d12 100%)!important;
+}
+.hero-glow{background:rgba(206,139,61,.16)!important}
+.hero-grid{
+  background:
+    linear-gradient(115deg,transparent 55%,rgba(184,197,207,.045) 55.2%,transparent 55.5%),
+    repeating-linear-gradient(0deg,transparent 0 69px,rgba(255,255,255,.035) 70px),
+    repeating-linear-gradient(90deg,transparent 0 69px,rgba(255,255,255,.035) 70px)!important;
+}
+.hero-photo-wrap{background:linear-gradient(145deg,#161e26,#080b0f);border:1px solid rgba(173,187,198,.34);box-shadow:0 22px 70px rgba(0,0,0,.62),0 0 40px rgba(215,145,56,.12)}
+.hero-photo{
+  object-fit:contain!important;object-position:center center!important;
+  transform:none!important;border:0!important;border-radius:8px!important;
+  mask-image:none!important;box-shadow:none!important;
+  filter:saturate(.92) contrast(1.04);
+}
+.hero-photo-wrap:after{
+  background:linear-gradient(90deg,rgba(8,11,15,.10),transparent 34%,rgba(8,11,15,.08))!important;
+}
+.hero-stamp{
+  padding:10px 13px;background:rgba(9,13,18,.74);
+  border:1px solid rgba(193,204,212,.23);border-radius:3px;
+  color:#d5dce1!important;letter-spacing:2px;
+}
+.hero-stamp b{color:#f3a343!important}
+.moto-squish-stage{
+  background:
+    radial-gradient(ellipse at 52% 72%,rgba(94,111,125,.42),transparent 45%),
+    radial-gradient(ellipse at 82% 10%,rgba(207,133,50,.12),transparent 36%),
+    linear-gradient(145deg,#10161c,#171e25 48%,#090d12)!important;
+  border-top:1px solid rgba(170,186,198,.24)!important;
+}
+.squish-stage-caption{color:#e2b77b!important}
+.squish-stage-hint{color:#adb8c0!important}
+.squish-ground-glow{background:#e18a2d!important;opacity:.38}
+.moto-squish-object .squish-bike{
+  filter:drop-shadow(0 11px 8px rgba(0,0,0,.82)) drop-shadow(0 0 8px rgba(161,177,190,.18))!important;
+}
+/* Tactile squish controls: compress while held, then rebound elastically on release. */
+#motoSquishTab{touch-action:none;cursor:pointer;transform-origin:50% 88%;will-change:transform}
+#motoSquishTab.is-squishing{
+  transform:translateY(14px) scaleX(1.16) scaleY(.73)!important;
+  filter:drop-shadow(0 4px 4px rgba(0,0,0,.72))!important;
+  transition:none!important;
+}
+#motoSquishTab.is-squishing .squish-bike{
+  transform:scaleX(1.035) scaleY(.94)!important;
+  animation:none!important;transition:none!important;
+}
+#motoSquishTab.is-squishing .squish-ground-glow{transform:scaleX(1.38);opacity:.82}
+#motoSquishTab.is-releasing{
+  animation:alphaElasticReturn 940ms cubic-bezier(.18,.9,.28,1) both!important;
+}
+#motoSquishTab.is-releasing .squish-bike{
+  animation:alphaElasticBikeReturn 940ms cubic-bezier(.18,.9,.28,1) both!important;
+}
+#motoSquishTab.is-releasing .squish-ground-glow{
+  animation:alphaElasticGroundReturn 940ms ease-out both!important;
+}
+@keyframes alphaElasticReturn{
+  0%{transform:translateY(14px) scaleX(1.16) scaleY(.73)}
+  36%{transform:translateY(-8px) scaleX(.94) scaleY(1.10)}
+  59%{transform:translateY(5px) scaleX(1.06) scaleY(.91)}
+  80%{transform:translateY(-2px) scaleX(.985) scaleY(1.035)}
+  100%{transform:translateY(0) scaleX(1) scaleY(1)}
+}
+@keyframes alphaElasticBikeReturn{
+  0%{transform:scaleX(1.035) scaleY(.94)}
+  37%{transform:scaleX(.96) scaleY(1.08)}
+  64%{transform:scaleX(1.025) scaleY(.97)}
+  83%{transform:scaleX(.99) scaleY(1.02)}
+  100%{transform:scale(1,1)}
+}
+@keyframes alphaElasticGroundReturn{
+  0%{transform:scaleX(1.38);opacity:.82}
+  38%{transform:scaleX(.82);opacity:.26}
+  68%{transform:scaleX(1.16);opacity:.6}
+  100%{transform:scaleX(1);opacity:.38}
+}
+@media(max-width:850px){
+  .hero-photo-wrap{background:transparent;box-shadow:0 15px 44px rgba(0,0,0,.45)}
+  .hero-photo{object-fit:contain!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #motoSquishTab.is-releasing,#motoSquishTab.is-releasing .squish-bike{animation-duration:420ms!important}
+}

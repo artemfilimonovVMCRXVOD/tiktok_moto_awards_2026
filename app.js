@@ -485,39 +485,51 @@ refreshAccountSession();
 refreshAdminGate();renderAdminUsers();renderAdminCandidates();renderCandidates();renderPrizes();setInterval(renderPrizes,1000);
 
 
-// RX motorcycle squish interaction — restart the full squash animation on every press.
+// Motorcycle squish: hold-to-compress, spring-back-on-release (same interaction as GdzRX book).
 (function(){
   const toy=document.getElementById("motoSquishTab");
-  if(!toy || toy.dataset.rxPressReady==="1") return;
-  toy.dataset.rxPressReady="1";
+  if(!toy || toy.dataset.tmaElasticReady==="1") return;
+  toy.dataset.tmaElasticReady="1";
   let releaseTimer=0;
-  function press(){
+  function press(event){
     window.clearTimeout(releaseTimer);
-    toy.classList.remove("squishing");
-    void toy.offsetWidth;
-    toy.classList.add("squishing");
+    toy.classList.remove("is-releasing");
+    toy.classList.add("is-squishing");
     toy.setAttribute("aria-pressed","true");
+    if(event && event.pointerId!==undefined){
+      try{toy.setPointerCapture(event.pointerId)}catch(error){}
+    }
+  }
+  function release(){
+    if(!toy.classList.contains("is-squishing")) return;
+    toy.classList.remove("is-squishing");
+    toy.classList.add("is-releasing");
+    toy.setAttribute("aria-pressed","false");
+    window.clearTimeout(releaseTimer);
     releaseTimer=window.setTimeout(function(){
-      toy.classList.remove("squishing");
-      toy.setAttribute("aria-pressed","false");
-    },820);
+      toy.classList.remove("is-releasing");
+    },1000);
   }
   toy.addEventListener("pointerdown",function(event){
     if(event.button!==undefined && event.button!==0) return;
     event.preventDefault();
-    press();
+    press(event);
+  });
+  ["pointerup","pointercancel","lostpointercapture"].forEach(function(type){
+    toy.addEventListener(type,release);
   });
   toy.addEventListener("keydown",function(event){
-    if(event.key==="Enter" || event.key===" "){
+    if((event.code==="Space" || event.code==="Enter") && !event.repeat){
       event.preventDefault();
-      press();
+      press(event);
     }
   });
-  toy.addEventListener("animationend",function(event){
-    if(event.target===toy && event.animationName==="rxToyPress"){
-      window.clearTimeout(releaseTimer);
-      toy.classList.remove("squishing");
-      toy.setAttribute("aria-pressed","false");
+  toy.addEventListener("keyup",function(event){
+    if(event.code==="Space" || event.code==="Enter"){
+      event.preventDefault();
+      release();
     }
   });
+  toy.addEventListener("blur",release);
+  window.addEventListener("blur",release);
 })();
