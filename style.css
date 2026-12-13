@@ -805,3 +805,31 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
 @media(prefers-reduced-motion:reduce){
   #motoSquishTab.is-releasing,#motoSquishTab.is-releasing .squish-bike{animation-duration:450ms!important}
 }
+
+
+/* Награда вместо золотого кубка — вырезанный мотоцикл Alpha из фотографии. */
+.prize-trophy.prize-motorcycle{
+  width:min(280px,100%)!important;
+  height:205px!important;
+  margin:auto!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:none!important;
+  filter:drop-shadow(0 12px 22px rgba(0,0,0,.72)) drop-shadow(0 0 15px rgba(223,164,72,.22))!important;
+  clip-path:none!important;
+  overflow:visible!important;
+}
+.prize-motorcycle-image{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  filter:drop-shadow(0 0 9px rgba(238,178,76,.18));
+}
+.prize-intro{grid-template-columns:minmax(210px,280px) 1fr}
+@media(max-width:700px){
+  .prize-intro{grid-template-columns:1fr!important}
+  .prize-trophy.prize-motorcycle{height:190px!important;width:min(290px,100%)!important}
+}
