@@ -893,3 +893,28 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
  #prizeResults .prize-bike-wrap{flex-basis:120px!important;min-width:120px!important;min-height:110px!important}
  #prizeResults .award-bike-image,#prizeResults .award-car-image{width:116px!important;height:100px!important}
 }
+
+/* Actual transparent Alpha GS/RX photo — silver in the squish. */
+#motoSquishTab .squish-bike{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;object-position:center!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  filter:none!important;opacity:1!important;visibility:visible!important;
+}
+/* The same real cutout becomes metallic gold in award cards. */
+#prizeResults .award-bike-image{
+  display:block!important;width:170px!important;height:135px!important;
+  object-fit:contain!important;object-position:center!important;
+  opacity:1!important;visibility:visible!important;
+  filter:sepia(1) saturate(4.5) hue-rotate(2deg) brightness(1.12) contrast(1.08) drop-shadow(0 0 12px rgba(239,184,76,.48))!important;
+}
+#prizeResults .award-car-image{
+  display:block!important;width:170px!important;height:135px!important;
+  object-fit:contain!important;opacity:1!important;visibility:visible!important;
+}
+#motoSquishTab{cursor:pointer;pointer-events:auto!important}
+#motoSquishTab .squish-bike{pointer-events:none}
+@media(max-width:700px){
+ #motoSquishTab .squish-bike{width:100%!important;height:100%!important}
+ #prizeResults .award-bike-image,#prizeResults .award-car-image{width:120px!important;height:105px!important}
+}
