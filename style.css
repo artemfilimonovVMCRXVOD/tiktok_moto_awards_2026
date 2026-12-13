@@ -699,3 +699,109 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
   }
   .hero-photo{object-fit:contain!important}
 }
+
+
+/* Moto Squish: реальное фото Альфы и та же мягкая резиновая физика, что у GdzRX. */
+.moto-squish-stage{
+  min-height:340px!important;
+  gap:12px!important;
+  padding:28px 16px 34px!important;
+  background:
+    radial-gradient(ellipse at 50% 72%,rgba(143,157,170,.30),transparent 46%),
+    radial-gradient(ellipse at 82% 10%,rgba(209,143,69,.12),transparent 34%),
+    linear-gradient(145deg,#11171d,#202830 52%,#0b1015)!important;
+  border-top:1px solid rgba(188,202,214,.24)!important;
+}
+.moto-squish-object{
+  width:min(500px,92vw)!important;
+  height:260px!important;
+  display:block!important;
+  position:relative!important;
+  perspective:900px;
+  touch-action:none!important;
+  user-select:none!important;
+  -webkit-user-select:none!important;
+  transform-origin:50% 88%!important;
+}
+.moto-squish-object .squish-bike{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center 42%!important;
+  border-radius:22px!important;
+  border:1px solid rgba(214,225,233,.28);
+  box-shadow:0 18px 38px rgba(0,0,0,.55),0 0 24px rgba(180,198,211,.10);
+  transform-origin:50% 82%!important;
+  transform-box:fill-box!important;
+  pointer-events:none;
+}
+#motoSquishTab::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:22px;
+  background:linear-gradient(115deg,rgba(255,255,255,.13),transparent 28%,transparent 72%,rgba(255,255,255,.05));
+  pointer-events:none;
+}
+#motoSquishTab.is-squishing{
+  transform:translateY(17px) scaleX(1.14) scaleY(.76)!important;
+  filter:drop-shadow(0 5px 5px rgba(0,0,0,.7))!important;
+  transition:none!important;
+}
+#motoSquishTab.is-squishing .squish-bike{
+  transform:scaleX(1.035) scaleY(.94)!important;
+  animation:none!important;
+  transition:none!important;
+  border-radius:28px!important;
+}
+#motoSquishTab.is-squishing .squish-ground-glow{
+  transform:scaleX(1.42)!important;
+  opacity:.88!important;
+}
+#motoSquishTab.is-releasing{
+  animation:tmaAlphaElasticReturn 980ms cubic-bezier(.18,.9,.28,1) both!important;
+}
+#motoSquishTab.is-releasing .squish-bike{
+  animation:tmaAlphaImageReturn 980ms cubic-bezier(.18,.9,.28,1) both!important;
+}
+#motoSquishTab.is-releasing .squish-ground-glow{
+  animation:tmaAlphaGroundReturn 980ms ease-out both!important;
+}
+@keyframes tmaAlphaElasticReturn{
+  0%{transform:translateY(17px) scaleX(1.14) scaleY(.76)}
+  34%{transform:translateY(-9px) scaleX(.94) scaleY(1.11)}
+  57%{transform:translateY(5px) scaleX(1.06) scaleY(.91)}
+  79%{transform:translateY(-2px) scaleX(.985) scaleY(1.035)}
+  100%{transform:translateY(0) scaleX(1) scaleY(1)}
+}
+@keyframes tmaAlphaImageReturn{
+  0%{transform:scaleX(1.035) scaleY(.94);border-radius:28px}
+  36%{transform:scaleX(.96) scaleY(1.08);border-radius:16px}
+  62%{transform:scaleX(1.025) scaleY(.97);border-radius:24px}
+  83%{transform:scaleX(.99) scaleY(1.02)}
+  100%{transform:scale(1,1);border-radius:22px}
+}
+@keyframes tmaAlphaGroundReturn{
+  0%{transform:scaleX(1.42);opacity:.88}
+  38%{transform:scaleX(.82);opacity:.25}
+  68%{transform:scaleX(1.16);opacity:.62}
+  100%{transform:scaleX(1);opacity:.38}
+}
+.squish-ground-glow{
+  bottom:-5px!important;
+  height:15px!important;
+  background:#b9c5cf!important;
+  filter:blur(19px)!important;
+  opacity:.38!important;
+}
+.squish-stage-caption{color:#d8e0e6!important}
+.squish-stage-hint{color:#bac3cb!important}
+@media(max-width:600px){
+  .moto-squish-stage{min-height:300px!important;padding:22px 12px 28px!important}
+  .moto-squish-object{width:94vw!important;height:220px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #motoSquishTab.is-releasing,#motoSquishTab.is-releasing .squish-bike{animation-duration:450ms!important}
+}
