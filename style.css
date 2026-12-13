@@ -833,3 +833,22 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
   .prize-intro{grid-template-columns:1fr!important}
   .prize-trophy.prize-motorcycle{height:190px!important;width:min(290px,100%)!important}
 }
+
+/* Один и тот же силуэт Alpha GS RX: серебристый в сквише, золотой во всех 15 наградах. */
+#motoSquishTab .squish-bike{
+  filter:grayscale(1) brightness(1.05) contrast(1.06)!important;
+  object-fit:contain!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
+.prize-trophy.prize-motorcycle{background:transparent!important;box-shadow:none!important}
+.prize-motorcycle-image{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;filter:sepia(1) saturate(4.5) hue-rotate(2deg) brightness(1.08) contrast(1.08)!important;
+}
+.prize-bike-wrap .prize-motorcycle-image{
+  width:min(100%,290px)!important;height:190px!important;margin:auto!important;
+  object-fit:contain!important;filter:sepia(1) saturate(4.5) hue-rotate(2deg) brightness(1.08) contrast(1.08)!important;
+}
