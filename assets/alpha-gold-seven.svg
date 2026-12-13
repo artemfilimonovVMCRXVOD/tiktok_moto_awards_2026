@@ -1,4 +1,4 @@
-<svg width="360" height="220" class="alpha-car-prize" viewBox="0 0 360 220" role="img" aria-label="Белая квадратная заниженная ВАЗ-2107 с чёрной круговой тонировкой, прямоугольными фарами и хромированной решёткой">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="220" class="alpha-car-prize" viewBox="0 0 360 220" role="img" aria-label="Белая квадратная заниженная ВАЗ-2107 с чёрной круговой тонировкой, прямоугольными фарами и хромированной решёткой">
     <defs>
       <linearGradient id="sevenWhite" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".28" stop-color="#e4e9ec"/><stop offset=".62" stop-color="#aeb8bf"/><stop offset=".82" stop-color="#f8fafb"/><stop offset="1" stop-color="#8d979e"/></linearGradient>
       <linearGradient id="sevenGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#25313c"/><stop offset=".4" stop-color="#020508"/><stop offset="1" stop-color="#111820"/></linearGradient>
