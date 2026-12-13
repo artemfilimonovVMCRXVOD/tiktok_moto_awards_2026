@@ -489,11 +489,12 @@ refreshAdminGate();renderAdminUsers();renderAdminCandidates();renderCandidates()
 (function(){
   if(window.__tmaSoundReady) return;
   window.__tmaSoundReady=true;
-  let enabled=true, ctx=null, unlocked=false;
+  let enabled=true, ctx=null, unlocked=false, master=null;
   try { enabled=localStorage.getItem("tma-sound-enabled")!=="false"; } catch(e){}
   function audioContext(){
     if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();}
     if(ctx.state==="suspended")ctx.resume();
+    if(!master){master=ctx.createGain();master.gain.value=0.22;master.connect(ctx.destination);}
     unlocked=true;return ctx;
   }
   function tone(freq,duration,volume,type,when,slide){
@@ -501,9 +502,9 @@ refreshAdminGate();renderAdminUsers();renderAdminCandidates();renderCandidates()
     const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+(when||0);
     o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
     if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(35,slide),t+duration);
-    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume||.035,t+.012);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.min((volume||.035)*2.5,.22),t+.012);
     g.gain.exponentialRampToValueAtTime(.0001,t+duration);
-    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+duration+.02);
+    o.connect(g);g.connect(master||c.destination);o.start(t);o.stop(t+duration+.02);
   }
   const sounds={
     click(){tone(740,.07,.045,"sine");tone(980,.09,.035,"sine",.035);},
@@ -516,8 +517,8 @@ refreshAdminGate();renderAdminUsers();renderAdminCandidates();renderCandidates()
   const toggle=document.createElement("button");
   toggle.type="button";toggle.id="soundToggle";toggle.className="sound-toggle";
   toggle.setAttribute("aria-label","Выключить звуковые эффекты");
-  toggle.style.cssText="position:fixed;right:18px;bottom:18px;z-index:9999;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:11px 15px;background:rgba(15,20,26,.92);color:#fff;font:600 13px system-ui;box-shadow:0 5px 22px #0006;cursor:pointer;backdrop-filter:blur(8px)";
-  function paint(){toggle.textContent=enabled?"🔊 Звук включён":"🔇 Звук выключен";toggle.setAttribute("aria-label",enabled?"Выключить звуковые эффекты":"Включить звуковые эффекты");}
+  toggle.style.cssText="position:fixed;top:16px;right:16px;z-index:2147483647;border:2px solid #fff;border-radius:999px;padding:14px 20px;background:#ff7a00;color:#111;font:900 15px system-ui;box-shadow:0 5px 24px #0009;cursor:pointer;backdrop-filter:blur(8px);letter-spacing:.3px";
+  function paint(){toggle.textContent=enabled?"🔊 ЗВУК ВКЛЮЧЁН":"🔇 ЗВУК ВЫКЛЮЧЕН";toggle.setAttribute("aria-label",enabled?"Выключить звуковые эффекты":"Включить звуковые эффекты");}
   paint();document.body.appendChild(toggle);
   toggle.addEventListener("click",()=>{enabled=!enabled;try{localStorage.setItem("tma-sound-enabled",String(enabled));}catch(e){}if(enabled){audioContext();play("click");}paint();});
   document.addEventListener("pointerdown",()=>{audioContext();},{capture:true,passive:true});
