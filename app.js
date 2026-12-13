@@ -506,13 +506,13 @@ refreshAdminGate();renderAdminUsers();renderAdminCandidates();renderCandidates()
     o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+duration+.02);
   }
   const sounds={
-    click(){tone(740,.055,.018,"sine");tone(980,.07,.012,"sine",.035);},
-    select(){tone(520,.09,.025,"triangle");tone(780,.13,.022,"triangle",.085);},
-    vote(){tone(523,.16,.035,"sine");tone(659,.16,.035,"sine",.13);tone(784,.27,.04,"sine",.26);},
-    prize(){tone(392,.18,.025,"triangle");tone(523,.2,.03,"triangle",.12);tone(659,.34,.035,"triangle",.25);},
-    squish(){tone(115,.22,.035,"sawtooth",0,72);tone(68,.24,.025,"sine",.08,48);tone(190,.16,.018,"triangle",.28,115);}
+    click(){tone(740,.07,.045,"sine");tone(980,.09,.035,"sine",.035);},
+    select(){tone(520,.11,.055,"triangle");tone(780,.15,.05,"triangle",.085);},
+    vote(){tone(523,.18,.06,"sine");tone(659,.18,.06,"sine",.13);tone(784,.3,.065,"sine",.26);},
+    prize(){tone(392,.2,.05,"triangle");tone(523,.22,.06,"triangle",.12);tone(659,.36,.065,"triangle",.25);},
+    squish(){tone(115,.24,.065,"sawtooth",0,72);tone(68,.26,.055,"sine",.08,48);tone(190,.18,.045,"triangle",.28,115);}
   };
-  function play(name){if(enabled&&unlocked&&sounds[name])sounds[name]();}
+  function play(name){if(!enabled||!sounds[name])return;const c=audioContext();if(c)sounds[name]();}
   const toggle=document.createElement("button");
   toggle.type="button";toggle.id="soundToggle";toggle.className="sound-toggle";
   toggle.setAttribute("aria-label","Выключить звуковые эффекты");
@@ -520,8 +520,9 @@ refreshAdminGate();renderAdminUsers();renderAdminCandidates();renderCandidates()
   function paint(){toggle.textContent=enabled?"🔊 Звук включён":"🔇 Звук выключен";toggle.setAttribute("aria-label",enabled?"Выключить звуковые эффекты":"Включить звуковые эффекты");}
   paint();document.body.appendChild(toggle);
   toggle.addEventListener("click",()=>{enabled=!enabled;try{localStorage.setItem("tma-sound-enabled",String(enabled));}catch(e){}if(enabled){audioContext();play("click");}paint();});
-  document.addEventListener("pointerdown",()=>{if(!unlocked)audioContext();},{once:true,passive:true});
+  document.addEventListener("pointerdown",()=>{audioContext();},{capture:true,passive:true});
   document.addEventListener("click",e=>{
+    audioContext();
     if(e.target.closest("#soundToggle"))return;
     const t=e.target.closest("button,[role=button],.candidate-card,.prize-card,.nomination-row");
     if(!t)return;
