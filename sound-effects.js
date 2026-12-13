@@ -1,43 +1,63 @@
-// Independent site sound effects runtime. Loaded separately from app.js.
+// Independent, gesture-unlocked sound effects for TikTok Moto Awards.
 (function(){
   function init(){
     if(window.__tmaSoundReady)return;
     window.__tmaSoundReady=true;
-    let enabled=true,ctx=null,master=null;
+    let enabled=true,ctx=null,master=null,resumePromise=Promise.resolve();
     try{enabled=localStorage.getItem("tma-sound-enabled")!=="false";}catch(e){}
-    function audio(){
+    function unlock(){
       const AC=window.AudioContext||window.webkitAudioContext;
-      if(!AC)return null;
-      if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=.72;master.connect(ctx.destination);}
-      if(ctx.state==="suspended")ctx.resume();
-      return ctx;
+      if(!AC)return Promise.resolve(false);
+      try{
+        if(!ctx){
+          ctx=new AC();
+          master=ctx.createGain();
+          master.gain.value=0.9;
+          master.connect(ctx.destination);
+        }
+        if(ctx.state==="suspended") resumePromise=ctx.resume().catch(()=>{});
+        return resumePromise.then(()=>ctx.state==="running");
+      }catch(e){return Promise.resolve(false);}
     }
     function tone(freq,dur,vol,type,delay,slide){
-      const c=audio();if(!c||!enabled)return;
-      const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+(delay||0);
-      o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
-      if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(35,slide),t+dur);
-      g.gain.setValueAtTime(.0001,t);
-      g.gain.exponentialRampToValueAtTime(Math.min(vol||.08,.22),t+.015);
-      g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-      o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.025);
+      if(!ctx||!master||!enabled)return;
+      const t=ctx.currentTime+(delay||0);
+      const osc=ctx.createOscillator(),gain=ctx.createGain();
+      osc.type=type||"sine";
+      osc.frequency.setValueAtTime(freq,t);
+      if(slide)osc.frequency.exponentialRampToValueAtTime(Math.max(35,slide),t+dur);
+      gain.gain.setValueAtTime(0.0001,t);
+      gain.gain.exponentialRampToValueAtTime(Math.min(vol||0.1,0.28),t+0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+      osc.connect(gain);gain.connect(master);
+      osc.start(t);osc.stop(t+dur+0.03);
     }
     const sounds={
-      click(){tone(740,.08,.09);tone(980,.1,.07,"sine",.04);},
-      select(){tone(520,.13,.12,"triangle");tone(780,.17,.11,"triangle",.09);},
-      vote(){tone(523,.2,.14);tone(659,.2,.14,"sine",.14);tone(784,.34,.16,"sine",.28);},
-      prize(){tone(392,.22,.12,"triangle");tone(523,.24,.14,"triangle",.14);tone(659,.4,.16,"triangle",.28);},
-      squish(){tone(115,.28,.18,"sawtooth",0,72);tone(68,.3,.16,"sine",.09,48);tone(190,.2,.12,"triangle",.3,115);}
+      click(){tone(740,.10,.13);tone(990,.12,.11,"sine",.06);},
+      select(){tone(520,.15,.17,"triangle");tone(780,.19,.15,"triangle",.10);},
+      vote(){tone(523,.22,.19);tone(659,.22,.19,"sine",.15);tone(784,.38,.21,"sine",.30);},
+      prize(){tone(392,.24,.18,"triangle");tone(523,.26,.19,"triangle",.15);tone(659,.44,.22,"triangle",.30);},
+      squish(){tone(115,.30,.23,"sawtooth",0,72);tone(68,.32,.21,"sine",.10,48);tone(190,.22,.17,"triangle",.32,115);}
     };
-    function play(name){if(enabled&&sounds[name]){audio();sounds[name]();}}
+    function play(name){
+      if(!enabled||!sounds[name])return;
+      unlock().then(ok=>{if(ok&&enabled)sounds[name]();});
+    }
     const button=document.createElement("button");
     button.type="button";button.id="soundToggle";button.className="sound-toggle";
     button.style.cssText="position:fixed;top:16px;right:16px;z-index:2147483647;border:3px solid #fff;border-radius:999px;padding:15px 21px;background:#ff7a00;color:#111;font:900 15px system-ui;box-shadow:0 6px 26px #000b;cursor:pointer;display:block;visibility:visible;opacity:1";
     function paint(){button.textContent=enabled?"🔊 ЗВУК ВКЛЮЧЁН":"🔇 ЗВУК ВЫКЛЮЧЕН";button.setAttribute("aria-label",enabled?"Выключить звуковые эффекты":"Включить звуковые эффекты");}
     paint();document.body.appendChild(button);
-    button.addEventListener("click",function(){enabled=!enabled;try{localStorage.setItem("tma-sound-enabled",String(enabled));}catch(e){}paint();if(enabled)play("click");});
-    document.addEventListener("pointerdown",()=>{audio();},{capture:true,passive:true});
-    document.addEventListener("click",function(e){
+    button.addEventListener("click",()=>{
+      enabled=!enabled;
+      try{localStorage.setItem("tma-sound-enabled",String(enabled));}catch(e){}
+      paint();
+      if(enabled)play("prize");
+    });
+    // Unlock the audio engine directly inside the user's first physical interaction.
+    document.addEventListener("pointerdown",()=>{unlock();},{capture:true,passive:true});
+    document.addEventListener("keydown",()=>{unlock();},{capture:true});
+    document.addEventListener("click",e=>{
       if(e.target.closest("#soundToggle"))return;
       const t=e.target.closest("button,[role=button],.candidate-card,.prize-card,.nomination-row,#motoSquishTab");
       if(!t)return;
@@ -47,8 +67,10 @@
       if(t.closest(".prize-card"))return play("prize");
       play("click");
     },true);
-    document.addEventListener("submit",e=>{if(e.target.matches("#voteForm,#votingForm,.vote-form"))play("vote");},true);
-    window.TMASounds={play};
+    document.addEventListener("submit",e=>{
+      if(e.target.matches("#voteForm,#votingForm,.vote-form"))play("vote");
+    },true);
+    window.TMASounds={play,unlock};
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
