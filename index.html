@@ -189,6 +189,14 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
  <g stroke="#aab4bc" stroke-width="3">
   <path d="M438 169V263M391 216H485M405 183L471 249M405 249L471 183M419 174L457 258M457 174L419 258"/>
  </g>
+ <!-- final drive: visible chain runs level from rear wheel sprocket directly to engine output sprocket -->
+ <circle cx="153" cy="216" r="20" fill="#171d23" stroke="#aeb8c0" stroke-width="2"/>
+ <circle cx="153" cy="216" r="15" fill="none" stroke="#d4dbe0" stroke-width="2" stroke-dasharray="2 3"/>
+ <circle cx="274" cy="222" r="14" fill="#171d23" stroke="#aeb8c0" stroke-width="2"/>
+ <circle cx="274" cy="222" r="9" fill="none" stroke="#d4dbe0" stroke-width="2" stroke-dasharray="2 3"/>
+ <path d="M151 196Q211 196 274 208M151 236Q213 244 274 236" fill="none" stroke="#080b0f" stroke-width="8" stroke-linecap="round"/>
+ <path d="M151 196Q211 196 274 208M151 236Q213 244 274 236" fill="none" stroke="#aeb8c0" stroke-width="3.2" stroke-dasharray="3 4" stroke-linecap="round"/>
+ <path d="M151 200Q211 200 274 212M151 232Q213 240 274 232" fill="none" stroke="#343d45" stroke-width="1.5" stroke-dasharray="2 4"/>
  <!-- rear mudguard, tail lamp and upward tubular carrier -->
  <!-- rear fender: close-fitting, raised metal arc following the tire -->
  <path d="M91 205Q98 153 145 145Q191 137 215 178L206 185Q185 158 151 158Q112 160 103 207Z" fill="#171d23" stroke="#080b0f" stroke-width="7" stroke-linejoin="round"/>
@@ -214,16 +222,23 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
  <!-- black frame and visible horizontally laid single-cylinder engine -->
  <path d="M205 151L239 235L331 205L438 226M207 151L332 205L371 140" fill="none" stroke="#11171d" stroke-width="15" stroke-linejoin="round"/>
  <path d="M205 151L239 235L331 205L438 226M207 151L332 205L371 140" fill="none" stroke="url(#rxChrome)" stroke-width="4" stroke-linejoin="round"/>
- <!-- more mechanical horizontal single-cylinder engine with cooling fins and crankcase -->
- <path d="M267 164Q284 151 323 157L374 176L382 203L360 226L285 224L259 199Z" fill="url(#rxEngine)" stroke="#aeb8c0" stroke-width="3"/>
- <path d="M268 171L370 184M265 181L375 194M264 192L374 204M274 203L365 214" stroke="#c3cbd1" stroke-width="3.5" stroke-linecap="round"/>
- <path d="M279 162L277 218M291 158L290 222M304 158L303 224M317 160L316 224M330 164L329 222" stroke="#252d35" stroke-width="3"/>
- <path d="M280 207Q316 193 355 210L353 238Q317 251 284 232Z" fill="#171d23" stroke="url(#rxChrome)" stroke-width="3"/>
- <circle cx="319" cy="222" r="18" fill="#10161b" stroke="#aeb8c0" stroke-width="4"/>
- <circle cx="319" cy="222" r="9" fill="#303941" stroke="#dce2e6" stroke-width="2"/>
- <circle cx="319" cy="222" r="3" fill="#dce2e6"/>
- <path d="M346 211L363 215L360 232L343 238" fill="#303941" stroke="#9da8b1" stroke-width="2"/>
- <path d="M271 164L260 153L248 154M370 177L390 174" fill="none" stroke="#aeb8c0" stroke-width="4" stroke-linecap="round"/>
+ <!-- detailed horizontal air-cooled single-cylinder motor: barrel, head, fins, crankcase -->
+ <path d="M272 164Q286 153 314 158L356 169L365 193L344 207L286 197L260 184Z" fill="url(#rxEngine)" stroke="#b8c2ca" stroke-width="3"/>
+ <path d="M270 166L353 178M266 174L358 185M264 182L361 193M273 191L350 201" fill="none" stroke="#d2d9de" stroke-width="3.2" stroke-linecap="round"/>
+ <path d="M281 161L278 193M293 158L291 197M306 158L304 200M319 160L317 203M332 164L330 204" fill="none" stroke="#252d35" stroke-width="2.5"/>
+ <path d="M350 168Q369 165 380 180L378 199L356 207L345 193Z" fill="#454f58" stroke="url(#rxChrome)" stroke-width="3"/>
+ <path d="M354 174L374 182M352 181L377 189M351 189L372 197" stroke="#cbd3d9" stroke-width="2.5"/>
+ <circle cx="363" cy="185" r="4" fill="#171d23" stroke="#e0e6ea" stroke-width="2"/>
+ <path d="M286 194Q307 183 337 198L349 221L336 241L290 239L270 221Z" fill="url(#rxEngine)" stroke="#c5cdd3" stroke-width="3"/>
+ <path d="M282 204Q307 193 337 207L340 225Q315 240 287 228Z" fill="#171d23" stroke="#8f9aa3" stroke-width="2"/>
+ <circle cx="313" cy="218" r="22" fill="#11171d" stroke="url(#rxChrome)" stroke-width="4"/>
+ <circle cx="313" cy="218" r="15" fill="#303941" stroke="#c7d0d7" stroke-width="2"/>
+ <circle cx="313" cy="218" r="7" fill="#111820" stroke="#89949d" stroke-width="2"/>
+ <path d="M313 204V210M313 226V232M299 218H305M321 218H327" stroke="#e1e6eb" stroke-width="2"/>
+ <g fill="#dce2e6" stroke="#252d35" stroke-width="1"><circle cx="286" cy="205" r="2.5"/><circle cx="337" cy="204" r="2.5"/><circle cx="337" cy="232" r="2.5"/><circle cx="290" cy="233" r="2.5"/></g>
+ <path d="M272 164L260 153L248 154M367 174L390 174" fill="none" stroke="#aeb8c0" stroke-width="4" stroke-linecap="round"/>
+ <path d="M344 160L349 151L359 149L365 154" fill="none" stroke="#d2d9de" stroke-width="3" stroke-linecap="round"/>
+ <path d="M355 149L361 145L367 149" fill="none" stroke="#111820" stroke-width="4" stroke-linecap="round"/>
  <!-- large polished protective crash bars around engine -->
  <path d="M244 156Q219 174 222 211L239 245Q248 255 264 249L279 238M244 157L268 164M222 211L201 229" fill="none" stroke="#11171d" stroke-width="12" stroke-linecap="round"/>
  <path d="M244 156Q219 174 222 211L239 245Q248 255 264 249L279 238M244 157L268 164M222 211L201 229" fill="none" stroke="url(#rxChrome)" stroke-width="6" stroke-linecap="round"/>
