@@ -484,6 +484,59 @@ activeCandidates=currentVisibleCandidates();
 refreshAccountSession();
 refreshAdminGate();renderAdminUsers();renderAdminCandidates();renderCandidates();renderPrizes();setInterval(renderPrizes,1000);
 
+
+// Site sound effects: synthesized locally with Web Audio (no external audio files).
+(function(){
+  if(window.__tmaSoundReady) return;
+  window.__tmaSoundReady=true;
+  let enabled=true, ctx=null, unlocked=false;
+  try { enabled=localStorage.getItem("tma-sound-enabled")!=="false"; } catch(e){}
+  function audioContext(){
+    if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();}
+    if(ctx.state==="suspended")ctx.resume();
+    unlocked=true;return ctx;
+  }
+  function tone(freq,duration,volume,type,when,slide){
+    const c=audioContext();if(!c||!enabled)return;
+    const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+(when||0);
+    o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+    if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(35,slide),t+duration);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(volume||.035,t+.012);
+    g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+duration+.02);
+  }
+  const sounds={
+    click(){tone(740,.055,.018,"sine");tone(980,.07,.012,"sine",.035);},
+    select(){tone(520,.09,.025,"triangle");tone(780,.13,.022,"triangle",.085);},
+    vote(){tone(523,.16,.035,"sine");tone(659,.16,.035,"sine",.13);tone(784,.27,.04,"sine",.26);},
+    prize(){tone(392,.18,.025,"triangle");tone(523,.2,.03,"triangle",.12);tone(659,.34,.035,"triangle",.25);},
+    squish(){tone(115,.22,.035,"sawtooth",0,72);tone(68,.24,.025,"sine",.08,48);tone(190,.16,.018,"triangle",.28,115);}
+  };
+  function play(name){if(enabled&&unlocked&&sounds[name])sounds[name]();}
+  const toggle=document.createElement("button");
+  toggle.type="button";toggle.id="soundToggle";toggle.className="sound-toggle";
+  toggle.setAttribute("aria-label","Выключить звуковые эффекты");
+  toggle.style.cssText="position:fixed;right:18px;bottom:18px;z-index:9999;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:11px 15px;background:rgba(15,20,26,.92);color:#fff;font:600 13px system-ui;box-shadow:0 5px 22px #0006;cursor:pointer;backdrop-filter:blur(8px)";
+  function paint(){toggle.textContent=enabled?"🔊 Звук включён":"🔇 Звук выключен";toggle.setAttribute("aria-label",enabled?"Выключить звуковые эффекты":"Включить звуковые эффекты");}
+  paint();document.body.appendChild(toggle);
+  toggle.addEventListener("click",()=>{enabled=!enabled;try{localStorage.setItem("tma-sound-enabled",String(enabled));}catch(e){}if(enabled){audioContext();play("click");}paint();});
+  document.addEventListener("pointerdown",()=>{if(!unlocked)audioContext();},{once:true,passive:true});
+  document.addEventListener("click",e=>{
+    if(e.target.closest("#soundToggle"))return;
+    const t=e.target.closest("button,[role=button],.candidate-card,.prize-card,.nomination-row");
+    if(!t)return;
+    if(t.closest("#motoSquishTab")){play("squish");return;}
+    if(t.matches(".candidate-card")||t.closest(".candidate-card")){play("select");return;}
+    if(t.matches(".nomination-row")||t.closest(".nomination-row")){play("select");return;}
+    if(t.matches(".prize-card")||t.closest(".prize-card")){play("prize");return;}
+    play("click");
+  },true);
+  document.addEventListener("submit",e=>{
+    if(e.target.matches("#voteForm,#votingForm,.vote-form"))play("vote");
+  },true);
+  window.TMASounds={play};
+})();
+
 // RX motorcycle squish interaction — restart the full squash animation on every press.
 (function(){
   const toy=document.getElementById("motoSquishTab");
