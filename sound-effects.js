@@ -12,10 +12,10 @@
         if(!ctx){
           ctx=new AC();
           master=ctx.createGain();
-          master.gain.value=0.9;
+          master.gain.value=1;
           master.connect(ctx.destination);
         }
-        if(ctx.state==="suspended") resumePromise=ctx.resume().catch(()=>{});
+        if(ctx.state!=="running") { try { resumePromise=ctx.resume().catch(()=>{}); } catch(e) {} }
         return resumePromise.then(()=>ctx.state==="running");
       }catch(e){return Promise.resolve(false);}
     }
@@ -41,7 +41,9 @@
     };
     function play(name){
       if(!enabled||!sounds[name])return;
-      unlock().then(ok=>{if(ok&&enabled)sounds[name]();});
+      // Resume and schedule the oscillator synchronously in the real click gesture.
+      unlock();
+      try{sounds[name]();}catch(e){console.warn("TMA sound error",e);}
     }
     const button=document.createElement("button");
     button.type="button";button.id="soundToggle";button.className="sound-toggle";
