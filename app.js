@@ -485,60 +485,6 @@ refreshAccountSession();
 refreshAdminGate();renderAdminUsers();renderAdminCandidates();renderCandidates();renderPrizes();setInterval(renderPrizes,1000);
 
 
-// Site sound effects: synthesized locally with Web Audio (no external audio files).
-(function(){
-  if(window.__tmaSoundReady) return;
-  window.__tmaSoundReady=true;
-  let enabled=true, ctx=null, unlocked=false, master=null;
-  try { enabled=localStorage.getItem("tma-sound-enabled")!=="false"; } catch(e){}
-  function audioContext(){
-    if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=new AC();}
-    if(ctx.state==="suspended")ctx.resume();
-    if(!master){master=ctx.createGain();master.gain.value=0.22;master.connect(ctx.destination);}
-    unlocked=true;return ctx;
-  }
-  function tone(freq,duration,volume,type,when,slide){
-    const c=audioContext();if(!c||!enabled)return;
-    const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+(when||0);
-    o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
-    if(slide)o.frequency.exponentialRampToValueAtTime(Math.max(35,slide),t+duration);
-    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.min((volume||.035)*2.5,.22),t+.012);
-    g.gain.exponentialRampToValueAtTime(.0001,t+duration);
-    o.connect(g);g.connect(master||c.destination);o.start(t);o.stop(t+duration+.02);
-  }
-  const sounds={
-    click(){tone(740,.07,.045,"sine");tone(980,.09,.035,"sine",.035);},
-    select(){tone(520,.11,.055,"triangle");tone(780,.15,.05,"triangle",.085);},
-    vote(){tone(523,.18,.06,"sine");tone(659,.18,.06,"sine",.13);tone(784,.3,.065,"sine",.26);},
-    prize(){tone(392,.2,.05,"triangle");tone(523,.22,.06,"triangle",.12);tone(659,.36,.065,"triangle",.25);},
-    squish(){tone(115,.24,.065,"sawtooth",0,72);tone(68,.26,.055,"sine",.08,48);tone(190,.18,.045,"triangle",.28,115);}
-  };
-  function play(name){if(!enabled||!sounds[name])return;const c=audioContext();if(c)sounds[name]();}
-  const toggle=document.createElement("button");
-  toggle.type="button";toggle.id="soundToggle";toggle.className="sound-toggle";
-  toggle.setAttribute("aria-label","Выключить звуковые эффекты");
-  toggle.style.cssText="position:fixed;top:16px;right:16px;z-index:2147483647;border:2px solid #fff;border-radius:999px;padding:14px 20px;background:#ff7a00;color:#111;font:900 15px system-ui;box-shadow:0 5px 24px #0009;cursor:pointer;backdrop-filter:blur(8px);letter-spacing:.3px";
-  function paint(){toggle.textContent=enabled?"🔊 ЗВУК ВКЛЮЧЁН":"🔇 ЗВУК ВЫКЛЮЧЕН";toggle.setAttribute("aria-label",enabled?"Выключить звуковые эффекты":"Включить звуковые эффекты");}
-  paint();document.body.appendChild(toggle);
-  toggle.addEventListener("click",()=>{enabled=!enabled;try{localStorage.setItem("tma-sound-enabled",String(enabled));}catch(e){}if(enabled){audioContext();play("click");}paint();});
-  document.addEventListener("pointerdown",()=>{audioContext();},{capture:true,passive:true});
-  document.addEventListener("click",e=>{
-    audioContext();
-    if(e.target.closest("#soundToggle"))return;
-    const t=e.target.closest("button,[role=button],.candidate-card,.prize-card,.nomination-row");
-    if(!t)return;
-    if(t.closest("#motoSquishTab")){play("squish");return;}
-    if(t.matches(".candidate-card")||t.closest(".candidate-card")){play("select");return;}
-    if(t.matches(".nomination-row")||t.closest(".nomination-row")){play("select");return;}
-    if(t.matches(".prize-card")||t.closest(".prize-card")){play("prize");return;}
-    play("click");
-  },true);
-  document.addEventListener("submit",e=>{
-    if(e.target.matches("#voteForm,#votingForm,.vote-form"))play("vote");
-  },true);
-  window.TMASounds={play};
-})();
-
 // RX motorcycle squish interaction — restart the full squash animation on every press.
 (function(){
   const toy=document.getElementById("motoSquishTab");
