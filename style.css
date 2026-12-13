@@ -861,3 +861,11 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
 }
 .prize-result-card:nth-child(15) .prize-bike-wrap{flex-basis:190px!important}
 .prize-result-card:nth-child(15) .prize-bike-wrap .alpha-car-prize{width:min(100%,250px)!important}
+
+
+/* Reliable inline award artwork sizing: 14 motorcycles and one VAZ-2107. */
+.prize-bike-wrap{flex:0 0 154px!important;min-width:0!important;min-height:132px!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:visible!important}
+.prize-bike-wrap svg.alpha-bike-trophy{display:block!important;width:100%!important;max-width:154px!important;height:120px!important;overflow:visible!important;visibility:visible!important;opacity:1!important}
+.prize-bike-wrap svg.alpha-car-prize{display:block!important;width:100%!important;max-width:154px!important;height:120px!important;overflow:visible!important;visibility:visible!important;opacity:1!important;filter:sepia(1) saturate(4) hue-rotate(2deg) brightness(1.12) contrast(1.08) drop-shadow(0 0 10px rgba(226,174,79,.4))!important}
+.prize-bike-wrap svg{flex-shrink:0!important}
+@media(max-width:700px){.prize-bike-wrap{flex-basis:112px!important;min-height:112px!important}.prize-bike-wrap svg.alpha-bike-trophy,.prize-bike-wrap svg.alpha-car-prize{max-width:112px!important;height:92px!important}}
