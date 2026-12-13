@@ -268,7 +268,7 @@ function renderPrizes(){
     const tally={};
     votes.filter(v=>Number(v.nomination)===i).forEach(v=>{tally[v.candidateHandle]=(tally[v.candidateHandle]||0)+1;});
     const sorted=Object.entries(tally).sort((a,b)=>b[1]-a[1]);
-    let resultText="Кубок ждёт своего владельца";
+    let resultText="Мотоцикл Alpha ждёт своего владельца";
     let winnerMarkup=`<p class="prize-card-state">Победитель откроется после завершения голосования</p>`;
     let resultClass="prize-pending";
     if(finished&&!sorted.length){
@@ -293,7 +293,7 @@ function renderPrizes(){
         <h3>${escapeHtml(prizeNames[i]||"Награда «Мотоцикл Alpha»")}</h3>
         ${winnerMarkup}
       </div>
-      ${finished&&sorted.length&&!(sorted.length>1&&sorted[0][1]===sorted[1][1])?'<b class="prize-winner-label">🏆 ВЫИГРАН</b>':''}
+      ${finished&&sorted.length&&!(sorted.length>1&&sorted[0][1]===sorted[1][1])?'<b class="prize-winner-label">🏍 ВЫИГРАЛ</b>':''}
     </article>`;
   }).join("");
   renderWinners();
