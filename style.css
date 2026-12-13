@@ -869,3 +869,27 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
 .prize-bike-wrap svg.alpha-car-prize{display:block!important;width:100%!important;max-width:154px!important;height:120px!important;overflow:visible!important;visibility:visible!important;opacity:1!important;filter:sepia(1) saturate(4) hue-rotate(2deg) brightness(1.12) contrast(1.08) drop-shadow(0 0 10px rgba(226,174,79,.4))!important}
 .prize-bike-wrap svg{flex-shrink:0!important}
 @media(max-width:700px){.prize-bike-wrap{flex-basis:112px!important;min-height:112px!important}.prize-bike-wrap svg.alpha-bike-trophy,.prize-bike-wrap svg.alpha-car-prize{max-width:112px!important;height:92px!important}}
+
+/* Надёжный показ наград как отдельных изображений: 14 мотоциклов и одна ВАЗ-2107. */
+#prizeResults .prize-bike-wrap{
+  display:flex!important;flex:0 0 170px!important;min-width:170px!important;
+  min-height:140px!important;align-items:center!important;justify-content:center!important;
+  overflow:visible!important;opacity:1!important;visibility:visible!important;
+  position:relative!important;z-index:2!important;
+}
+#prizeResults .award-bike-image,#prizeResults .award-car-image{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  width:160px!important;height:125px!important;max-width:none!important;
+  object-fit:contain!important;object-position:center!important;
+  position:relative!important;z-index:3!important;
+}
+#prizeResults .award-bike-image{
+  filter:sepia(1) saturate(5) hue-rotate(2deg) brightness(1.13) contrast(1.08) drop-shadow(0 0 10px rgba(239,184,76,.4))!important;
+}
+#prizeResults .award-car-image{
+  filter:sepia(1) saturate(5) hue-rotate(2deg) brightness(1.13) contrast(1.08) drop-shadow(0 0 10px rgba(239,184,76,.4))!important;
+}
+@media(max-width:700px){
+ #prizeResults .prize-bike-wrap{flex-basis:120px!important;min-width:120px!important;min-height:110px!important}
+ #prizeResults .award-bike-image,#prizeResults .award-car-image{width:116px!important;height:100px!important}
+}
