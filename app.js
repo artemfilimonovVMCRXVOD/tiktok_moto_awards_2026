@@ -287,7 +287,7 @@ function renderPrizes(){
       resultClass="prize-won";
     }
     return `<article class="prize-result-card ${resultClass}">
-      <div class="prize-bike-wrap"><img class="prize-motorcycle-image" src="assets/alpha-award-motorcycles.svg?v=20261214" alt="Золотой мотоцикл Alpha GS RX"></div>
+      <div class="prize-bike-wrap">${i===14?alphaCarPrize():`<img class="prize-motorcycle-image" src="assets/alpha-award-motorcycles.svg?v=20261214" alt="Золотой мотоцикл Alpha GS RX">`}</div>
       <div class="prize-card-copy">
         <small>${String(i+1).padStart(2,"0")} · ${escapeHtml(name)}</small>
         <h3>${escapeHtml(prizeNames[i]||"Награда «Мотоцикл Alpha»")}</h3>
