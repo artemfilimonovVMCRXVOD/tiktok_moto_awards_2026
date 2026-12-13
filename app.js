@@ -153,8 +153,8 @@ const prizeNames = [
   "Награда «Мотоцикл Alpha — Монтаж»","Награда «Мотоцикл Alpha — Кастом»","Награда «Мотоцикл Alpha — Юмор»",
   "Награда «Мотоцикл Alpha — Клип»","Награда «Мотоцикл Alpha — Команда»","Главный приз — ВАЗ-2107"
 ];
-function alphaBikeTrophy(){return '<img class="award-bike-image" src="assets/alpha-rx-photo.webp?v=20261215" alt="Золотой мотоцикл Alpha GS RX">';}
-function alphaCarPrize(){return '<img class="award-car-image" src="assets/alpha-gold-seven.svg?v=20261215" alt="Золотая ВАЗ-2107">';}
+function alphaBikeTrophy(){return '<img class="award-bike-image" src="assets/alpha-gold-bike.svg?v=20261216" alt="Золотой мотоцикл Alpha GS RX">';}
+function alphaCarPrize(){return '<img class="award-car-image" src="assets/alpha-gold-seven.svg?v=20261216" alt="Золотая ВАЗ-2107">';}
 function renderPrizes(){
   const target=document.getElementById("prizeResults");
   if(!target)return;

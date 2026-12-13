@@ -918,3 +918,11 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
  #motoSquishTab .squish-bike{width:100%!important;height:100%!important}
  #prizeResults .award-bike-image,#prizeResults .award-car-image{width:120px!important;height:105px!important}
 }
+
+/* Final image fallback sizing for prize and squish vehicles. */
+#prizeResults .prize-bike-wrap{display:flex!important;align-items:center!important;justify-content:center!important;min-height:132px!important;overflow:visible!important}
+#prizeResults .award-bike-image,#prizeResults .award-car-image{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:164px!important;height:128px!important;object-fit:contain!important;flex:0 0 auto!important}
+#prizeResults .award-bike-image{filter:sepia(1) saturate(4.5) hue-rotate(2deg) brightness(1.12) contrast(1.08) drop-shadow(0 0 12px rgba(239,184,76,.48))!important}
+#prizeResults .award-car-image{filter:sepia(1) saturate(4.5) hue-rotate(2deg) brightness(1.12) contrast(1.08) drop-shadow(0 0 12px rgba(239,184,76,.48))!important}
+#motoSquishTab .squish-bike{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
+@media(max-width:700px){#prizeResults .award-bike-image,#prizeResults .award-car-image{max-width:118px!important;height:100px!important}}
