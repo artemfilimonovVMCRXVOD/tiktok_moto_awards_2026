@@ -189,14 +189,12 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
  <g stroke="#aab4bc" stroke-width="3">
   <path d="M438 169V263M391 216H485M405 183L471 249M405 249L471 183M419 174L457 258M457 174L419 258"/>
  </g>
- <!-- final drive: visible chain runs level from rear wheel sprocket directly to engine output sprocket -->
+ <!-- final drive chain: two straight, level runs from rear wheel to engine output shaft -->
  <circle cx="153" cy="216" r="20" fill="#171d23" stroke="#aeb8c0" stroke-width="2"/>
  <circle cx="153" cy="216" r="15" fill="none" stroke="#d4dbe0" stroke-width="2" stroke-dasharray="2 3"/>
- <circle cx="274" cy="222" r="14" fill="#171d23" stroke="#aeb8c0" stroke-width="2"/>
- <circle cx="274" cy="222" r="9" fill="none" stroke="#d4dbe0" stroke-width="2" stroke-dasharray="2 3"/>
- <path d="M151 196Q211 196 274 208M151 236Q213 244 274 236" fill="none" stroke="#080b0f" stroke-width="8" stroke-linecap="round"/>
- <path d="M151 196Q211 196 274 208M151 236Q213 244 274 236" fill="none" stroke="#aeb8c0" stroke-width="3.2" stroke-dasharray="3 4" stroke-linecap="round"/>
- <path d="M151 200Q211 200 274 212M151 232Q213 240 274 232" fill="none" stroke="#343d45" stroke-width="1.5" stroke-dasharray="2 4"/>
+ <path d="M153 196H274M153 236H274" fill="none" stroke="#080b0f" stroke-width="8" stroke-linecap="round"/>
+ <path d="M153 196H274M153 236H274" fill="none" stroke="#aeb8c0" stroke-width="3.2" stroke-dasharray="3 4" stroke-linecap="round"/>
+ <path d="M153 200H274M153 232H274" fill="none" stroke="#343d45" stroke-width="1.5" stroke-dasharray="2 4"/>
  <!-- rear mudguard, tail lamp and upward tubular carrier -->
  <!-- rear fender: close-fitting, raised metal arc following the tire -->
  <path d="M91 205Q98 153 145 145Q191 137 215 178L206 185Q185 158 151 158Q112 160 103 207Z" fill="#171d23" stroke="#080b0f" stroke-width="7" stroke-linejoin="round"/>
@@ -222,23 +220,40 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
  <!-- black frame and visible horizontally laid single-cylinder engine -->
  <path d="M205 151L239 235L331 205L438 226M207 151L332 205L371 140" fill="none" stroke="#11171d" stroke-width="15" stroke-linejoin="round"/>
  <path d="M205 151L239 235L331 205L438 226M207 151L332 205L371 140" fill="none" stroke="url(#rxChrome)" stroke-width="4" stroke-linejoin="round"/>
- <!-- detailed horizontal air-cooled single-cylinder motor: barrel, head, fins, crankcase -->
- <path d="M272 164Q286 153 314 158L356 169L365 193L344 207L286 197L260 184Z" fill="url(#rxEngine)" stroke="#b8c2ca" stroke-width="3"/>
- <path d="M270 166L353 178M266 174L358 185M264 182L361 193M273 191L350 201" fill="none" stroke="#d2d9de" stroke-width="3.2" stroke-linecap="round"/>
- <path d="M281 161L278 193M293 158L291 197M306 158L304 200M319 160L317 203M332 164L330 204" fill="none" stroke="#252d35" stroke-width="2.5"/>
- <path d="M350 168Q369 165 380 180L378 199L356 207L345 193Z" fill="#454f58" stroke="url(#rxChrome)" stroke-width="3"/>
- <path d="M354 174L374 182M352 181L377 189M351 189L372 197" stroke="#cbd3d9" stroke-width="2.5"/>
- <circle cx="363" cy="185" r="4" fill="#171d23" stroke="#e0e6ea" stroke-width="2"/>
- <path d="M286 194Q307 183 337 198L349 221L336 241L290 239L270 221Z" fill="url(#rxEngine)" stroke="#c5cdd3" stroke-width="3"/>
- <path d="M282 204Q307 193 337 207L340 225Q315 240 287 228Z" fill="#171d23" stroke="#8f9aa3" stroke-width="2"/>
- <circle cx="313" cy="218" r="22" fill="#11171d" stroke="url(#rxChrome)" stroke-width="4"/>
- <circle cx="313" cy="218" r="15" fill="#303941" stroke="#c7d0d7" stroke-width="2"/>
- <circle cx="313" cy="218" r="7" fill="#111820" stroke="#89949d" stroke-width="2"/>
- <path d="M313 204V210M313 226V232M299 218H305M321 218H327" stroke="#e1e6eb" stroke-width="2"/>
- <g fill="#dce2e6" stroke="#252d35" stroke-width="1"><circle cx="286" cy="205" r="2.5"/><circle cx="337" cy="204" r="2.5"/><circle cx="337" cy="232" r="2.5"/><circle cx="290" cy="233" r="2.5"/></g>
- <path d="M272 164L260 153L248 154M367 174L390 174" fill="none" stroke="#aeb8c0" stroke-width="4" stroke-linecap="round"/>
- <path d="M344 160L349 151L359 149L365 154" fill="none" stroke="#d2d9de" stroke-width="3" stroke-linecap="round"/>
- <path d="M355 149L361 145L367 149" fill="none" stroke="#111820" stroke-width="4" stroke-linecap="round"/>
+ <!-- realistic horizontal air-cooled single-cylinder engine with head, cylinder, crankcase and controls -->
+ <path d="M266 164Q276 151 299 153L348 164Q360 168 363 183L358 201L340 211L281 203L260 188Z" fill="url(#rxEngine)" stroke="#c6cfd6" stroke-width="3"/>
+ <!-- deep cooling fins across cylinder and head -->
+ <path d="M267 165L354 178M264 172L358 185M262 179L360 192M266 187L355 199M275 195L345 205" fill="none" stroke="#d7dee3" stroke-width="3.3" stroke-linecap="round"/>
+ <path d="M278 157L276 195M290 154L289 199M302 155L302 202M314 157L315 204M326 160L328 207M338 163L341 207" fill="none" stroke="#20272e" stroke-width="2.4"/>
+ <!-- cylinder head cover, spark plug and ignition lead -->
+ <path d="M347 162Q367 159 378 174L381 190L365 204L350 197L343 178Z" fill="#4a555e" stroke="url(#rxChrome)" stroke-width="3"/>
+ <path d="M351 169L372 176M349 177L377 184M351 185L374 193" stroke="#dce3e8" stroke-width="2.5"/>
+ <path d="M359 161L364 151L373 148L378 153L374 162" fill="#cbd3d9" stroke="#303941" stroke-width="2"/>
+ <path d="M373 149Q389 143 390 157" fill="none" stroke="#151b21" stroke-width="3"/>
+ <!-- intake/carburetor on rear side -->
+ <path d="M267 171L249 165L239 172L244 184L264 188" fill="#303941" stroke="#aeb8c0" stroke-width="3"/>
+ <path d="M239 172L230 170L226 178L233 185L244 184" fill="#111820" stroke="#d3dbe1" stroke-width="2"/>
+ <path d="M234 170L229 160L221 157" fill="none" stroke="#aeb8c0" stroke-width="3" stroke-linecap="round"/>
+ <!-- crankcase body -->
+ <path d="M282 197Q304 186 338 199L355 216L348 240Q325 253 294 242L273 224Z" fill="url(#rxEngine)" stroke="#d0d8de" stroke-width="3"/>
+ <path d="M280 207Q307 195 337 208L344 225Q322 241 291 231Z" fill="#151c22" stroke="#89959e" stroke-width="2"/>
+ <!-- circular clutch/alternator cover -->
+ <circle cx="314" cy="220" r="22" fill="#171e24" stroke="url(#rxChrome)" stroke-width="4"/>
+ <circle cx="314" cy="220" r="15" fill="#3c4750" stroke="#c9d1d7" stroke-width="2"/>
+ <circle cx="314" cy="220" r="6" fill="#111820" stroke="#aeb8c0" stroke-width="2"/>
+ <path d="M314 203V209M314 231V237M297 220H303M325 220H331M302 208L306 212M322 228L326 232M326 208L322 212M306 228L302 232" stroke="#e1e6eb" stroke-width="2"/>
+ <g fill="#e1e6eb" stroke="#252d35" stroke-width="1"><circle cx="286" cy="205" r="2.6"/><circle cx="340" cy="205" r="2.6"/><circle cx="344" cy="235" r="2.6"/><circle cx="289" cy="239" r="2.6"/></g>
+ <!-- engine output shaft and sprocket, kept level with rear sprocket -->
+ <circle cx="274" cy="216" r="13" fill="#171d23" stroke="#c7d0d7" stroke-width="2"/>
+ <circle cx="274" cy="216" r="7" fill="#303941" stroke="#e0e6ea" stroke-width="2"/>
+ <path d="M274 201V205M274 227V231M259 216H263M285 216H289" stroke="#d8e0e5" stroke-width="2"/>
+ <!-- oil filler cap, drain bolt, gear selector and kick starter -->
+ <path d="M337 199L350 194L357 201L351 209L339 207Z" fill="#202830" stroke="#cbd3d9" stroke-width="2"/>
+ <circle cx="349" cy="201" r="3" fill="#e3e8ec"/>
+ <path d="M337 241L348 251L362 249" fill="none" stroke="url(#rxChrome)" stroke-width="4" stroke-linecap="round"/>
+ <path d="M362 249L368 245" stroke="#151b21" stroke-width="7" stroke-linecap="round"/>
+ <path d="M289 240L278 250L265 249" fill="none" stroke="url(#rxChrome)" stroke-width="4" stroke-linecap="round"/>
+ <path d="M265 249L258 246" stroke="#151b21" stroke-width="7" stroke-linecap="round"/>
  <!-- large polished protective crash bars around engine -->
  <path d="M244 156Q219 174 222 211L239 245Q248 255 264 249L279 238M244 157L268 164M222 211L201 229" fill="none" stroke="#11171d" stroke-width="12" stroke-linecap="round"/>
  <path d="M244 156Q219 174 222 211L239 245Q248 255 264 249L279 238M244 157L268 164M222 211L201 229" fill="none" stroke="url(#rxChrome)" stroke-width="6" stroke-linecap="round"/>
