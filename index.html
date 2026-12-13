@@ -189,12 +189,7 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
  <g stroke="#aab4bc" stroke-width="3">
   <path d="M438 169V263M391 216H485M405 183L471 249M405 249L471 183M419 174L457 258M457 174L419 258"/>
  </g>
- <!-- final drive chain: two straight, level runs from rear wheel to engine output shaft -->
- <circle cx="153" cy="216" r="20" fill="#171d23" stroke="#aeb8c0" stroke-width="2"/>
- <circle cx="153" cy="216" r="15" fill="none" stroke="#d4dbe0" stroke-width="2" stroke-dasharray="2 3"/>
- <path d="M153 196H274M153 236H274" fill="none" stroke="#080b0f" stroke-width="8" stroke-linecap="round"/>
- <path d="M153 196H274M153 236H274" fill="none" stroke="#aeb8c0" stroke-width="3.2" stroke-dasharray="3 4" stroke-linecap="round"/>
- <path d="M153 200H274M153 232H274" fill="none" stroke="#343d45" stroke-width="1.5" stroke-dasharray="2 4"/>
+ <!-- Цепь полностью убрана по запросу: чистый вид без цепного привода. -->
  <!-- rear mudguard, tail lamp and upward tubular carrier -->
  <!-- rear fender: close-fitting, raised metal arc following the tire -->
  <path d="M91 205Q98 153 145 145Q191 137 215 178L206 185Q185 158 151 158Q112 160 103 207Z" fill="#171d23" stroke="#080b0f" stroke-width="7" stroke-linejoin="round"/>
@@ -220,51 +215,44 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
  <!-- black frame and visible horizontally laid single-cylinder engine -->
  <path d="M205 151L239 235L331 205L438 226M207 151L332 205L371 140" fill="none" stroke="#11171d" stroke-width="15" stroke-linejoin="round"/>
  <path d="M205 151L239 235L331 205L438 226M207 151L332 205L371 140" fill="none" stroke="url(#rxChrome)" stroke-width="4" stroke-linejoin="round"/>
- <!-- enlarged, clearly visible realistic horizontal Alpha-style single-cylinder engine -->
- <path d="M253 161Q263 145 291 145L350 157Q370 162 376 181L371 204L350 216L273 207L248 187Z" fill="#222a31" stroke="#d3dbe1" stroke-width="4"/>
- <!-- large finned cylinder barrel -->
- <path d="M260 159Q273 149 298 153L350 165L359 190L346 204L271 194L251 179Z" fill="url(#rxEngine)" stroke="#aeb8c0" stroke-width="3"/>
- <path d="M257 162L355 178M254 170L359 185M253 178L361 193M260 186L356 200M270 194L347 207" fill="none" stroke="#e1e7eb" stroke-width="4" stroke-linecap="round"/>
- <path d="M270 153L267 190M284 150L282 195M299 152L298 198M314 155L314 201M329 159L330 204M343 163L345 207" fill="none" stroke="#151b21" stroke-width="3"/>
- <!-- prominent cylinder head and rocker cover -->
- <path d="M342 157Q366 153 382 171L388 190L371 211L350 204L338 180Z" fill="#59646d" stroke="url(#rxChrome)" stroke-width="4"/>
- <path d="M348 166L374 175M345 175L381 185M348 185L374 197" stroke="#eef2f5" stroke-width="3"/>
- <path d="M359 159L365 146L378 144L383 151L376 164Z" fill="#d0d7dc" stroke="#252d35" stroke-width="2"/>
- <path d="M378 146Q395 140 399 155" fill="none" stroke="#10161b" stroke-width="4"/>
- <!-- intake manifold and carburetor -->
- <path d="M258 166L239 157L226 165L230 185L253 191" fill="#343e47" stroke="#c1cbd2" stroke-width="3"/>
- <rect x="215" y="160" width="18" height="23" rx="4" fill="#151c22" stroke="#c5cdd3" stroke-width="2"/>
+ <!-- Реалистичный горизонтальный одноцилиндровый мотор Alpha 110/125: ребристый цилиндр, головка, картер и боковая крышка -->
+ <path d="M248 163Q257 150 280 151L344 157Q367 160 378 178L374 201L354 215L269 207L244 187Z" fill="#222a31" stroke="#cbd3d9" stroke-width="3.5"/>
+ <!-- горизонтально расположенный цилиндр и рёбра охлаждения -->
+ <path d="M256 158L339 164Q355 166 362 181L356 199L270 193L250 178Z" fill="url(#rxEngine)" stroke="#dce2e7" stroke-width="2.8"/>
+ <path d="M253 164L359 174M251 171L362 181M252 178L360 188M259 185L357 195" fill="none" stroke="#dce3e8" stroke-width="3.5" stroke-linecap="round"/>
+ <path d="M267 157L265 190M280 158L279 192M294 159L293 193M308 160L307 194M322 162L321 196M336 164L335 198" fill="none" stroke="#111820" stroke-width="2.8"/>
+ <!-- головка цилиндра и клапанная крышка -->
+ <path d="M345 158Q365 157 378 174L386 190L371 207L351 199L340 179Z" fill="#68737c" stroke="url(#rxChrome)" stroke-width="3.5"/>
+ <path d="M349 166L375 175M346 175L380 184M350 185L373 195" stroke="#e8edf0" stroke-width="2.6"/>
+ <path d="M359 159L365 148L378 146L384 153L377 165Z" fill="#c6cfd5" stroke="#222a31" stroke-width="2"/>
+ <circle cx="370" cy="155" r="3" fill="#151b21"/>
+ <!-- карбюратор и впуск -->
+ <path d="M256 165L239 157L226 164L230 182L253 190" fill="#303941" stroke="#bfc9d0" stroke-width="2.8"/>
+ <rect x="215" y="160" width="18" height="22" rx="4" fill="#151c22" stroke="#c3ccd2" stroke-width="2"/>
  <path d="M220 160L216 151L207 147" fill="none" stroke="#aeb8c0" stroke-width="3" stroke-linecap="round"/>
- <!-- substantial crankcase -->
- <path d="M273 196Q306 181 347 198L366 220L359 246Q333 260 296 249L267 229Z" fill="url(#rxEngine)" stroke="#d7dee3" stroke-width="4"/>
- <path d="M275 207Q309 193 344 207L353 229Q327 247 292 235Z" fill="#171e24" stroke="#aeb8c0" stroke-width="2.5"/>
- <!-- large circular clutch cover with machined rings -->
- <circle cx="316" cy="222" r="25" fill="#111820" stroke="url(#rxChrome)" stroke-width="5"/>
- <circle cx="316" cy="222" r="19" fill="#4a555e" stroke="#dce3e8" stroke-width="2.5"/>
- <circle cx="316" cy="222" r="12" fill="#252e36" stroke="#9da8b0" stroke-width="2"/>
- <circle cx="316" cy="222" r="5" fill="#0d1318" stroke="#e3e8ec" stroke-width="2"/>
- <path d="M316 199V205M316 239V245M293 222H299M333 222H339M300 206L305 211M327 233L332 238M332 206L327 211M305 233L300 238" stroke="#f0f3f5" stroke-width="2.2"/>
- <!-- visible bolts -->
- <g fill="#e8edf0" stroke="#303941" stroke-width="1.2"><circle cx="283" cy="207" r="3"/><circle cx="349" cy="207" r="3"/><circle cx="355" cy="239" r="3"/><circle cx="287" cy="245" r="3"/><circle cx="369" cy="181" r="3"/></g>
- <!-- engine output shaft aligned horizontally with rear sprocket -->
- <circle cx="274" cy="216" r="12" fill="#111820" stroke="#e2e8ec" stroke-width="3"/>
- <circle cx="274" cy="216" r="5" fill="#68747d" stroke="#fff" stroke-width="1.5"/>
- <!-- oil cap, drain plug, shift lever and kick-start -->
- <path d="M345 199L359 194L366 202L358 213L345 209Z" fill="#252e36" stroke="#d5dde2" stroke-width="2.5"/>
- <circle cx="356" cy="203" r="3" fill="#f2f4f6"/>
+ <!-- массивный алюминиевый картер -->
+ <path d="M270 195Q307 183 347 198L366 219L359 245Q335 258 297 249L267 229Z" fill="url(#rxEngine)" stroke="#d5dde2" stroke-width="3.5"/>
+ <path d="M277 207Q309 195 343 207L352 229Q327 246 294 235Z" fill="#171e24" stroke="#9faab2" stroke-width="2"/>
+ <!-- круглая крышка сцепления, характерная для Alpha -->
+ <circle cx="316" cy="222" r="25" fill="#202830" stroke="url(#rxChrome)" stroke-width="4.5"/>
+ <circle cx="316" cy="222" r="19" fill="#59646d" stroke="#e1e7eb" stroke-width="2"/>
+ <circle cx="316" cy="222" r="12" fill="#252e36" stroke="#aeb8c0" stroke-width="2"/>
+ <circle cx="316" cy="222" r="4" fill="#10161b" stroke="#eef2f5" stroke-width="1.5"/>
+ <path d="M316 199V205M316 239V245M293 222H299M333 222H339M300 206L305 211M327 233L332 238M332 206L327 211M305 233L300 238" stroke="#f0f3f5" stroke-width="2"/>
+ <g fill="#e8edf0" stroke="#303941" stroke-width="1"><circle cx="283" cy="207" r="2.8"/><circle cx="349" cy="207" r="2.8"/><circle cx="355" cy="239" r="2.8"/><circle cx="287" cy="245" r="2.8"/></g>
+ <!-- рычаг переключения передач, кикстартер и нижние крепления -->
  <path d="M341 246L353 256L369 253" fill="none" stroke="url(#rxChrome)" stroke-width="4.5" stroke-linecap="round"/>
- <path d="M369 253L376 248" stroke="#111820" stroke-width="8" stroke-linecap="round"/>
+ <path d="M369 253L376 248" stroke="#111820" stroke-width="7" stroke-linecap="round"/>
  <path d="M289 246L277 255L262 253" fill="none" stroke="url(#rxChrome)" stroke-width="4.5" stroke-linecap="round"/>
- <path d="M262 253L254 249" stroke="#111820" stroke-width="8" stroke-linecap="round"/>
- <!-- large polished protective crash bars around engine -->
- <path d="M244 156Q219 174 222 211L239 245Q248 255 264 249L279 238M244 157L268 164M222 211L201 229" fill="none" stroke="#11171d" stroke-width="12" stroke-linecap="round"/>
- <path d="M244 156Q219 174 222 211L239 245Q248 255 264 249L279 238M244 157L268 164M222 211L201 229" fill="none" stroke="url(#rxChrome)" stroke-width="6" stroke-linecap="round"/>
- <!-- straight, engine-aligned exhaust header and horizontal silencer -->
- <path d="M321 231L296 240L266 246L190 246" fill="none" stroke="#141a20" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M321 231L296 240L266 246L190 246" fill="none" stroke="url(#rxChrome)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M190 232L119 226Q105 225 101 236L99 248Q99 258 113 261L180 261Q191 260 194 250L194 241Z" fill="url(#rxChrome)" stroke="#e1e6eb" stroke-width="3" stroke-linejoin="round"/>
- <path d="M108 236L184 242M109 251L183 253" fill="none" stroke="#626d76" stroke-width="2.5"/>
- <path d="M111 229L117 228M180 258L185 257" stroke="#fff" stroke-width="2" opacity=".8"/>
+ <path d="M262 253L254 249" stroke="#111820" stroke-width="7" stroke-linecap="round"/>
+ <!-- выпускной патрубок от головки: вниз и назад к глушителю -->
+ <path d="M373 181Q392 188 390 207Q388 222 369 231L324 248L250 254L197 254" fill="none" stroke="#11171d" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M373 181Q392 188 390 207Q388 222 369 231L324 248L250 254L197 254" fill="none" stroke="url(#rxChrome)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <!-- длинный цилиндрический хромированный глушитель в стиле Alpha, вдоль нижней части мотоцикла -->
+ <path d="M116 235L184 239Q197 240 199 250L198 261Q196 270 183 270L116 266Q103 264 102 253L103 246Q105 236 116 235Z" fill="url(#rxChrome)" stroke="#e1e6eb" stroke-width="2.8"/>
+ <path d="M111 245L187 249M109 258L187 261" fill="none" stroke="#59636c" stroke-width="2"/>
+ <path d="M109 241L116 240M181 266L188 265" stroke="#fff" stroke-width="1.8" opacity=".8"/>
+ <ellipse cx="106" cy="251" rx="4" ry="8" fill="#161c22" stroke="#aeb8c0" stroke-width="2"/>
  <!-- front telescopic forks and front mudguard -->
  <path d="M377 137L426 213M397 132L447 211" stroke="url(#rxChrome)" stroke-width="11" stroke-linecap="round"/>
  <path d="M378 154L391 172M385 149L399 168M392 145L406 164" stroke="#171e24" stroke-width="8"/>
@@ -301,7 +289,7 @@ footer{padding:35px 8%;display:flex;align-items:center;justify-content:space-bet
   </section>
   <div class="toast" id="toast" role="status"></div>
   <script src="app.js"></script>
-<script src="sound-effects.js"></script>
+<script src="sound-effects.js?v=20261213-alpha-audio-2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="backend/supabase-config.js"></script>
 <script src="backend/cloud-integration.js"></script>
